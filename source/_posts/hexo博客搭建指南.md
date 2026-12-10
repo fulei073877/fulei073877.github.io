@@ -6,7 +6,7 @@ date: 2026-12-10 16:06:06
 # 更新时间：留空就等于 date
 updated:
 # 列表封面图：首页卡片和文章页顶部的图，图片放在配图目录里
-index_img: /文章配图/hexo博客搭建指南/封面.png
+index_img: /文章配图/hexo博客搭建指南/05-mailbox.png
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
   - Hexo
