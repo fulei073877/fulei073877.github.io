@@ -1,0 +1,72 @@
+﻿# 发布文章：重新生成站点 → 推送网站到 GitHub Pages → 同步源码
+# 网络连不上 github.com 时会自动重试
+
+param([switch]$NoPause)   # 加 -NoPause 则结束时不停留（计划任务里用）
+
+$root = Split-Path -Parent $MyInvocation.MyCommand.Path
+$site = Join-Path $root ".workbuddy\draft\deploy-site"
+$repo = "https://github.com/fulei073877/fulei073877.github.io.git"
+$maxTry = 8
+
+Set-Location $root
+
+Write-Host "[1/3] 生成站点……"
+node node_modules/hexo-cli/bin/hexo clean | Out-Null
+node node_modules/hexo-cli/bin/hexo generate
+if ($LASTEXITCODE -ne 0) {
+    Write-Host "生成失败，已停止。把上面的报错发出来看看。"
+    if ($Host.Name -eq 'ConsoleHost' -and -not $NoPause) { Read-Host "按回车关闭窗口" | Out-Null }
+    exit 1
+}
+
+Write-Host ""
+Write-Host "[2/3] 准备站点目录……"
+if (-not (Test-Path (Join-Path $site ".git"))) {
+    New-Item -ItemType Directory -Path $site -Force | Out-Null
+    robocopy (Join-Path $root "public") $site /E /NFL /NDL /NJH /NJS /NP | Out-Null
+    Push-Location $site
+    git init -b main | Out-Null
+    git remote add origin $repo
+}
+else {
+    robocopy (Join-Path $root "public") $site /MIR /XD (Join-Path $site ".git") /NFL /NDL /NJH /NJS /NP | Out-Null
+    Push-Location $site
+}
+
+git add -A
+git commit -q -m ("deploy: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")) 2>$null | Out-Null
+
+Write-Host ""
+Write-Host "[3/3] 推送到 GitHub……"
+$ok = $false
+for ($i = 1; $i -le $maxTry; $i++) {
+    git push -f origin main 2>&1 | Out-Null
+    if ($LASTEXITCODE -eq 0) { $ok = $true; break }
+    Write-Host "  第 $i 次没连上，5 秒后重试……"
+    Start-Sleep -Seconds 5
+}
+Pop-Location
+
+if (-not $ok) {
+    Write-Host ""
+    Write-Host "推送失败：连不上 github.com。"
+    Write-Host "先运行「修复GitHub连接.ps1」，再回来重跑本脚本。"
+    if ($Host.Name -eq 'ConsoleHost' -and -not $NoPause) { Read-Host "按回车关闭窗口" | Out-Null }
+    exit 1
+}
+
+# 源码同步到 src 分支
+git add -A
+git diff --cached --quiet
+if ($LASTEXITCODE -ne 0) {
+    git commit -q -m ("post: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")) 2>$null | Out-Null
+    for ($i = 1; $i -le $maxTry; $i++) {
+        git push origin src 2>&1 | Out-Null
+        if ($LASTEXITCODE -eq 0) { break }
+        Start-Sleep -Seconds 5
+    }
+}
+
+Write-Host ""
+Write-Host "发布完成，约 1 分钟后生效：http://blog.073877.xyz/"
+if ($Host.Name -eq 'ConsoleHost' -and -not $NoPause) { Read-Host "按回车关闭窗口" | Out-Null }
