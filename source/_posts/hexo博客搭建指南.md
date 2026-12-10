@@ -15,7 +15,7 @@ tags:
   - Cloudflare Pages
 # 分类：直接写分类名，只写一个，例如 NAS运维
 categories:
-    - ["随笔"]
+    - 随笔
 # 关键词：给搜索引擎看，逗号分隔，例如 Windows,NAS,WebDAV
 keywords:
    - 从零搭一个自己的博客：Hexo + GitHub Pages + Cloudflare Pages
