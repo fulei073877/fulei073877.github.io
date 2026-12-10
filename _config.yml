@@ -7,7 +7,7 @@ language: zh-CN
 timezone: Asia/Shanghai
 
 # URL
-url: https://fulei073877.github.io
+url: https://blog.073877.xyz
 root: /
 permalink: :year/:month/:day/:title/
 permalink_defaults:

@@ -1,4 +1,4 @@
-# 一键发布：重新生成站点并推送到 GitHub Pages
+﻿# 一键发布：重新生成站点并推送到 GitHub Pages
 # 用法：在项目目录执行  powershell -ExecutionPolicy Bypass -File .\deploy.ps1
 $ErrorActionPreference = "Stop"
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
