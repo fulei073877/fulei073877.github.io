@@ -40,13 +40,22 @@ New-Item -ItemType Directory -Path $imgDir -Force | Out-Null
 $date = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
 $content = @"
 ---
+# 标题：显示在文章页顶部、列表卡片和浏览器标签上
 title: "$Title"
+# 发布时间：决定网址里的 /年/月/日/，发布后别随便改
 date: $date
+# 更新时间：留空就等于 date
+updated:
+# 列表封面图：首页卡片和文章页顶部的图，图片放在配图目录里
 index_img: /文章配图/$slug/封面.png
-categories:
-  - ["未分类"]
-tags: []
-excerpt: ""
+# 标签：每行一个，写法  - "标签名"，可以写多个
+tags:
+# 分类：直接写分类名，只写一个，例如 NAS运维
+categories: 未分类
+# 关键词：给搜索引擎看，逗号分隔，例如 Windows,NAS,WebDAV
+keywords:
+# 描述：列表摘要和搜索结果里显示的那句话
+description:
 ---
 
 在这里开始写正文，Markdown 语法。

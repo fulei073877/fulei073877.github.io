@@ -24,6 +24,9 @@ if (random_banner_attr) {
 var banner_img_height = parseFloat(page.banner_img_height || theme.index.banner_img_height)
 var banner_mask_alpha = parseFloat(page.banner_mask_alpha || theme.index.banner_mask_alpha)
 var subtitle = page.subtitle || page.title
+// 约定：front-matter 的 subtitle 填一个 http(s) 地址时，视为「一言 API」，
+// 页面加载后由下方脚本取回纯文本填入 #subtitle，而不是把网址当文字显示。
+var yiyanUrl = (typeof subtitle === 'string' && /^https?:\/\/\S+$/.test(subtitle.trim())) ? subtitle.trim() : ''
 %>
 
 <div id="banner" class="banner"<%- banner_attrs %>
@@ -32,7 +35,9 @@ var subtitle = page.subtitle || page.title
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, <%= banner_mask_alpha %>)">
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
-          <% if(theme.fun_features.typing.enable && in_scope(theme.fun_features.typing.scope)) { %>
+          <% if (yiyanUrl) { %>
+            <span id="subtitle" data-yiyan-url="<%= yiyanUrl %>"></span>
+          <% } else if(theme.fun_features.typing.enable && in_scope(theme.fun_features.typing.scope)) { %>
             <span id="subtitle" data-typed-text="<%= subtitle %>"></span>
           <% } else { %>
             <span id="subtitle"><%- subtitle %></span>
@@ -52,6 +57,44 @@ var subtitle = page.subtitle || page.title
     </div>
   </div>
 </div>
+
+<% if (yiyanUrl) { %>
+  <script>
+    (function() {
+      var el = document.getElementById('subtitle');
+      if (!el) return;
+      var url = el.getAttribute('data-yiyan-url');
+      if (!url) return;
+
+      function startTyping(text) {
+        if (window.Fluid && Fluid.plugins && typeof Fluid.plugins.typing === 'function' && ('Typed' in window)) {
+          // 走主题内置的打字效果，字速、光标、循环等参数与首页完全一致
+          Fluid.plugins.typing(text);
+          return true;
+        }
+        return false;
+      }
+
+      // typed.min.js 在页面尾部才加载，这里最多等 2 秒；拿不到就退化成直接显示
+      function render(text, tries) {
+        if (startTyping(text)) return;
+        if (tries < 20) {
+          setTimeout(function() { render(text, tries + 1); }, 100);
+          return;
+        }
+        el.textContent = text;
+      }
+
+      fetch(url, { cache: 'no-store' })
+        .then(function(r) { return r.ok ? r.text() : ''; })
+        .then(function(t) {
+          t = (t || '').trim();
+          if (t) render(t, 0);
+        })
+        .catch(function() {});
+    })();
+  </script>
+<% } %>
 
 <% if (random_banner_list.length > 0) { %>
   <script>

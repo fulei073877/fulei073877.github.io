@@ -10,9 +10,21 @@ $maxTry = 8
 
 Set-Location $root
 
+# 找 node：系统安装的优先，找不到就用豆包运行时自带的
+$nodeExe = (Get-Command node -ErrorAction SilentlyContinue).Source
+if (-not $nodeExe) {
+    $cand = Get-ChildItem "$env:LOCALAPPDATA\Doubao\User Data\sandbox_runtime\bases\*\node\node.exe" -ErrorAction SilentlyContinue | Select-Object -First 1
+    if ($cand) { $nodeExe = $cand.FullName }
+}
+if (-not $nodeExe) {
+    Write-Host "没找到 Node.js，请先安装 Node.js LTS（官网 nodejs.org），装完重开窗口再运行。"
+    if ($Host.Name -eq 'ConsoleHost' -and -not $NoPause) { Read-Host "按回车关闭窗口" | Out-Null }
+    exit 1
+}
+
 Write-Host "[1/3] 生成站点……"
-node node_modules/hexo-cli/bin/hexo clean | Out-Null
-node node_modules/hexo-cli/bin/hexo generate
+& $nodeExe node_modules/hexo-cli/bin/hexo clean | Out-Null
+& $nodeExe node_modules/hexo-cli/bin/hexo generate
 if ($LASTEXITCODE -ne 0) {
     Write-Host "生成失败，已停止。把上面的报错发出来看看。"
     if ($Host.Name -eq 'ConsoleHost' -and -not $NoPause) { Read-Host "按回车关闭窗口" | Out-Null }

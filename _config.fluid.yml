@@ -6,21 +6,22 @@
 navbar:
   # 左侧标题，留空则用站点 title
   blog_title: "拾光小记"
-  # 顶部导航菜单：复刻原站的分组入口
+  # 顶部导航菜单（兜底用）：与 source/nav/index.md 保持一致；
+  # 图标必须存在于主题外链的 iconfont（font_1749284，共 33 个），写不存在的名字会显示空白。
   menu:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill", name: "主页" }
-    - { key: "web", link: "/categories/NAS运维/", icon: "iconfont icon-network-fill", name: "NAS运维" }
-    - { key: "hardware", link: "/categories/win系统/", icon: "iconfont icon-computer-fill", name: "Windows系统" }
-    - { key: "ai", link: "/ai/", icon: "iconfont icon-robot-fill", name: "人工智能" }
-    - { key: "media", link: "/suibi/", icon: "iconfont icon-video-fill", name: "随笔" }
-    - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill", name: "时间轴" }
+    - { key: "web", link: "/categories/NAS运维/", icon: "iconfont icon-chart", name: "NAS运维" }
+    - { key: "hardware", link: "/categories/win系统/", icon: "iconfont icon-category-fill", name: "Windows系统" }
+    - { key: "ai", link: "/ai/", icon: "iconfont icon-light", name: "人工智能" }
+    - { key: "media", link: "/suibi/", icon: "iconfont icon-articles", name: "随笔" }
+    - { key: "archive", link: "/archives/", icon: "iconfont icon-clock-fill", name: "时间轴" }
     - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill", name: "标签" }
     - { key: "about", link: "/about/", icon: "iconfont icon-user-fill", name: "关于" }
     - key: "more"
-      icon: "iconfont icon-list-fill"
+      icon: "iconfont icon-list"
       name: "更多"
       submenu:
-        - { key: "links", link: "/links/", name: "友链" }
+        - { key: "links", link: "/links/", icon: "iconfont icon-link-fill", name: "友链" }
 
 # 首页 Banner 与副标题
 index:
@@ -44,6 +45,9 @@ index:
 # 分类页（覆盖 /categories/ 索引页与 /categories/xxx/ 单个分类页）
 category:
   banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+  # 分类页大标题的前缀：留空 "" 则只显示分类名（如 win系统）
+  # 想要「分类 - win系统」就写 title_prefix: "分类"；想要「分类：win系统」就写 "分类："
+  title_prefix: ""
 
 # 全站顶部大图统一：首页 / 分类 / 文章 / 归档 / 标签 / 关于 / 普通页 / 404 / 友链
 # 均指向同一随机壁纸 API；各段其余默认项由 Fluid 深度合并保留
@@ -55,6 +59,8 @@ archive:
 
 tag:
   banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+  # 标签页大标题的前缀：留空 "" 则只显示标签名
+  title_prefix: ""
 
 page:
   banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"

@@ -1,7 +1,11 @@
 <%
 page.layout = "category"
-page.title = page.title || [theme.category.title || __('category.title'), page.category].join(" - ")
-page.subtitle = page.subtitle || [theme.category.subtitle || __('category.subtitle'), page.category].join(" - ")
+page.title = page.title || ((theme.category.title_prefix !== undefined && theme.category.title_prefix !== null)
+  ? (theme.category.title_prefix ? theme.category.title_prefix + " - " + page.category : page.category)
+  : [theme.category.title || __('category.title'), page.category].join(" - "))
+page.subtitle = page.subtitle || ((theme.category.title_prefix !== undefined && theme.category.title_prefix !== null)
+  ? (theme.category.title_prefix ? theme.category.title_prefix + " - " + page.category : page.category)
+  : [theme.category.subtitle || __('category.subtitle'), page.category].join(" - "))
 page.banner_img = page.banner_img || theme.category.banner_img
 page.banner_img_height = page.banner_img_height || theme.category.banner_img_height
 page.banner_mask_alpha = page.banner_mask_alpha || theme.category.banner_mask_alpha

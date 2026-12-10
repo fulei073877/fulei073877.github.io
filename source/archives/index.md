@@ -5,4 +5,3 @@ layout: archive
 permalink: /archives/
 ---
 
-这里按时间倒序收录全部文章。

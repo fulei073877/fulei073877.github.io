@@ -7,6 +7,11 @@
       if (!subtitle || !typing) {
         return;
       }
+      // subtitle 是「一言 API」地址时，文案要等 fetch 回来才知道，
+      // 这里不处理，交给 banner.ejs 里的脚本取回后调用 Fluid.plugins.typing
+      if (subtitle.getAttribute('data-yiyan-url')) {
+        return;
+      }
       var text = subtitle.getAttribute('data-typed-text');
       <% if (is_home() && theme.index.slogan.api && theme.index.slogan.api.enable) { %>
         jQuery.ajax({
