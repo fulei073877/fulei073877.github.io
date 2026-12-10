@@ -1,5 +1,6 @@
 ---
 title: 友链
+subtitle:"https://api.073877.xyz:88/api/yan"
 layout: links
 permalink: /links/
 # 友链卡片在此编辑：增删下面 items 的条目即可，保存后预览自动刷新。
@@ -15,7 +16,7 @@ items:
 
 -->
 
-**[拾光导航](https://dh.073877.xyz:88/)**
+
 
 <!--
 友链卡片由本文件 front-matter 的 items 数组生成，改上面 items 即可，无需再改配置文件。
