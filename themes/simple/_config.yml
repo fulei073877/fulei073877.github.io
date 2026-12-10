@@ -1,0 +1,35 @@
+# Hexo theme: simple（仿 skilladd.org / Butterfly 风格）
+site_info:
+  name: 拾光小记
+  slogan: 记录、分享、拥抱折腾
+
+# 侧边栏顶部单级菜单
+menu:
+  首页: /
+  时间轴: /archives
+  标签: /tags
+  关于: /about
+
+# 侧边栏分组菜单（带二级子项，仿原站分组导航）
+groups:
+  - name: 随笔笔记
+    items:
+      随笔: /categories/随笔/
+      读书: /categories/读书/
+      生活: /categories/生活/
+  - name: 技术折腾
+    items:
+      技术: /categories/技术/
+      工具: /categories/工具/
+      方法: /categories/方法/
+
+# 更多入口
+more_link: /categories
+
+# 页脚
+footer:
+  brand: 拾光小记
+  sub: 个人博客
+
+show_excerpt: true
+excerpt_length: 120

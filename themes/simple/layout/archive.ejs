@@ -1,0 +1,9 @@
+<h1 class="page-title">归档<small>全部文章</small></h1>
+<ul class="post-list">
+  <% page.posts.each(function(post){ %>
+    <li class="post-item archive-item">
+      <time><%= date(post.date, 'YYYY-MM-DD') %></time>
+      <a href="<%- url_for(post.path) %>"><%= post.title %></a>
+    </li>
+  <% }) %>
+</ul>

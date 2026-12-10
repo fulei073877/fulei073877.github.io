@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="<%= config.language %>">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title><%= page.title ? page.title + ' · ' : '' %><%= config.title %></title>
+  <meta name="description" content="<%= page.description || config.description %>">
+  <link rel="stylesheet" href="<%- url_for('/css/style.css') %>">
+  <script async src="https://cdn.jsdelivr.net/npm/@tencent-ai/workbuddy-analytics@latest/lib/analytics.global.js"></script>
+</head>
+<body>
+  <div class="sidebar-mask" id="sidebar-mask"></div>
+
+  <aside class="sidebar" id="sidebar">
+    <div class="sidebar-inner">
+      <div class="site-info">
+        <a href="<%- url_for('/') %>" class="site-avatar"><%= config.author.charAt(0) %></a>
+        <a href="<%- url_for('/') %>" class="site-name"><%= theme.site_info.name %></a>
+        <p class="site-slogan"><%= theme.site_info.slogan %></p>
+      </div>
+
+      <nav class="side-nav">
+        <% for (var name in theme.menu) { %>
+          <a class="nav-link" href="<%- url_for(theme.menu[name]) %>"><%= name %></a>
+        <% } %>
+
+        <% (theme.groups || []).forEach(function(group){ %>
+          <div class="nav-group">
+            <div class="nav-group-title"><span><%= group.name %></span><i class="caret">▾</i></div>
+            <div class="nav-group-items">
+              <% for (var label in group.items) { %>
+                <a class="nav-sub-link" href="<%- url_for(group.items[label]) %>"><%= label %></a>
+              <% } %>
+            </div>
+          </div>
+        <% }) %>
+
+        <a class="nav-link more-link" href="<%- url_for(theme.more_link) %>">更多 »</a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <span>© <%= new Date().getFullYear() %> <%= config.title %></span>
+        <span>Powered by <a href="https://hexo.io" target="_blank" rel="noopener">Hexo</a></span>
+      </div>
+    </div>
+  </aside>
+
+  <div class="mobile-bar">
+    <button class="menu-toggle" id="menu-toggle" aria-label="菜单">☰</button>
+    <span class="mobile-title"><%= config.title %></span>
+  </div>
+
+  <div class="main-wrap">
+    <main class="content">
+      <%- body %>
+    </main>
+
+    <footer class="site-footer">
+      <div class="footer-line">
+        <span><a href="<%- url_for('/') %>"><%= theme.footer.brand %></a></span>
+        <span class="sep">·</span>
+        <span><%= theme.footer.sub %></span>
+      </div>
+      <div class="footer-line counters">
+        <span>总访问量 <span id="busuanzi_value_site_pv">—</span> 次</span>
+        <span class="sep">|</span>
+        <span>总访客数 <span id="busuanzi_value_site_uv">—</span> 人</span>
+      </div>
+      <script async src="//busuanzi.ibruce.info/busuanzi/2.3/busuanzi.pure.mini.js"></script>
+    </footer>
+  </div>
+
+  <script>
+    (function () {
+      var sidebar = document.getElementById('sidebar');
+      var mask = document.getElementById('sidebar-mask');
+      var toggle = document.getElementById('menu-toggle');
+      function open() { sidebar.classList.add('open'); mask.classList.add('show'); }
+      function close() { sidebar.classList.remove('open'); mask.classList.remove('show'); }
+      toggle.addEventListener('click', function () { sidebar.classList.contains('open') ? close() : open(); });
+      mask.addEventListener('click', close);
+
+      document.querySelectorAll('.nav-group-title').forEach(function (t) {
+        t.addEventListener('click', function () { t.parentElement.classList.toggle('collapsed'); });
+      });
+
+      var path = location.pathname;
+      document.querySelectorAll('.side-nav a').forEach(function (a) {
+        var href = a.getAttribute('href');
+        if (href && href !== '/' && path.indexOf(href.replace(/\/$/, '')) === 0) {
+          a.classList.add('active');
+        } else if (href === '/' && (path === '/' || path === '')) {
+          a.classList.add('active');
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

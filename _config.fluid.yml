@@ -1,0 +1,105 @@
+#----------------------------------------------------------------
+# Fluid 主题覆盖配置（对应 skilladd.org 的导航结构）
+#----------------------------------------------------------------
+
+# 导航栏
+navbar:
+  # 左侧标题，留空则用站点 title
+  blog_title: "拾光小记"
+  # 顶部导航菜单：复刻原站的分组入口
+  menu:
+    - { key: "home", link: "/", icon: "iconfont icon-home-fill", name: "主页" }
+    - { key: "web", link: "/categories/NAS运维/", icon: "iconfont icon-network-fill", name: "NAS运维" }
+    - { key: "hardware", link: "/categories/win系统/", icon: "iconfont icon-computer-fill", name: "Windows系统" }
+    - { key: "ai", link: "/ai/", icon: "iconfont icon-robot-fill", name: "人工智能" }
+    - { key: "media", link: "/suibi/", icon: "iconfont icon-video-fill", name: "随笔" }
+    - { key: "archive", link: "/archives/", icon: "iconfont icon-archive-fill", name: "时间轴" }
+    - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill", name: "标签" }
+    - { key: "about", link: "/about/", icon: "iconfont icon-user-fill", name: "关于" }
+    - key: "more"
+      icon: "iconfont icon-list-fill"
+      name: "更多"
+      submenu:
+        - { key: "links", link: "/links/", name: "友链" }
+
+# 首页 Banner 与副标题
+index:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+  banner_img_height: 60
+  banner_mask_alpha: 0.3
+  slogan:
+    enable: true
+    # 一言 API 请求失败时的兜底标语（原首页标语）
+    text: "记录、分享、拥抱折腾"
+    # 一言 API：每次打开首页随机拉取一句；该接口返回纯文本（非 JSON）
+    # 主题原生 API 分支按 JSON 解析，已在 typed.ejs 扩展支持 dataType: text
+    api:
+      enable: true
+      url: "https://api.073877.xyz:88/api/yan"
+      method: "GET"
+      dataType: "text"
+      headers: {}
+      keys: []
+
+# 分类页（覆盖 /categories/ 索引页与 /categories/xxx/ 单个分类页）
+category:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+
+# 全站顶部大图统一：首页 / 分类 / 文章 / 归档 / 标签 / 关于 / 普通页 / 404 / 友链
+# 均指向同一随机壁纸 API；各段其余默认项由 Fluid 深度合并保留
+post:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+
+archive:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+
+tag:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+
+page:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+
+page404:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+
+links:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+  items:
+    - { title: "拾光导航", intro: "这是站长的个人导航", link: "https://dh.073877.xyz:88/", avatar: "/favicon.png" }
+
+# 关于页：启用 Fluid 原生 layout: about 个人名片布局（圆形头像 + 名字 + 简介）
+# 头像复用 source/favicon.png —— 与用户提供的 C:\Users\Administrator\Pictures\icon.png 字节完全一致，零冗余
+# name / intro 取自站点已有的 author / subtitle，未引入新的品牌文字
+# icons 置空：避免渲染主题默认的 GitHub / 豆瓣 / 微信占位链接
+about:
+  banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+  # about.ejs 会用 theme.about.title / subtitle 强制覆盖 front-matter 的 title
+  # 因此页面标题必须在此配置，source/about/index.md 里的 title 字段无效
+  title: "这就是我"
+  subtitle: "这就是我"
+  avatar: /favicon.png
+  name: "拾光"
+  intro: "记录想法、工具与日常"
+  icons: []
+
+# 站点图标：使用 source/favicon.png（用户提供，128x128 PNG）
+# apple_touch_icon 同步指向同一图，保证 iOS 添加到主屏幕时图标一致
+favicon: /favicon.png
+apple_touch_icon: /favicon.png
+
+# 自定义样式：把代码块右上角的英文语言名改成中文「复制」
+custom_css: /css/custom.css
+
+# 自定义脚本：页脚站点运行信息栏（建站时长 / 当前时辰 / 载入耗时）
+# 逻辑见 source/js/footer-runtime.js，样式见 source/css/custom.css
+custom_js: /js/footer-runtime.js
+
+# 页脚：去掉版权与 Hexo / Fluid 推广链接，改为站点总访问量 / 总访客数统计
+# 文案 pv_format / uv_format 中的 {} 为数字占位符，由 busuanzi 脚本填充
+footer:
+  content: ''
+  statistics:
+    enable: true
+    source: busuanzi
+    pv_format: '总访问量 {} 次'
+    uv_format: '总访客数 {} 人'

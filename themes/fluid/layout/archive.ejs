@@ -1,0 +1,25 @@
+<%
+// 归档索引页由 hexo-generator-archive 生成，其路由会覆盖同名 md 页面。
+// 这里从 site.pages 取回 md 的标题与正文，仅对索引首页生效（年度/月度页除外）。
+var mdSrc = site.pages.data.filter(function (p) { return p.source === 'archives/index.md' })[0]
+if (mdSrc && !page.year && !page.month) {
+  page.title = mdSrc.title || page.title
+  page.subtitle = mdSrc.subtitle || page.subtitle
+  page.content = mdSrc.content || page.content
+  page.banner_img = mdSrc.banner_img || page.banner_img
+}
+
+page.layout = "archive"
+page.title = page.title || theme.archive.title || __('archive.title')
+page.subtitle = page.subtitle || theme.archive.subtitle || __('archive.subtitle')
+page.banner_img = page.banner_img || theme.archive.banner_img
+page.banner_img_height = page.banner_img_height || theme.archive.banner_img_height
+page.banner_mask_alpha = page.banner_mask_alpha || theme.archive.banner_mask_alpha
+
+// 归档列表依赖 generator 注入的 page.posts；由 md 页面占位时回退到全站文章
+if (!page.posts) { page.posts = site.posts }
+%>
+
+<%- partial('_partials/archive-list.ejs', { params: { key: page.layout, postTotal: site.posts.length } }) %>
+
+<%- partial('_partials/md-content') %>

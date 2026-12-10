@@ -1,0 +1,7 @@
+<h1 class="page-title">标签：#<%= page.tag.name %><small><%= page.posts.length %> 篇</small></h1>
+<p style="margin-top:-12px"><a href="<%- url_for('/tags') %>">← 所有标签</a></p>
+<ul class="post-list">
+  <% page.posts.each(function(post){ %>
+    <%- partial('_partial/post-card', {post: post}) %>
+  <% }) %>
+</ul>
