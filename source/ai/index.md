@@ -1,6 +1,6 @@
 ---
 title: 人工智能
-subtitle:"https://api.073877.xyz:88/api/yan"
+subtitle: "https://api.073877.xyz:88/api/yan"
 layout: page
 permalink: /ai/
 ---

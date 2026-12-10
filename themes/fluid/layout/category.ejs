@@ -1,4 +1,13 @@
 <%
+// 单个分类页（/categories/xxx/）的一言副标题：
+// 命中 _config.fluid.yml 里 category.subtitle_yiyan 的规则时，把 subtitle 直接写成接口地址，
+// 复用 banner.ejs 的「subtitle 是 http(s) 地址即视为一言 API」约定，由前端取回文案填入。
+// list 为空或未写 = 所有分类都走一言；写了 list 则只对列表里的分类生效。
+var yiyanConf = (theme.category && theme.category.subtitle_yiyan) || {}
+var yiyanList = Array.isArray(yiyanConf.list) ? yiyanConf.list : []
+if (yiyanConf.enable && yiyanConf.url && (yiyanList.length === 0 || yiyanList.indexOf(page.category) > -1)) {
+  page.subtitle = yiyanConf.url
+}
 page.layout = "category"
 page.title = page.title || ((theme.category.title_prefix !== undefined && theme.category.title_prefix !== null)
   ? (theme.category.title_prefix ? theme.category.title_prefix + " - " + page.category : page.category)
