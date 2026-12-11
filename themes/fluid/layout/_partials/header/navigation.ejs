@@ -1,8 +1,6 @@
 <%
-// 导航链接改由 source/nav/index.md 的 front-matter 提供；找不到时回退主题配置。
-var navSrc = (site.pages && site.pages.data)
-  ? site.pages.data.filter(function (p) { return p.source === 'nav/index.md' })[0]
-  : null
+// 导航链接来自 source/_data/nav.yml 的 menu；找不到时回退主题配置。
+var navSrc = site.data && site.data.nav
 var navItems = (navSrc && Array.isArray(navSrc.menu) && navSrc.menu.length)
   ? navSrc.menu
   : (theme.navbar.menu || [])
