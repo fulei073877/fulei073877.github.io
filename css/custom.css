@@ -1,0 +1,393 @@
+/* 代码块右上角：隐藏 Fluid 生成的英文语言名（TEXT / DART / NESTEDTEXT 等），
+   改显中文「复制」。复制按钮的图标与点击功能保持不变。 */
+
+.markdown-body .code-widget {
+  font-size: 0;
+}
+
+.markdown-body .code-widget::after {
+  content: '复制';
+  font-size: 0.75rem;
+  margin-left: 0.3rem;
+  vertical-align: middle;
+}
+
+.markdown-body .code-widget > i.iconfont {
+  font-size: 0.9rem;
+  vertical-align: middle;
+}
+
+/* ------------------------------------------------------------------
+ * 页脚站点运行信息栏：无底色、居中显示
+ * 由 source/js/footer-runtime.js 动态挂载，不影响页脚原有内容
+ * 颜色随 Fluid 明暗模式自适应（页脚继承 body 背景，浅色为 #eee）
+ * ------------------------------------------------------------------ */
+:root {
+  --rt-green: #0b8f42;
+  --rt-glow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-user-color-scheme="light"]) {
+    --rt-green: #4dff5a;
+    --rt-glow: 0 0 6px rgba(77, 255, 90, 0.45);
+  }
+}
+
+:root[data-user-color-scheme="dark"] {
+  --rt-green: #4dff5a;
+  --rt-glow: 0 0 6px rgba(77, 255, 90, 0.45);
+}
+
+.site-runtime {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+  margin-top: 0.85rem;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.site-runtime .rt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.site-runtime .rt-ico {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.site-runtime .rt-gap {
+  margin-left: 1.1rem;
+}
+
+.site-runtime .rt-label {
+  color: var(--text-color, #3c4858);
+}
+
+.site-runtime .rt-box {
+  display: inline-block;
+  min-width: 2.1em;
+  margin-left: 0.35rem;
+  padding: 0.04em 0.45em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.38);
+  color: #4dff5a;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 6px rgba(77, 255, 90, 0.55);
+}
+
+.site-runtime .rt-hl {
+  color: var(--rt-green);
+  font-weight: 700;
+  text-shadow: var(--rt-glow);
+}
+
+/* ------------------------------------------------------------------
+ * 页脚统计：已改用自建计数（source/js/site-counter.js）。
+ * 容器默认 display:none，只有拿到真实数字才显示，
+ * 接口异常时整行留白，不显示 0 或错误值。
+ * ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------
+ * 关于页名片：layout: page 后由 md 内嵌 HTML 自行承载
+ * 主题 about 布局的头像/名字/简介在正文之前由 theme.about.* 渲染，
+ * 改为 page 布局后不再依赖主题配置。
+ * 全部使用 rem / 百分比，禁止固定像素宽，避免历史出现过的溢出。
+ * ------------------------------------------------------------------ */
+.md-about {
+  position: relative;
+  z-index: 3;
+  margin: -7rem auto 1.5rem;
+  text-align: center;
+}
+
+.md-about-avatar {
+  display: block;
+  width: 10rem;
+  height: 10rem;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: transparent;
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+}
+
+.md-about-name {
+  font-size: 1.75rem;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.md-about-intro {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+@media (max-width: 576px) {
+  .md-about {
+    margin-top: 0;
+  }
+  .md-about-avatar {
+    width: 7rem;
+    height: 7rem;
+  }
+  .md-about-name {
+    font-size: 1.4rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 关于页社交图标行（QQ / 微信 / 公众号 / 小红书 / 哔哩哔哩 / 抖音 / 视频号）
+ * 图标为内联 SVG，颜色跟随文字，悬停变主题色并轻微上浮。
+ * 链接暂为 # 占位，填真实地址时把 href="#" 换掉即可。
+ * ------------------------------------------------------------------ */
+.md-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.1rem 0 0.2rem;
+}
+
+.md-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.md-social a:hover,
+.md-social a:focus-visible {
+  opacity: 1;
+  color: var(--fluid-theme-color, #1abc9c);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.md-social svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: currentColor;
+}
+
+@media (max-width: 767px) {
+  .md-social {
+    gap: 0.75rem;
+  }
+  .md-social a {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+}
+
+/* ============================================================
+   文章加密密码框（hexo-blog-encrypt）
+   主题自带样式会被 Fluid 的 input 规则覆盖（白字透明底、只剩下边框），
+   这里统一成和站点一致的白底卡片风格，并补暗色模式。
+   ============================================================ */
+#board .hbe-container {
+  margin: 1.5rem 0 2rem;
+  padding: 2rem 1.5rem;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+}
+
+#board .hbe-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+#board .hbe-input {
+  width: 100%;
+}
+
+#board .hbe-input-label,
+#board .hbe-input-label-content {
+  color: #444 !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+}
+
+#board .hbe-input-field,
+#board input[type="password"].hbe-input-field {
+  width: 100% !important;
+  height: 2.75rem !important;
+  padding: 0.5rem 0.85rem !important;
+  color: #303030 !important;
+  background: #fff !important;
+  border: 1px solid #d5dbe3 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-size: 1rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#board .hbe-input-field:focus {
+  border-color: var(--fluid-theme-color, #1abc9c) !important;
+  box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.16) !important;
+  outline: none;
+}
+
+#board .hbe-button,
+#board .hbe-forget-button {
+  min-width: 7.5rem;
+  padding: 0.5rem 1.5rem !important;
+  color: #fff !important;
+  background: var(--fluid-theme-color, #1abc9c) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+#board .hbe-button:hover,
+#board .hbe-forget-button:hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+#board .hbe-error {
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  color: #c0392b !important;
+  background: rgba(192, 57, 43, 0.07);
+  border: 1px solid rgba(192, 57, 43, 0.28);
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+#board .hbe-error:empty {
+  display: none;
+}
+
+#board .hbe-forget {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: #888;
+}
+
+/* 暗色模式 */
+[data-user-color-scheme="dark"] #board .hbe-container {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input-label-content {
+  color: #cfd6dd !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-field,
+[data-user-color-scheme="dark"] #board input[type="password"].hbe-input-field {
+  color: #e8edf2 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-error {
+  color: #ff9b90 !important;
+  background: rgba(255, 99, 71, 0.12);
+  border-color: rgba(255, 99, 71, 0.32);
+}
+
+/* 修正密码框内部排版：标签放输入框上方，去掉主题残留的下划线条 */
+#board .hbe-input {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+#board .hbe-input-label {
+  order: -1 !important;
+  position: static !important;
+  margin: 0 0 0.45rem !important;
+  padding: 0 !important;
+  text-align: left !important;
+  line-height: 1.4 !important;
+}
+
+#board .hbe-input-label-content {
+  display: inline !important;
+  transform: none !important;
+}
+
+#board .hbe-track,
+#board .hbe-graphic {
+  display: none !important;
+}
+
+#board .hbe-input-field {
+  margin: 0 !important;
+}
+
+/* 密码提示文字固定字号：关掉主题的浮动缩小效果，聚焦和输入时都不变 */
+#board .hbe-input-label,
+#board .hbe-classic .hbe-input-label {
+  position: static !important;
+  inset: auto !important;
+  top: auto !important;
+  transform: none !important;
+  transform-origin: center !important;
+  align-self: auto !important;
+  pointer-events: auto !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  transition: none !important;
+  color: #444 !important;
+  margin: 0 0 0.45rem !important;
+}
+
+#board .hbe-classic .hbe-input-label-content,
+#board .hbe-input-label-content {
+  display: inline !important;
+  font-size: inherit !important;
+  font-weight: 600 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+#board .hbe-roll {
+  display: none !important;
+}
+
+#board .hbe-input:focus-within .hbe-input-label,
+#board .hbe-input--filled .hbe-input-label,
+#board .hbe-input:focus-within .hbe-input-label-content,
+#board .hbe-input--filled .hbe-input-label-content {
+  transform: none !important;
+  font-size: 0.95rem !important;
+  color: #444 !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-classic .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input:focus-within .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input--filled .hbe-input-label {
+  color: #cfd6dd !important;
+}

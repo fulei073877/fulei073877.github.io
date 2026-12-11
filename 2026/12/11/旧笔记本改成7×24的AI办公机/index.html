@@ -1,0 +1,1043 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon.png">
+  <link rel="icon" href="/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="拾光">
+  <meta name="keywords" content="旧笔记本改成7×24的AI办公机">
+  
+    <meta name="description" content="旧笔记本正好符合：功耗十几瓦，全年电费可以忽略；性能虽然弱，但跑终端、SSH、远程桌面完全够用。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="旧笔记本改成7×24的AI办公机">
+<meta property="og:url" content="https://blog.073877.xyz/2026/12/11/%E6%97%A7%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%94%B9%E6%88%907%C3%9724%E7%9A%84AI%E5%8A%9E%E5%85%AC%E6%9C%BA/index.html">
+<meta property="og:site_name" content="拾光小记">
+<meta property="og:description" content="旧笔记本正好符合：功耗十几瓦，全年电费可以忽略；性能虽然弱，但跑终端、SSH、远程桌面完全够用。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%97%A7%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%94%B9%E6%88%907%C3%9724%E7%9A%84AI%E5%8A%9E%E5%85%AC%E6%9C%BA/01-%E5%80%BC%E7%8F%AD.png">
+<meta property="article:published_time" content="2026-12-11T05:34:49.000Z">
+<meta property="article:modified_time" content="2026-12-11T05:50:14.259Z">
+<meta property="article:author" content="拾光">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="Ubuntu">
+<meta property="article:tag" content="AI Agent">
+<meta property="article:tag" content="远程桌面">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%97%A7%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%94%B9%E6%88%907%C3%9724%E7%9A%84AI%E5%8A%9E%E5%85%AC%E6%9C%BA/01-%E5%80%BC%E7%8F%AD.png">
+  
+  
+  
+    <link rel="stylesheet" href="/css/custom.css?v=20261211b">
+
+  
+  <title>旧笔记本改成7×24的AI办公机 - 拾光小记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.073877.xyz","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>拾光小记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>主页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <i class="iconfont icon-chart"></i>
+                <span>NAS运维</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Windows系统</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <i class="iconfont icon-light"></i>
+                <span>人工智能</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <i class="iconfont icon-articles"></i>
+                <span>随笔</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-clock-fill"></i>
+                <span>时间轴</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-list"></i>
+                <span>更多</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/links/" target="_self">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>主页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-chart"></i>
+                  <span>NAS运维</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Windows系统</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-light"></i>
+                  <span>人工智能</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-articles"></i>
+                  <span>随笔</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-clock-fill"></i>
+                  <span>时间轴</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-list"></i>
+              <span>更多</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/links/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://api.073877.xyz:88/api/pc_wallpaper') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="旧笔记本改成7×24的AI办公机"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-11 13:34" pubdate>
+          2026年12月11日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          34 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">旧笔记本改成7×24的AI办公机</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>桌面上那台 2014 年前后的低压 i3 笔记本已经吃灰很久。它装过 Ubuntu 当服务器，也刷过 NAS 系统，最后都因为”没什么非它不可的活”而闲置。</p>
+<p>真正让它重新有用的是另一件事：桌面端的 AI agent 越来越能干，但我不能为了让它随时待命，把主力机 24 小时开着。于是问题变成——有没有一台机器，旧笔记本改成7×24的AI办公机</p>
+<p>旧笔记本正好符合：功耗十几瓦，全年电费可以忽略；性能虽然弱，但跑终端、SSH、远程桌面完全够用。</p>
+<p>最后的形态是：Ubuntu + 系统自带 RDP + opencode + 飞书遥控。手机上发一句话，家里那台机器动手。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%97%A7%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%94%B9%E6%88%907%C3%9724%E7%9A%84AI%E5%8A%9E%E5%85%AC%E6%9C%BA/01-%E5%80%BC%E7%8F%AD.png" srcset="/img/loading.gif" lazyload alt="小黑在老笔记本里值夜班，随时接指令"></p>
+<h2 id="一、先把系统弄成”能日常用”"><a href="#一、先把系统弄成”能日常用”" class="headerlink" title="一、先把系统弄成”能日常用”"></a>一、先把系统弄成”能日常用”</h2><h3 id="1-装-Ubuntu"><a href="#1-装-Ubuntu" class="headerlink" title="1. 装 Ubuntu"></a>1. 装 Ubuntu</h3><p>直接上最新的 LTS（我装的是 26.04）。桌面版比 Server 版多占一点资源，但你要远程看图形界面、装浏览器、开聊天软件，桌面版省事得多。</p>
+<h3 id="2-输入法（可跳过）"><a href="#2-输入法（可跳过）" class="headerlink" title="2. 输入法（可跳过）"></a>2. 输入法（可跳过）</h3><p>系统自带 fcitx5 但默认没启用。我用 rime + 雾凇，所以要手动切一下：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 1. 指定使用 fcitx5</span><br>im-config -n fcitx5<br><br><span class="hljs-comment"># 2. 写入兼容的环境变量</span><br><span class="hljs-built_in">cat</span> &lt;&lt; <span class="hljs-string">&#x27;EOF&#x27;</span> &gt;&gt; ~/.profile<br><span class="hljs-built_in">export</span> XMODIFIERS=@im=fcitx<br><span class="hljs-built_in">export</span> GTK_IM_MODULE=fcitx<br><span class="hljs-built_in">export</span> QT_IM_MODULE=fcitx<br><span class="hljs-built_in">export</span> SDL_IM_MODULE=fcitx<br>EOF<br><br><span class="hljs-built_in">cat</span> &lt;&lt; <span class="hljs-string">&#x27;EOF&#x27;</span> &gt;&gt; ~/.xprofile<br><span class="hljs-built_in">export</span> XMODIFIERS=@im=fcitx<br><span class="hljs-built_in">export</span> GTK_IM_MODULE=fcitx<br><span class="hljs-built_in">export</span> QT_IM_MODULE=fcitx<br><span class="hljs-built_in">export</span> SDL_IM_MODULE=fcitx<br>EOF<br><br><span class="hljs-comment"># 3. 开机自启</span><br><span class="hljs-built_in">mkdir</span> -p ~/.config/autostart<br><span class="hljs-built_in">cp</span> /usr/share/applications/org.fcitx.Fcitx5.desktop ~/.config/autostart/<br></code></pre></td></tr></table></figure>
+
+<p>重启后 <code>Ctrl + 空格</code> 就能切输入法，字库按自己喜好装。只用拼音的话这步完全可以跳过。</p>
+<h3 id="3-换成国内源"><a href="#3-换成国内源" class="headerlink" title="3. 换成国内源"></a>3. 换成国内源</h3><p>先 <code>sudo -i</code> 提权，然后：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">bash &lt;(curl -sSL https://linuxmirrors.cn/main.sh)<br></code></pre></td></tr></table></figure>
+
+<p>选离自己近的镜像，后面全部回车用默认值。Ubuntu 官方源在国内的下载速度，装几个包就能体会出来。</p>
+<h3 id="4-装-Docker-和-Compose"><a href="#4-装-Docker-和-Compose" class="headerlink" title="4. 装 Docker 和 Compose"></a>4. 装 Docker 和 Compose</h3><p>同样是脚本：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">bash &lt;(curl -sSL https://linuxmirrors.cn/docker.sh)<br></code></pre></td></tr></table></figure>
+
+<p>Compose 如果是独立二进制的形式：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash">curl -L <span class="hljs-string">&quot;https://github.com/docker/compose/releases/latest/download/docker-compose-<span class="hljs-subst">$(uname -s)</span>-<span class="hljs-subst">$(uname -m)</span>&quot;</span> \<br>  -o /usr/local/bin/docker-compose &amp;&amp; <span class="hljs-built_in">chmod</span> +x /usr/local/bin/docker-compose<br></code></pre></td></tr></table></figure>
+
+<p>装完记得 <code>docker compose version</code> 验证一下。顺手把自己加进 docker 组，否则每条命令都要 sudo：<code>sudo usermod -aG docker $USER</code>，重新登录生效。</p>
+<h3 id="5-常用软件"><a href="#5-常用软件" class="headerlink" title="5. 常用软件"></a>5. 常用软件</h3><p>浏览器、聊天工具基本都能在官网下到 deb：Chrome、Edge、QQ、微信、飞书。下载完丢进同一个目录，一条命令批量装：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> apt install ./*.deb -y<br></code></pre></td></tr></table></figure>
+
+<p>官网没有的（一些小众工具、旧版驱动），去星火应用商店补齐。</p>
+<h2 id="二、远程桌面：试了一圈，还是系统自带的最稳"><a href="#二、远程桌面：试了一圈，还是系统自带的最稳" class="headerlink" title="二、远程桌面：试了一圈，还是系统自带的最稳"></a>二、远程桌面：试了一圈，还是系统自带的最稳</h2><p>先说结论：RustDesk、向日葵这些都能连，但有一个共同毛病——主机熄屏后容易断，断了还经常连不回去。</p>
+<p>我这台是带屏幕的笔记本，不能靠”关掉显示器”绕过熄屏，试过用命令强制熄屏，又遇到断网后睡死。折腾一圈，最后发现最稳的是 Ubuntu 自带的远程登录。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%97%A7%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%94%B9%E6%88%907%C3%9724%E7%9A%84AI%E5%8A%9E%E5%85%AC%E6%9C%BA/02-%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2.png" srcset="/img/loading.gif" lazyload alt="外面敲门的人进不来，系统自带的那扇门一直开着"></p>
+<p>配置很简单：</p>
+<ol>
+<li>设置 → 系统 → 远程桌面，**关闭”桌面共享”**，只留”远程登录”。</li>
+<li>点解锁，打开”远程登录”开关，填用户名和密码（可以直接用当前账号）。</li>
+<li>Windows 端打开自带的”远程桌面连接”，填 Ubuntu 的 IP，弹凭证窗口时选”使用其他账户”，输账号密码。</li>
+<li>首次连接会提示”连接不安全”，选继续即可（局域网内可以接受，公网另说）。</li>
+</ol>
+<p>两个坑先记住：</p>
+<ul>
+<li>远程登录会<strong>挤掉本机已经登录的会话</strong>。要连当前账号，得先在机器上注销，否则就是互相踢。</li>
+<li>连不上先重启远程服务，八成能好：</li>
+</ul>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> systemctl restart gnome-remote-desktop<br></code></pre></td></tr></table></figure>
+
+<p>局域网内延迟在 5ms 级别，拖窗口、打字几乎没有滞后感。</p>
+<h2 id="三、装一个”能动手”的-AI-助手"><a href="#三、装一个”能动手”的-AI-助手" class="headerlink" title="三、装一个”能动手”的 AI 助手"></a>三、装一个”能动手”的 AI 助手</h2><p>Linux 上没什么好犹豫的，我选了 opencode：开源、原生适配 Linux、自带免费模型额度。</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">curl -fsSL https://opencode.ai/install | bash<br></code></pre></td></tr></table></figure>
+
+<p>装完新开终端，输入 <code>opencode</code> 就进 TUI。常用两个斜杠命令：</p>
+<ul>
+<li><code>/models</code> 切模型，列表里带 Free 标记的可以直接白嫖（新加的混元系列也在里面）；</li>
+<li><code>/connect</code> 接自己的 API key，想用更强的模型就挂自己的。</li>
+</ul>
+<p>它和聊天框最大的区别是<strong>能直接操作这台机器</strong>。我试了一句”帮我看一下这台电脑的配置”，它自己跑 <code>lscpu</code>、<code>free -h</code>、<code>lsblk</code>，把 CPU、内存、磁盘、系统版本整理成一份清单还回来。</p>
+<p>再比如”帮我用 docker 装个 Dockge”，它会检查 Docker 版本、写 compose、拉镜像、起容器，最后把访问地址、数据目录、启动停止命令一次列清楚。整个过程我只说了一句话。</p>
+<p>代价是它需要 sudo 权限。不想给的话，让它生成脚本，你自己看一遍再执行——第一次用我建议走这条路，看得懂再放权。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%97%A7%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%94%B9%E6%88%907%C3%9724%E7%9A%84AI%E5%8A%9E%E5%85%AC%E6%9C%BA/03-%E5%8A%A8%E6%89%8B.png" srcset="/img/loading.gif" lazyload alt="不是递给你一张纸，而是直接把手伸进机器里"></p>
+<h2 id="四、给它一套技能"><a href="#四、给它一套技能" class="headerlink" title="四、给它一套技能"></a>四、给它一套技能</h2><p>光有手不够，agent 还得知道”你的流程”。</p>
+<p>opencode 认 <code>~/.opencode/skill</code> 这个目录，把写好的 skill 文件夹整个丢进去就行。终端里输入 <code>\skill</code> 可以选一个执行。</p>
+<p>我把自己之前写的”每日精选”skill 复制进去，第一次跑完还有个意外收获：它顺手把定时任务配好了。opencode 的 automation 只能在 TUI 里配置、没有可以直接写入的配置文件，于是它用系统 cron 兜底——每天早上 8 点以无头模式跑一次，脚本放在 <code>/tmp</code>，日志单独重定向到一个文件里。</p>
+<p>这一步的价值在于：你不用每次重新解释”要什么格式、取哪些源、怎么排版”。写一次，以后它自己照着做。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%97%A7%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%94%B9%E6%88%907%C3%9724%E7%9A%84AI%E5%8A%9E%E5%85%AC%E6%9C%BA/04-%E6%8A%80%E8%83%BD.png" srcset="/img/loading.gif" lazyload alt="工具箱里是几张写着步骤的卡片，拿一张照着走"></p>
+<p>顺带说一句，我也装了它的桌面版。终端 TUI 适合一次干一件事，但真把它当”电脑操作助手”用，会话和项目会很散，有个能点开的界面管理起来舒服很多。</p>
+<h2 id="五、在飞书里指挥它"><a href="#五、在飞书里指挥它" class="headerlink" title="五、在飞书里指挥它"></a>五、在飞书里指挥它</h2><p>最后一块拼图：不想开电脑也能下指令。</p>
+<p>用 <a target="_blank" rel="noopener" href="https://github.com/ET06731/opencode-im-bridge">opencode-im-bridge</a>，它支持多种聊天工具接入。把项目地址直接丢给 opencode，它会自己装 Bun 运行时、装 bridge、验证 server 是否可用。</p>
+<p>需要你手动做的只有一件：去飞书开放平台建一个<strong>企业自建应用</strong>，开启”机器人”能力，然后在权限管理里导入这几个 scope：</p>
+<figure class="highlight text"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs text">im:message<br>im:message.p2p_msg:readonly<br>im:message.group_msg<br>im:message.group_at_msg:readonly<br>im:resource<br>cardkit:card:write<br></code></pre></td></tr></table></figure>
+
+<p>拿到 App ID 和 App Secret 填回去，等待启动，然后在飞书里发一句”你好”——它会回你当前绑定的会话 ID，还能切换会话。测试时问它”你可以做什么”，回得像模像样。</p>
+<p>最后把它做成服务，别每次手动起。两个 systemd user 服务：<code>opencode-server</code> 和 <code>opencode-im-bridge</code>，后者依赖前者，先起 server 再起 bridge；再开 linger，让用户注销、没有桌面会话时服务继续跑：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-built_in">sudo</span> loginctl enable-linger <span class="hljs-variable">$USER</span><br>systemctl --user <span class="hljs-built_in">enable</span> --now opencode-server.service opencode-im-bridge.service<br></code></pre></td></tr></table></figure>
+
+<p>日常管理就三条：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br></pre></td><td class="code"><pre><code class="hljs bash"><span class="hljs-comment"># 看状态</span><br>systemctl --user status opencode-server.service opencode-im-bridge.service<br><br><span class="hljs-comment"># 追日志</span><br>journalctl --user -u opencode-im-bridge.service -f<br><br><span class="hljs-comment"># 重启</span><br>systemctl --user restart opencode-im-bridge.service<br></code></pre></td></tr></table></figure>
+
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%97%A7%E7%AC%94%E8%AE%B0%E6%9C%AC%E6%94%B9%E6%88%907%C3%9724%E7%9A%84AI%E5%8A%9E%E5%85%AC%E6%9C%BA/05-%E9%A3%9E%E4%B9%A6.png" srcset="/img/loading.gif" lazyload alt="人在外面用手机发一句，家里那台机器动手"></p>
+<h2 id="六、还剩什么问题"><a href="#六、还剩什么问题" class="headerlink" title="六、还剩什么问题"></a>六、还剩什么问题</h2><p><strong>内存是真不够。</strong> 3G 出头跑桌面 + 浏览器 + agent，开两个窗口就开始换页。能加就加到 8G，不能加就把 swap 调大，别指望它干图形化的重活。</p>
+<p><strong>3389 不要直接暴露公网。</strong> 远程桌面协议被扫是常态。要外网访问就走 Tailscale 或 WireGuard，实在要用 frp 穿透，也至少改端口、加白名单。</p>
+<p><strong>旧机器有寿命问题。</strong> 24 小时开机，电池鼓包、风扇积灰都是真实风险。半年清一次灰，电池不行了就拆掉直供，别等它鼓起来。</p>
+<p><strong>权限边界要自己划。</strong> 给 agent sudo 之前想清楚：它能读你所有文件，也能删你所有数据。重要目录先备份，密码别复用，最好给它单独开一个账号。</p>
+<h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>这台机器的价值不在性能，而在”一直在线”。它不需要跑得比谁快，只需要在我想让它干活的时候，那盏灯是亮的。</p>
+<p>下一步打算给它加虚拟机和安卓模拟器，再给 opencode 接上 MCP，把发博客这件事也交出去。折腾嘛，本来就是一步一步来的。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" class="category-chain-item">人工智能</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Docker/" class="print-no-link">#Docker</a>
+      
+        <a href="/tags/Ubuntu/" class="print-no-link">#Ubuntu</a>
+      
+        <a href="/tags/AI-Agent/" class="print-no-link">#AI Agent</a>
+      
+        <a href="/tags/%E8%BF%9C%E7%A8%8B%E6%A1%8C%E9%9D%A2/" class="print-no-link">#远程桌面</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>旧笔记本改成7×24的AI办公机</div>
+      <div>https://blog.073877.xyz/2026/12/11/旧笔记本改成7×24的AI办公机/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>拾光</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月11日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/11/%E6%8B%BE%E5%85%89%E5%B0%8F%E8%AE%B0-%C2%B7-%E5%8D%9A%E5%AE%A2%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="拾光小记 · 博客使用教程">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">拾光小记 · 博客使用教程</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/11/%E8%AE%A9-Docker-%E8%87%AA%E5%B7%B1%E6%9B%B4%E6%96%B0%E8%87%AA%E5%B7%B1-Watchtower-%E5%9C%A8%E9%A3%9E%E7%89%9B-NAS-%E4%B8%8A%E7%9A%84%E6%AD%A3%E7%A1%AE%E6%89%93%E5%BC%80%E6%96%B9%E5%BC%8F/" title="让 Docker 自己更新自己：Watchtower 在飞牛 NAS 上的正确打开方式">
+                        <span class="hidden-mobile">让 Docker 自己更新自己：Watchtower 在飞牛 NAS 上的正确打开方式</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      // subtitle 是「一言 API」地址时，文案要等 fetch 回来才知道，
+      // 这里不处理，交给 banner.ejs 里的脚本取回后调用 Fluid.plugins.typing
+      if (subtitle.getAttribute('data-yiyan-url')) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/footer-runtime.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

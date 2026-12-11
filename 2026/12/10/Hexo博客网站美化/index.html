@@ -1,0 +1,1081 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon.png">
+  <link rel="icon" href="/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="拾光">
+  <meta name="keywords" content="hexo,美化,博客">
+  
+    <meta name="description" content="Hexo 默认主题叫 &#96;landscape&#96;，设计还停留在好几年前：单栏、无侧边、没有深色模式、手机上看排版很挤。它适合用来确认&quot;环境装好了&quot;，不适合拿来当门面。 而换主题几乎不花成本：不改代码、不重装环境、不动部署配置，就是把一个文件夹放进 &#96;themes&#x2F;&#96;，再改一行 &#96;theme:&#96;。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Hexo博客网站美化">
+<meta property="og:url" content="https://blog.073877.xyz/2026/12/10/Hexo%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99%E7%BE%8E%E5%8C%96/index.html">
+<meta property="og:site_name" content="拾光小记">
+<meta property="og:description" content="Hexo 默认主题叫 &#96;landscape&#96;，设计还停留在好几年前：单栏、无侧边、没有深色模式、手机上看排版很挤。它适合用来确认&quot;环境装好了&quot;，不适合拿来当门面。 而换主题几乎不花成本：不改代码、不重装环境、不动部署配置，就是把一个文件夹放进 &#96;themes&#x2F;&#96;，再改一行 &#96;theme:&#96;。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Hexo%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99%E7%BE%8E%E5%8C%96/01-pick.png">
+<meta property="article:published_time" content="2026-12-10T08:33:35.000Z">
+<meta property="article:modified_time" content="2026-12-11T03:24:46.464Z">
+<meta property="article:author" content="拾光">
+<meta property="article:tag" content="Hexo">
+<meta property="article:tag" content="Butterfly">
+<meta property="article:tag" content="主题">
+<meta property="article:tag" content="美化">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Hexo%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99%E7%BE%8E%E5%8C%96/01-pick.png">
+  
+  
+  
+    <link rel="stylesheet" href="/css/custom.css?v=20261211b">
+
+  
+  <title>Hexo博客网站美化 - 拾光小记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.073877.xyz","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>拾光小记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>主页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <i class="iconfont icon-chart"></i>
+                <span>NAS运维</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Windows系统</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <i class="iconfont icon-light"></i>
+                <span>人工智能</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <i class="iconfont icon-articles"></i>
+                <span>随笔</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-clock-fill"></i>
+                <span>时间轴</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-list"></i>
+                <span>更多</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/links/" target="_self">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>主页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-chart"></i>
+                  <span>NAS运维</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Windows系统</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-light"></i>
+                  <span>人工智能</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-articles"></i>
+                  <span>随笔</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-clock-fill"></i>
+                  <span>时间轴</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-list"></i>
+              <span>更多</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/links/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://api.073877.xyz:88/api/pc_wallpaper') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Hexo博客网站美化"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-10 16:33" pubdate>
+          2026年12月10日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          34 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Hexo博客网站美化</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>上一篇文章把站点跑起来了，但打开还是那个灰白色的默认主题——能用，只是不像自己的东西。这篇讲怎么从主题市场里挑一款，以及装 Butterfly 时到底改了哪几个文件、为什么改。</p>
+<span id="more"></span>
+
+<h2 id="一、换主题是投入产出比最高的一步"><a href="#一、换主题是投入产出比最高的一步" class="headerlink" title="一、换主题是投入产出比最高的一步"></a>一、换主题是投入产出比最高的一步</h2><p>Hexo 默认主题叫 <code>landscape</code>，设计还停留在好几年前：单栏、无侧边、没有深色模式、手机上看排版很挤。它适合用来确认”环境装好了”，不适合拿来当门面。</p>
+<p>而换主题几乎不花成本：不改代码、不重装环境、不动部署配置，就是把一个文件夹放进 <code>themes/</code>，再改一行 <code>theme:</code>。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Hexo%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99%E7%BE%8E%E5%8C%96/01-pick.png" srcset="/img/loading.gif" lazyload alt="挑一件合身的外衣"></p>
+<h2 id="二、先去主题市场挑"><a href="#二、先去主题市场挑" class="headerlink" title="二、先去主题市场挑"></a>二、先去主题市场挑</h2><p>官方主题列表：</p>
+<p><a target="_blank" rel="noopener" href="https://hexo.io/themes/">https://hexo.io/themes/</a></p>
+<p>列表页每张卡片都是主题的预览图，点进去一般能看到作者的演示站点。挑的时候别看截图就下单，按这几条过滤更省时间：</p>
+<ul>
+<li><strong>有没有独立的文档站</strong>。配置项几十上百条的主题，如果没有文档，等于买回来一堆看不懂的开关。</li>
+<li><strong>最近是否还在更新</strong>。两年没提交的主题，遇上新版 Hexo 或 Node 很容易出错。</li>
+<li><strong>移动端效果</strong>。演示站点上用手机宽度看一遍，比在电脑上横着看诚实得多。</li>
+<li><strong>依赖的服务要不要钱</strong>。有些主题的搜索、评论、图床默认接的是付费服务，换成免费方案还得自己改代码。</li>
+<li><strong>配置项是否写得清楚</strong>。好的主题配置里每一项都有注释，能直接看出改哪个值会有什么效果。</li>
+</ul>
+<p>我把主题当成”给博客穿的衣服”：版型（布局）合不合身、颜色搭不搭、口袋（功能）够不够用，三件事对上就够了。</p>
+<h2 id="三、为什么拿-Butterfly-举例"><a href="#三、为什么拿-Butterfly-举例" class="headerlink" title="三、为什么拿 Butterfly 举例"></a>三、为什么拿 Butterfly 举例</h2><p>Butterfly 是中文圈里用得最多的 Hexo 主题之一，选它做例子有几个实际原因：</p>
+<ul>
+<li>有完整的中文文档站：<a target="_blank" rel="noopener" href="https://butterfly.js.org/posts/dc584b87/">https://butterfly.js.org/posts/dc584b87/</a></li>
+<li>配置项虽然多，但都有注释，能靠改配置解决大部分需求。</li>
+<li>自带首页轮播、文章目录、深色模式、本地搜索、代码高亮，不用再装一堆插件。</li>
+<li>项目活跃：<a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">https://github.com/jerryc127/hexo-theme-butterfly</a></li>
+</ul>
+<p>它的问题也很明确：可配置的东西太多，第一次打开配置文件会有点晕。所以下面按”最小可用”的顺序来，先让它跑起来，再慢慢调。</p>
+<h2 id="四、装主题：两条路，任选一条"><a href="#四、装主题：两条路，任选一条" class="headerlink" title="四、装主题：两条路，任选一条"></a>四、装主题：两条路，任选一条</h2><h3 id="方式一：命令行克隆"><a href="#方式一：命令行克隆" class="headerlink" title="方式一：命令行克隆"></a>方式一：命令行克隆</h3><p>在<strong>博客根目录</strong>（有 <code>_config.yml</code> 的那一层）执行：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">git <span class="hljs-built_in">clone</span> -b dev https://github.com/jerryc127/hexo-theme-butterfly.git themes/butterfly<br></code></pre></td></tr></table></figure>
+
+<p>这段命令里有两个地方值得解释：</p>
+<ul>
+<li><code>-b dev</code> 指定拉 <code>dev</code> 分支。<code>dev</code> 是开发分支，功能最新但也可能带着没修完的 bug；想稳一点就把 <code>-b dev</code> 去掉或改成 <code>-b master</code>。</li>
+<li><code>themes/butterfly</code> 是目标目录，<strong>这个名字不能随便改</strong>，后面 <code>theme:</code> 的值必须和它一致。</li>
+</ul>
+<p>两个前提：一是在博客根目录执行，在别处执行会把主题装到奇怪的地方；二是 <code>themes/</code> 下不能已经有同名的 <code>butterfly</code> 目录，否则会报目录已存在。</p>
+<h3 id="方式二：下载压缩包"><a href="#方式二：下载压缩包" class="headerlink" title="方式二：下载压缩包"></a>方式二：下载压缩包</h3><p>克隆经常卡在网络上（尤其是国内访问 GitHub），那就换个方式：</p>
+<ol>
+<li>打开项目地址，点绿色的 <strong>Code</strong> 按钮，选 <strong>Download ZIP</strong>。</li>
+<li>解压，把得到的文件夹**重命名为 <code>butterfly</code>**（原始名字通常带 <code>-dev</code> 或 <code>-master</code> 后缀，必须改）。</li>
+<li>整个文件夹放进博客根目录的 <code>themes/</code> 下。</li>
+</ol>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Hexo%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99%E7%BE%8E%E5%8C%96/02-two-roads.png" srcset="/img/loading.gif" lazyload alt="两条路，一条堵了就走另一条"></p>
+<p><strong>这里有个特别常见的错</strong>：解压出来是 <code>hexo-theme-butterfly-dev</code> 这样的文件夹，很多人直接把它扔进 <code>themes/</code> 就完事，结果主题不生效。正确的结构是：</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br></pre></td><td class="code"><pre><code class="hljs nix">themes<span class="hljs-symbol">/</span><br>└── butterfly<span class="hljs-symbol">/</span><br>    ├── _config.yml<br>    ├── layout<span class="hljs-symbol">/</span><br>    ├── source<span class="hljs-symbol">/</span><br>    └── ...<br></code></pre></td></tr></table></figure>
+
+<p>也就是说，<code>themes/butterfly</code> 下面应该<strong>直接</strong>能看到 <code>_config.yml</code> 和 <code>layout</code>。如果你打开是 <code>themes/butterfly/hexo-theme-butterfly-dev/_config.yml</code>，说明多套了一层，需要把里层的内容提上来。</p>
+<p>另外，如果你的 npm 源已经换成国内镜像，也可以直接 <code>npm install hexo-theme-butterfly --save</code> 安装，以后升级用 <code>npm update</code> 更省事，代价是版本更新会慢一些。</p>
+<h2 id="五、启用主题"><a href="#五、启用主题" class="headerlink" title="五、启用主题"></a>五、启用主题</h2><p>打开博客根目录的 <code>_config.yml</code>（注意是<strong>根目录这份</strong>，不是主题里那份），找到 <code>theme</code> 这一项，改成：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">theme:</span> <span class="hljs-string">butterfly</span><br></code></pre></td></tr></table></figure>
+
+<p>如果原来的值是 <code>landscape</code>，直接替换掉，不要留两行。改完保存。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Hexo%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99%E7%BE%8E%E5%8C%96/03-swap-shell.png" srcset="/img/loading.gif" lazyload alt="一行配置，整台机器换壳"></p>
+<p>三个细节别踩：</p>
+<ul>
+<li>冒号后面要有空格，<code>theme:butterfly</code> 是无效的 YAML。</li>
+<li>值不带引号也没问题，但前后别有空格和中文标点。</li>
+<li>值和 <code>themes/</code> 下的文件夹名必须完全一致，大小写也算。</li>
+</ul>
+<h2 id="六、装渲染器插件"><a href="#六、装渲染器插件" class="headerlink" title="六、装渲染器插件"></a>六、装渲染器插件</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">npm install hexo-renderer-pug hexo-renderer-stylus --save<br></code></pre></td></tr></table></figure>
+
+<p>这两行里，<code>hexo-renderer-pug</code> 是<strong>必须</strong>的：Butterfly 的模板用 pug 写，而 Hexo 默认不带 pug 渲染器，缺了它页面直接白屏。</p>
+<p><code>hexo-renderer-stylus</code> 是样式语言的渲染器，<code>hexo init</code> 生成的默认项目里通常已经带了这一条，但版本可能偏旧；一起装一遍最省事，也顺手统一版本。</p>
+<p>命令要在<strong>博客根目录</strong>执行，不要在 <code>themes/butterfly</code> 里执行——装错位置会出现 <code>Cannot find module &#39;hexo-renderer-pug&#39;</code>。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Hexo%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99%E7%BE%8E%E5%8C%96/04-joints.png" srcset="/img/loading.gif" lazyload alt="装上关节，它才站得起来"></p>
+<h2 id="七、建立自己的配置文件（这步最重要）"><a href="#七、建立自己的配置文件（这步最重要）" class="headerlink" title="七、建立自己的配置文件（这步最重要）"></a>七、建立自己的配置文件（这步最重要）</h2><p>Butterfly 的所有设置都在 <code>themes/butterfly/_config.yml</code> 里。但它有个硬规矩：<strong>不要直接改这个文件</strong>。</p>
+<p>正确做法是：</p>
+<ol>
+<li>在<strong>博客根目录</strong>新建一个文件，命名 <code>_config.butterfly.yml</code>。</li>
+<li>打开 <code>themes/butterfly/_config.yml</code>，把里面的<strong>全部内容</strong>复制过去。</li>
+<li>以后所有修改，都改根目录这份 <code>_config.butterfly.yml</code>。</li>
+</ol>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Hexo%E5%8D%9A%E5%AE%A2%E7%BD%91%E7%AB%99%E7%BE%8E%E5%8C%96/05-two-drawers.png" srcset="/img/loading.gif" lazyload alt="原配置会被覆盖，自己的那份才留得住"></p>
+<p>为什么要绕这一圈？因为主题升级时会覆盖整个 <code>themes/butterfly</code> 目录，你直接改的配置会跟着一起被冲掉。而根目录这份是独立文件，优先级比主题里那份高，升级多少次都不动它。</p>
+<p>三个容易搞混的点：</p>
+<ul>
+<li>复制的是 <code>themes/butterfly/_config.yml</code>（主题配置），<strong>不是</strong>博客根目录的 <code>_config.yml</code>（Hexo 配置）。这两个文件同名，内容完全不同，搞错会直接把博客配置写坏。</li>
+<li>复制要<strong>整份</strong>复制，不要只抄几行。缺项会导致主题报错。</li>
+<li>YAML 对缩进敏感，改的时候只能用空格，别用 Tab。缩进错一位，整段设置就失效。</li>
+</ul>
+<p>建好之后，先别急着填内容，让它跑起来看看。</p>
+<h2 id="八、本地验证，然后上线"><a href="#八、本地验证，然后上线" class="headerlink" title="八、本地验证，然后上线"></a>八、本地验证，然后上线</h2><figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">hexo cl; hexo s<br></code></pre></td></tr></table></figure>
+
+<p>打开 <code>http://localhost:4000</code>，应该能看到 Butterfly 的默认样式：左边文章列表、右边个人卡片、顶部导航。看到这个就说明主题装对了。</p>
+<p>这时候可以开始改 <code>_config.butterfly.yml</code> 里最值得先动的几项：</p>
+<ul>
+<li><code>avatar</code>：头像图片地址，建议放 <code>source/img/</code> 下，用 <code>/img/头像.png</code> 引用。</li>
+<li><code>top_img</code>：首页大图，没有就用默认渐变。</li>
+<li><code>nav</code>：顶部导航，注意路径要和 <code>source/</code> 下的页面文件对应。</li>
+<li><code>social</code>：社交图标，填 GitHub、邮箱这些。</li>
+<li><code>darkmode</code>：深色模式开关，建议开着。</li>
+<li><code>toc</code>：文章目录，长文必备。</li>
+</ul>
+<p>改完重新 <code>hexo cl; hexo s</code> 看效果。满意之后发布：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">hexo cl; hexo g; hexo d<br></code></pre></td></tr></table></figure>
+
+<p>如果你按上一篇接了 Cloudflare Pages，推上去它会自动重新部署，两个地址都能看到新皮肤。</p>
+<h2 id="九、几个容易卡住的地方"><a href="#九、几个容易卡住的地方" class="headerlink" title="九、几个容易卡住的地方"></a>九、几个容易卡住的地方</h2><ul>
+<li><strong>整页白屏</strong>：<code>hexo-renderer-pug</code> 没装，或者装到了主题目录里。</li>
+<li><strong>有内容但没样式</strong>：<code>hexo-renderer-stylus</code> 缺失或版本太旧，把第六节那条命令重跑一遍。</li>
+<li><strong>主题完全没反应</strong>：<code>theme:</code> 的值和 <code>themes/</code> 下的目录名不一致；或者改完没执行 <code>hexo cl</code>，仍在读旧的生成文件。</li>
+<li><strong>配置改了不生效</strong>：<code>_config.butterfly.yml</code> 没放在博客根目录，或者里面缩进错了，YAML 解析失败会静默忽略。</li>
+<li>**<code>themes/butterfly</code> 里没有 <code>_config.yml</code>**：压缩包套了一层文件夹，需要把内层提上来。</li>
+<li><strong>克隆报 <code>Could not read from remote repository</code> 或 443 超时</strong>：网络问题，直接走压缩包方式。</li>
+<li><strong>升级后设置全丢</strong>：因为改的是主题目录里的 <code>_config.yml</code>。把改动挪到根目录那份就能避免。</li>
+</ul>
+<h2 id="十、接下来可以往哪儿调"><a href="#十、接下来可以往哪儿调" class="headerlink" title="十、接下来可以往哪儿调"></a>十、接下来可以往哪儿调</h2><p>主题跑通之后，值得排优先级的三件事：</p>
+<ol>
+<li><strong>首页信息架构</strong>：顶部导航放哪几个入口、首页要不要轮播、文章列表显示摘要还是全文。</li>
+<li><strong>阅读体验</strong>：正文字号、行高、代码块主题、文章目录位置。这几项直接影响别人愿不愿意读完。</li>
+<li><strong>配套功能</strong>：本地搜索（<code>local_search</code>）、评论（Giscus &#x2F; Twikoo）、字数统计、文章封面。</li>
+</ol>
+<p>主题的完整配置项和说明都在官方文档里，改之前先读对应那一段，比在配置文件里盲试快得多：</p>
+<ul>
+<li>Butterfly 文档：<a target="_blank" rel="noopener" href="https://butterfly.js.org/posts/dc584b87/">https://butterfly.js.org/posts/dc584b87/</a></li>
+<li>项目地址：<a target="_blank" rel="noopener" href="https://github.com/jerryc127/hexo-theme-butterfly">https://github.com/jerryc127/hexo-theme-butterfly</a></li>
+<li>主题市场：<a target="_blank" rel="noopener" href="https://hexo.io/themes/">https://hexo.io/themes/</a></li>
+<li>原教程：<a target="_blank" rel="noopener" href="https://skilladd.org/2025/04/03/3.Hexo%E5%8D%9A%E5%AE%A2%E7%BE%8E%E5%8C%96/">https://skilladd.org/2025/04/03/3.Hexo%E5%8D%9A%E5%AE%A2%E7%BE%8E%E5%8C%96/</a></li>
+</ul>
+<p>最后一句实话：主题换完的头两天最容易陷入”再调一个参数”的循环。设个界限，把首页、导航、深色模式定下来，剩下的时间拿去写文章——好看的模板遍地都是，能持续更新的博客才是稀缺的。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E9%9A%8F%E7%AC%94/" class="category-chain-item">随笔</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Hexo/" class="print-no-link">#Hexo</a>
+      
+        <a href="/tags/Butterfly/" class="print-no-link">#Butterfly</a>
+      
+        <a href="/tags/%E4%B8%BB%E9%A2%98/" class="print-no-link">#主题</a>
+      
+        <a href="/tags/%E7%BE%8E%E5%8C%96/" class="print-no-link">#美化</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Hexo博客网站美化</div>
+      <div>https://blog.073877.xyz/2026/12/10/Hexo博客网站美化/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>拾光</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月10日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/11/%E8%AE%A9-Docker-%E8%87%AA%E5%B7%B1%E6%9B%B4%E6%96%B0%E8%87%AA%E5%B7%B1-Watchtower-%E5%9C%A8%E9%A3%9E%E7%89%9B-NAS-%E4%B8%8A%E7%9A%84%E6%AD%A3%E7%A1%AE%E6%89%93%E5%BC%80%E6%96%B9%E5%BC%8F/" title="让 Docker 自己更新自己：Watchtower 在飞牛 NAS 上的正确打开方式">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">让 Docker 自己更新自己：Watchtower 在飞牛 NAS 上的正确打开方式</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/10/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/" title="hexo博客搭建指南">
+                        <span class="hidden-mobile">hexo博客搭建指南</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      // subtitle 是「一言 API」地址时，文案要等 fetch 回来才知道，
+      // 这里不处理，交给 banner.ejs 里的脚本取回后调用 Fluid.plugins.typing
+      if (subtitle.getAttribute('data-yiyan-url')) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/footer-runtime.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>

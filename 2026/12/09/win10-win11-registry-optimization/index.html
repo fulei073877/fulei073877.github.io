@@ -1,0 +1,1247 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon.png">
+  <link rel="icon" href="/favicon.png">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="拾光">
+  <meta name="keywords" content="注册表优化,Win11美化,右键菜单,系统精简,隐私设置">
+  
+    <meta name="description" content="一份可以分模块导入的 Windows 注册表优化合集，覆盖任务栏美化、右键增强、菜单精简、资源管理器、隐私与安全开关，附风险分级、原文修正项和回滚办法。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Win10&#x2F;Win11 系统全能优化注册表合集：13 个模块挨个拆一遍">
+<meta property="og:url" content="https://blog.073877.xyz/2026/12/09/win10-win11-registry-optimization/index.html">
+<meta property="og:site_name" content="拾光小记">
+<meta property="og:description" content="一份可以分模块导入的 Windows 注册表优化合集，覆盖任务栏美化、右键增强、菜单精简、资源管理器、隐私与安全开关，附风险分级、原文修正项和回滚办法。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/win10-win11-registry-optimization/01-module-risk.png">
+<meta property="article:published_time" content="2026-12-09T13:40:00.000Z">
+<meta property="article:modified_time" content="2026-12-09T13:40:00.000Z">
+<meta property="article:author" content="拾光">
+<meta property="article:tag" content="Windows">
+<meta property="article:tag" content="注册表">
+<meta property="article:tag" content="系统优化">
+<meta property="article:tag" content="Windows11">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/win10-win11-registry-optimization/01-module-risk.png">
+  
+  
+  
+    <link rel="stylesheet" href="/css/custom.css?v=20261211b">
+
+  
+  <title>Win10/Win11 系统全能优化注册表合集：13 个模块挨个拆一遍 - 拾光小记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.073877.xyz","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>拾光小记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>主页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <i class="iconfont icon-chart"></i>
+                <span>NAS运维</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Windows系统</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <i class="iconfont icon-light"></i>
+                <span>人工智能</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <i class="iconfont icon-articles"></i>
+                <span>随笔</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-clock-fill"></i>
+                <span>时间轴</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-list"></i>
+                <span>更多</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/links/" target="_self">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>主页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-chart"></i>
+                  <span>NAS运维</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Windows系统</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-light"></i>
+                  <span>人工智能</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-articles"></i>
+                  <span>随笔</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-clock-fill"></i>
+                  <span>时间轴</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-list"></i>
+              <span>更多</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/links/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://api.073877.xyz:88/api/pc_wallpaper') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="Win10/Win11 系统全能优化注册表合集：13 个模块挨个拆一遍"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-09 21:40" pubdate>
+          2026年12月9日 晚上
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          28k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          231 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">Win10/Win11 系统全能优化注册表合集：13 个模块挨个拆一遍</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <h2 id="前言"><a href="#前言" class="headerlink" title="前言"></a>前言</h2><p>网上流传的这类”系统优化 .reg”通常有两个问题：一是写成一大坨，出问题不知道是哪一段；二是从 Word 或网页复制时反斜杠被吞掉、引号没转义，导入后要么报错，要么悄悄生成一堆无用的键。</p>
+<p>这篇把同一套内容按功能拆成 13 个模块，每一块都独立成段，可以只导其中一段。顺手修掉了原文里 5 处会导致导入失败或失效的写法，也标出了哪些是 Win7&#x2F;Win8 时代的遗产、在 Win11 上已经没有作用。</p>
+<p>我的态度先摆在前面：<strong>美化、右键增强、菜单精简这几块随便用；性能、隐私、服务这几块挑着用；安全类（Defender、防火墙、UAC、驱动签名）建议一条都不要导。</strong> 后面每一节都会说明原因。</p>
+<h2 id="模块总览"><a href="#模块总览" class="headerlink" title="模块总览"></a>模块总览</h2><table>
+<thead>
+<tr>
+<th>模块</th>
+<th>主要改动</th>
+<th>收益</th>
+<th>风险</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>一 任务栏美化</td>
+<td>透明、秒表、主题色</td>
+<td>立刻可见</td>
+<td>无</td>
+</tr>
+<tr>
+<td>二 护眼配色</td>
+<td>窗口背景改豆沙绿</td>
+<td>护眼</td>
+<td>部分应用不跟随</td>
+</tr>
+<tr>
+<td>三 右键增强</td>
+<td>复制路径、记事本打开、取权限</td>
+<td>效率</td>
+<td>无</td>
+</tr>
+<tr>
+<td>四 精简右键</td>
+<td>删掉几十条菜单项</td>
+<td>界面干净</td>
+<td>只能靠备份回滚</td>
+</tr>
+<tr>
+<td>五 新建菜单精简</td>
+<td>删 ShellNew</td>
+<td>清单变短</td>
+<td>有硬编码路径</td>
+</tr>
+<tr>
+<td>六 资源管理器</td>
+<td>快速访问、路径、预览、自动播放</td>
+<td>顺手</td>
+<td>无</td>
+</tr>
+<tr>
+<td>七 开始菜单与通知</td>
+<td>关推荐、隐藏图标</td>
+<td>清爽</td>
+<td>通知会全静音</td>
+</tr>
+<tr>
+<td>八 UAC</td>
+<td>关闭用户账户控制</td>
+<td>少弹窗</td>
+<td>高，商店应用全挂</td>
+</tr>
+<tr>
+<td>九 系统还原</td>
+<td>关闭还原点</td>
+<td>省空间</td>
+<td>高，出问题没后悔药</td>
+</tr>
+<tr>
+<td>十 遥测与错误报告</td>
+<td>关数据上报</td>
+<td>隐私</td>
+<td>家庭版部分无效</td>
+</tr>
+<tr>
+<td>十一 OneDrive &#x2F; 小娜 &#x2F; 录制</td>
+<td>关同步、关 GameDVR</td>
+<td>省资源</td>
+<td>OneDrive 用户慎用</td>
+</tr>
+<tr>
+<td>十二 Defender &#x2F; SmartScreen</td>
+<td>关闭防护与信誉检查</td>
+<td>没有</td>
+<td>极高，别导</td>
+</tr>
+<tr>
+<td>十三 自动运行与共享</td>
+<td>禁 U 盘自动播放</td>
+<td>安全</td>
+<td>无</td>
+</tr>
+</tbody></table>
+<p>分界线大概是这样：<strong>左边的闸刀随便推，右边那几个贴着红封条的不动。</strong></p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/win10-win11-registry-optimization/01-module-risk.png" srcset="/img/loading.gif" lazyload alt="十几个模块里，前半段随便推，最后三个碰不得"></p>
+<h2 id="使用方法"><a href="#使用方法" class="headerlink" title="使用方法"></a>使用方法</h2><p><strong>第一步：一个模块一个文件。</strong> 不要全选存成一个 .reg。按模块分开存（<code>01-美化.reg</code>、<code>02-护眼.reg</code>……），哪天右键菜单被删多了，只回滚那一个文件就行。</p>
+<p><strong>第二步：编码选 ANSI。</strong> 记事本”另存为”时把编码从 UTF-8 改成 ANSI（也就是 GBK）。存成 UTF-8 且带 BOM 的话，中文菜单项会变成乱码；存成不带 <code>Windows Registry Editor Version 5.00</code> 首行的纯文本，双击会提示”并非有效的注册表脚本”。</p>
+<p><strong>第三步：先备份。</strong> 导入前在 regedit 里”文件 → 导出”，或者用命令行更省事：</p>
+<figure class="highlight nix"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs nix">reg export HKCU <span class="hljs-string">&quot;%USERPROFILE%<span class="hljs-char escape_">\D</span>esktop<span class="hljs-char escape_">\b</span>ackup_hkcu.reg&quot;</span> <span class="hljs-symbol">/y</span><br>reg export HKLM <span class="hljs-string">&quot;%USERPROFILE%<span class="hljs-char escape_">\D</span>esktop<span class="hljs-char escape_">\b</span>ackup_hklm.reg&quot;</span> <span class="hljs-operator">/</span>y<br></code></pre></td></tr></table></figure>
+
+<p><code>[-HKEY_...]</code> 这类”删除”动作是不可逆的，删掉的键在原处不会留下任何痕迹，回滚时唯一能依靠的就是这两份备份。模块九会关掉系统还原，所以别指望”出问题还原一下”。</p>
+<p>备份这件事，说到底就是把整棵注册表拓到一张纸上收进抽屉——改坏了，你能做的只有把那张纸盖回去。</p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/win10-win11-registry-optimization/02-backup-rubbing.png" srcset="/img/loading.gif" lazyload alt="先拓一份，收进抽屉，出事才有一张纸能盖回去"></p>
+<p><strong>第四步：让它生效。</strong> 大部分改完要重启资源管理器（任务管理器 → Windows 资源管理器 → 重新启动），配色和 UAC 那几项要注销或重启。</p>
+<h2 id="一、任务栏与界面美化"><a href="#一、任务栏与界面美化" class="headerlink" title="一、任务栏与界面美化"></a>一、任务栏与界面美化</h2><p>这一组几乎全是开关，改了立刻能看见，试错成本最低。</p>
+<ul>
+<li><code>UseOLEDTaskbarTransparency</code>：只对 OLED 屏或开了 HDR 的设备有实际观感，普通屏看不出差别。</li>
+<li><code>ShowSecondsInSystemClock</code>：任务栏时钟显示秒。这是我用得最久的一条，微软至今没给图形开关。</li>
+<li><code>EnableMtcUvc</code>：还原旧版音量弹窗。Win11 的音量面板已经重写，这条无效。</li>
+<li>语言栏、超级按钮（Charms）、EdgeUI 那几条是 Win8&#x2F;10 时代的遗产，Win11 上无害但也无效果。</li>
+</ul>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 任务栏透明度（OLED 设备观感更明显）<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>]<br><span class="hljs-string">&quot;UseOLEDTaskbarTransparency&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 任务栏时间显示秒<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>]<br><span class="hljs-string">&quot;ShowSecondsInSystemClock&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 还原旧版音量弹窗（<span class="hljs-title class_">Win11</span> 无效）<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span> NT\<span class="hljs-title class_">CurrentVersion</span>\MTCUVC]<br><span class="hljs-string">&quot;EnableMtcUvc&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 解决任务栏被屏幕键盘遮挡<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">StigRegKey</span>\<span class="hljs-title class_">Typing</span>\<span class="hljs-title class_">TaskbarAvoidanceEnabled</span>]<br><span class="hljs-string">&quot;Enable&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 语言栏收进任务栏，去掉帮助按钮<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\CTF\MSUTB]<br><span class="hljs-string">&quot;ShowDeskBand&quot;</span>=dword:<span class="hljs-number">00000001</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\CTF\<span class="hljs-title class_">LangBar</span>]<br><span class="hljs-string">&quot;ShowStatus&quot;</span>=dword:<span class="hljs-number">00000004</span><br><span class="hljs-string">&quot;ExtraIconsOnMinimized&quot;</span>=dword:<span class="hljs-number">00000000</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\CTF\<span class="hljs-title class_">LangBar</span>\<span class="hljs-title class_">ItemState</span>\&#123;<span class="hljs-title class_">ED9D5450</span>-<span class="hljs-title class_">EBE6</span>-<span class="hljs-number">4255</span>-<span class="hljs-number">8289</span>-<span class="hljs-title class_">F8A31E687228</span>&#125;]<br><span class="hljs-string">&quot;DemoteLevel&quot;</span>=dword:<span class="hljs-number">00000003</span><br><br>; 开始菜单、任务栏、操作中心、标题栏都用主题色<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Themes</span>\<span class="hljs-title class_">Personalize</span>]<br><span class="hljs-string">&quot;ColorPrevalence&quot;</span>=dword:<span class="hljs-number">00000001</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\DWM]<br><span class="hljs-string">&quot;ColorPrevalence&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 快捷方式不显示“快捷方式”后缀文字<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;link&quot;</span>=hex:<span class="hljs-number">00</span>,<span class="hljs-number">00</span>,<span class="hljs-number">00</span>,<span class="hljs-number">00</span><br><br>; 鼠标指到右上角不弹超级按钮（<span class="hljs-title class_">Win8</span> 遗产）<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">EdgeUI</span>]<br><span class="hljs-string">&quot;DisableCharms&quot;</span>=dword:<span class="hljs-number">00000001</span><br></code></pre></td></tr></table></figure>
+
+<p>最后那条 <code>link</code> 是二进制值，手抄容易错，建议直接用备份里导出的形式。改完注销才会刷新快捷方式名字。</p>
+<h2 id="二、护眼配色与窗口显示"><a href="#二、护眼配色与窗口显示" class="headerlink" title="二、护眼配色与窗口显示"></a>二、护眼配色与窗口显示</h2><p><code>202 234 206</code> 就是流传很久的”豆沙绿”，对应 <code>#CAEACE</code>。它改的是经典窗口背景色，只对仍然使用系统画刷的老界面生效——记事本、部分系统对话框、一些老软件会变绿，浏览器、VS Code 这类自己画背景的应用不会跟。</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 豆沙绿护眼配色<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Control</span> <span class="hljs-title class_">Panel</span>\<span class="hljs-title class_">Colors</span>]<br><span class="hljs-string">&quot;Window&quot;</span>=<span class="hljs-string">&quot;202 234 206&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Themes</span>\<span class="hljs-title class_">DefaultColors</span>\<span class="hljs-title class_">Standard</span>]<br><span class="hljs-string">&quot;Window&quot;</span>=dword:00caeace<br><br>; 显示受保护的系统文件时不再弹警告<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>\<span class="hljs-title class_">Folder</span>\<span class="hljs-title class_">SuperHidden</span>]<br><span class="hljs-string">&quot;WarningIfNotDefault&quot;</span>=-<br></code></pre></td></tr></table></figure>
+
+<p>第二段 <code>DefaultColors\Standard</code> 是 XP 时代的键，现在主要是兼容性作用，主效果来自 <code>HKCU\Control Panel\Colors</code>。<code>=-</code> 表示删除该值，所以第二块要重新导入备份才能还原。</p>
+<h2 id="三、右键菜单增强"><a href="#三、右键菜单增强" class="headerlink" title="三、右键菜单增强"></a>三、右键菜单增强</h2><p>四条实用项：复制路径、用记事本打开、右键取管理员权限、右键重启资源管理器。</p>
+<p>有两处必须提醒。<strong>一是命令里的引号要写成 <code>\&quot;</code>。</strong> 原文写的是 <code>@=&quot;mshta vbscript:clipboarddata.setdata(&quot;text&quot;,&quot;%1&quot;)(close)&quot;</code>，内层引号没转义，regedit 会认为字符串在中途就结束了，导入直接报”格式错误”。<strong>二是 <code>tskill</code> 已经是被微软标记弃用的命令</strong>，Win11 部分版本里调不动 explorer，如果右键”重启资源管理器”没反应，把命令换成 <code>taskkill /f /im explorer.exe &amp; start explorer</code> 即可。</p>
+<figure class="highlight nsis"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br></pre></td><td class="code"><pre><code class="hljs nsis">Windows Registry Editor Version <span class="hljs-number">5.00</span><br><br><span class="hljs-comment">; 右键：复制文件夹 / 文件路径</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\<span class="hljs-literal">Directory</span>\shell\copypath]<br>@=<span class="hljs-string">&quot;复制文件夹路径&quot;</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\<span class="hljs-literal">Directory</span>\shell\copypath\command]<br>@=<span class="hljs-string">&quot;mshta vbscript:clipboarddata.setdata(\&quot;</span>text\<span class="hljs-string">&quot;,\&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot;)(close)&quot;</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\*\shell\copypath]<br>@=<span class="hljs-string">&quot;复制文件路径&quot;</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\*\shell\copypath\command]<br>@=<span class="hljs-string">&quot;mshta vbscript:clipboarddata.setdata(\&quot;</span>text\<span class="hljs-string">&quot;,\&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot;)(close)&quot;</span><br><br><span class="hljs-comment">; 右键：用记事本打开</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\*\shell\Notepad]<br>@=<span class="hljs-string">&quot;用记事本打开&quot;</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\*\shell\Notepad\Command]<br>@=<span class="hljs-string">&quot;notepad %1&quot;</span><br><br><span class="hljs-comment">; 文件夹空白处右键：重启资源管理器</span><br>[<span class="hljs-params">HKEY_LOCAL_MACHINE</span>\SOFTWARE\Classes\<span class="hljs-literal">Directory</span>\background\shell\RestartExplorer]<br>@=<span class="hljs-string">&quot;重启资源管理器&quot;</span><br>[<span class="hljs-params">HKEY_LOCAL_MACHINE</span>\SOFTWARE\Classes\<span class="hljs-literal">Directory</span>\background\shell\RestartExplorer\Command]<br>@=<span class="hljs-string">&quot;tskill explorer&quot;</span><br><br><span class="hljs-comment">; 右键：取得所有权（原版叫“获取最牛逼的权限”，这里改了名）</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\*\shell\runas]<br>@=<span class="hljs-string">&quot;取得管理员权限&quot;</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\*\shell\runas\command]<br>@=<span class="hljs-string">&quot;cmd.exe /c takeown /f \&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot; &amp;&amp; icacls \&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot; /grant administrators:F&quot;</span><br><span class="hljs-string">&quot;IsolatedCommand&quot;</span>=<span class="hljs-string">&quot;cmd.exe /c takeown /f \&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot; &amp;&amp; icacls \&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot; /grant administrators:F&quot;</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\<span class="hljs-literal">Directory</span>\shell\runas]<br>@=<span class="hljs-string">&quot;取得管理员权限&quot;</span><br><span class="hljs-string">&quot;NoWorkingDirectory&quot;</span>=<span class="hljs-string">&quot;&quot;</span><br>[<span class="hljs-params">HKEY_CLASSES_ROOT</span>\<span class="hljs-literal">Directory</span>\shell\runas\command]<br>@=<span class="hljs-string">&quot;cmd.exe /c takeown /f \&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot; /r /d y &amp;&amp; icacls \&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot; /grant administrators:F /t&quot;</span><br><span class="hljs-string">&quot;IsolatedCommand&quot;</span>=<span class="hljs-string">&quot;cmd.exe /c takeown /f \&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot; /r /d y &amp;&amp; icacls \&quot;</span>%<span class="hljs-number">1</span>\<span class="hljs-string">&quot; /grant administrators:F /t&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>“取得管理员权限”用的是 <code>takeown</code> + <code>icacls</code>，会真的把对象所有者改成 Administrators 并给你完全控制。这是<strong>破坏性最大的一个右键项</strong>：对系统目录误点一次，权限就回不去了。日常够用的话，建议只保留复制路径和记事本两条。</p>
+<h2 id="四、精简右键菜单"><a href="#四、精简右键菜单" class="headerlink" title="四、精简右键菜单"></a>四、精简右键菜单</h2><p>这一节全是删除（<code>[-HKEY_...]</code>）。删掉之后原生界面里没有任何”恢复默认”按钮，只能靠导入备份。所以导之前一定先导出 <code>HKCU</code> 和 <code>HKCR</code>。</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br><span class="line">60</span><br><span class="line">61</span><br><span class="line">62</span><br><span class="line">63</span><br><span class="line">64</span><br><span class="line">65</span><br><span class="line">66</span><br><span class="line">67</span><br><span class="line">68</span><br><span class="line">69</span><br><span class="line">70</span><br><span class="line">71</span><br><span class="line">72</span><br><span class="line">73</span><br><span class="line">74</span><br><span class="line">75</span><br><span class="line">76</span><br><span class="line">77</span><br><span class="line">78</span><br><span class="line">79</span><br><span class="line">80</span><br><span class="line">81</span><br><span class="line">82</span><br><span class="line">83</span><br><span class="line">84</span><br><span class="line">85</span><br><span class="line">86</span><br><span class="line">87</span><br><span class="line">88</span><br><span class="line">89</span><br><span class="line">90</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 去掉右键“打印”<br>[-HKEY_CLASSES_ROOT\batfile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\cmdfile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\fonfile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\htmlfile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\inffile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\inifile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">InternetShortcut</span>\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\E.<span class="hljs-title class_">Document</span>\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">JSEFile</span>\<span class="hljs-title class_">Shell</span>\<span class="hljs-title class_">Print</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">JSFile</span>\<span class="hljs-title class_">Shell</span>\<span class="hljs-title class_">Print</span>]<br>[-HKEY_CLASSES_ROOT\otffile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\pfmfile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\regfile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\ttcfile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\ttffile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\txtfile\shell\<span class="hljs-built_in">print</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">VBEFile</span>\<span class="hljs-title class_">Shell</span>\<span class="hljs-title class_">Print</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">VBSFile</span>\<span class="hljs-title class_">Shell</span>\<span class="hljs-title class_">Print</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">WSFFile</span>\<span class="hljs-title class_">Shell</span>\<span class="hljs-title class_">Print</span>]<br>[-HKEY_CLASSES_ROOT\zapfile\shell\<span class="hljs-built_in">print</span>]<br><br>; 去掉“包含到库中”“还原以前的版本”“共享”“授予访问权限”<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">Folder</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Library</span> <span class="hljs-title class_">Location</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">Directory</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;596AB062-<span class="hljs-title class_">B4D2</span>-<span class="hljs-number">4215</span>-9F74-<span class="hljs-title class_">E9109B0A8153</span>&#125;]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;596AB062-<span class="hljs-title class_">B4D2</span>-<span class="hljs-number">4215</span>-9F74-<span class="hljs-title class_">E9109B0A8153</span>&#125;]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">AllFilesystemObjects</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;596AB062-<span class="hljs-title class_">B4D2</span>-<span class="hljs-number">4215</span>-9F74-<span class="hljs-title class_">E9109B0A8153</span>&#125;]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\*\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">ModernSharing</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\*\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Directory</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Directory</span>\background\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">LibraryFolder</span>\background\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br><br>; 去掉磁盘右键的“启用 <span class="hljs-title class_">BitLocker</span>”<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\shell\encrypt-bde-elev]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\shell\encrypt-bde]<br><br>; 去掉“兼容性疑难解答”<br>[-HKEY_CLASSES_ROOT\batfile\<span class="hljs-title class_">ShellEx</span>\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Compatibility</span>]<br>[-HKEY_CLASSES_ROOT\cmdfile\<span class="hljs-title class_">ShellEx</span>\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Compatibility</span>]<br>[-HKEY_CLASSES_ROOT\exefile\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Compatibility</span>]<br>[-HKEY_CLASSES_ROOT\lnkfile\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Compatibility</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">Msi</span>.<span class="hljs-title class_">Package</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Compatibility</span>]<br><br>; 去掉英特尔显卡右键<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">Directory</span>\background\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\igfxDTCM]<br>[-HKEY_CLASSES_ROOT\.<span class="hljs-keyword">library</span>-ms]<br><br>; 去掉杀软右键、加密、便携设备、刻录、发送到磁盘驱动器<br>[-HKEY_CLASSES_ROOT\*\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\EPP]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Directory</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\EPP]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\<span class="hljs-title class_">MenuMgr</span>\<span class="hljs-title class_">ShellEx</span>\<span class="hljs-title class_">ContextMenuHandlers</span>\EPP]<br>[-HKEY_CLASSES_ROOT\*\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Open</span> <span class="hljs-title class_">With</span> <span class="hljs-title class_">EncryptionMenu</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Directory</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">EncryptionMenu</span>]<br>[-HKEY_CLASSES_ROOT\*\<span class="hljs-title class_">MenuMgr</span>\<span class="hljs-title class_">ShellEx</span>\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Open</span> <span class="hljs-title class_">With</span> <span class="hljs-title class_">EncryptionMenu</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\<span class="hljs-title class_">MenuMgr</span>\<span class="hljs-title class_">ShellEx</span>\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;<span class="hljs-title class_">D6791A63</span>-<span class="hljs-title class_">E7E2</span>-4fee-<span class="hljs-title class_">BF52</span>-5DED8E86E9B8&#125;]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\<span class="hljs-title class_">MenuMgr</span>\<span class="hljs-title class_">ShellEx</span>\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;fbeb8a05-beee-<span class="hljs-number">4442</span>-804e-409d6c4515e9&#125;]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\<span class="hljs-title class_">MenuMgr</span>\<span class="hljs-title class_">ShellEx</span>\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">EnhancedStorageShell</span>]<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;NoDrivesInSendToMenu&quot;</span>=dword:<span class="hljs-number">00000001</span><br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">AllFilesystemObjects</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;474C98EE-<span class="hljs-title class_">CF3D</span>-41f5-<span class="hljs-number">80E3</span>-4AAB0AB04301&#125;]<br><br>; 去掉“还原以前的版本”“共享”等另一批入口<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Directory</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Offline</span> <span class="hljs-title class_">Files</span>]<br>@=<span class="hljs-string">&quot;&#123;474C98EE-CF3D-41f5-80E3-4AAB0AB04301&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Folder</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Offline</span> <span class="hljs-title class_">Files</span>]<br>@=<span class="hljs-string">&quot;&#123;474C98EE-CF3D-41f5-80E3-4AAB0AB04301&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\*\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>@=<span class="hljs-string">&quot;&#123;f81e9010-6ea4-11ce-a7ff-00aa003ca9f6&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Directory</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>@=<span class="hljs-string">&quot;&#123;f81e9010-6ea4-11ce-a7ff-00aa003ca9f6&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Directory</span>\background\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>@=<span class="hljs-string">&quot;&#123;f81e9010-6ea4-11ce-a7ff-00aa003ca9f6&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>@=<span class="hljs-string">&quot;&#123;f81e9010-6ea4-11ce-a7ff-00aa003ca9f6&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">LibraryFolder</span>\background\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">Sharing</span>]<br>@=<span class="hljs-string">&quot;&#123;f81e9010-6ea4-11ce-a7ff-00aa003ca9f6&#125;&quot;</span><br><br>; 磁盘右键：去掉便携设备菜单<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;fbeb8a05-beee-<span class="hljs-number">4442</span>-804e-409d6c4515e9&#125;]<br>@=<span class="hljs-string">&quot;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Drive</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;<span class="hljs-title class_">D6791A63</span>-<span class="hljs-title class_">E7E2</span>-4fee-<span class="hljs-title class_">BF52</span>-5DED8E86E9B8&#125;]<br><span class="hljs-string">&quot;&#123;D6791A63-E7E2-4fee-BF52-5DED8E86E9B8&#125;&quot;</span>=<span class="hljs-string">&quot;Portable Devices Menu&quot;</span><br><br>; 去掉回收站的“固定到开始屏幕”<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Folder</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\<span class="hljs-title class_">PintoStartScreen</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">Folder</span>\shellex\<span class="hljs-title class_">ContextMenuHandlers</span>\&#123;a2a9545d-a0c2-42b4-<span class="hljs-number">9708</span>-a0b2badd77c8&#125;]<br></code></pre></td></tr></table></figure>
+
+<p>三个副作用要先知道：删掉 <code>Sharing</code> 和 <code>ModernSharing</code> 之后，局域网里”右键共享文件夹”这个入口就没了，靠它给同事开共享的人别删；删掉 <code>EPP</code> 会连第三方杀软（火绒、360）的”扫描此项”一起消失；<code>NoDrivesInSendToMenu</code> 会让”发送到”里看不到 U 盘和本地磁盘。</p>
+<p>顺带说明：这批 CLSID 在 Win11 的”显示更多选项”里依然生效，24H2 之后个别项被系统忽略，属正常现象。</p>
+<p>删项和前面所有改动最大的区别是：它没有”改回默认”这个选项。撕下来那一张，装不回去。</p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/win10-win11-registry-optimization/03-delete-irreversible.png" srcset="/img/loading.gif" lazyload alt="撕得下去，装不回来"></p>
+<h2 id="五、新建菜单精简"><a href="#五、新建菜单精简" class="headerlink" title="五、新建菜单精简"></a>五、新建菜单精简</h2><p><code>ShellNew</code> 只控制”新建”菜单里出现什么，不碰文件关联——删掉 <code>.txt</code> 的 ShellNew，双击 txt 照样用记事本打开，只是右键”新建”里没有”文本文档”了。</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 删掉不常用的“新建”条目<br>[-HKEY_CLASSES_ROOT\.docx\WPS.<span class="hljs-title class_">Docx</span>.<span class="hljs-number">6</span>]<br>[-HKEY_CLASSES_ROOT\.pptx\WPP.PPTX.<span class="hljs-number">6</span>]<br>[-HKEY_CLASSES_ROOT\.xlsx\ET.<span class="hljs-title class_">Xlsx</span>.<span class="hljs-number">6</span>]<br>[-HKEY_CLASSES_ROOT\.xdp\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.<span class="hljs-keyword">as</span>\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.cpt\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.contact\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.jnt\jntfile\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.zip\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.ac6\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\<span class="hljs-title class_">Briefcase</span>\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.vnd\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.rtf\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.glr\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.bfc\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.bmp\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.wav\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.doc\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_CLASSES_ROOT\.doc\<span class="hljs-title class_">WordPad</span>.<span class="hljs-title class_">Document</span>.<span class="hljs-number">1</span>\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.bfc\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.bmp\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.doc\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.rar\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.rtf\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.zip\<span class="hljs-title class_">ShellNew</span>]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Applications</span>\<span class="hljs-title class_">FlashFXP</span>.exe]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Applications</span>\moviemk.exe]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Applications</span>\mspaint.exe]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Applications</span>\shimgvw.dll]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Applications</span>\wordpad.exe]<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\<span class="hljs-title class_">Applications</span>\zipfldr.dll]<br></code></pre></td></tr></table></figure>
+
+<p>后面那几条 <code>\Classes\.rar\ShellNew</code>、<code>.zip\ShellNew</code> 是把压缩包”新建”重新指向 WinRAR 的模板文件，**路径写死了 <code>C:\Program Files\WinRAR</code>**。没装 WinRAR、或者装在 D 盘，右键”新建压缩文件”会直接报错。这两段我建议直接删掉，需要的话在 WinRAR 设置里勾”外壳集成”更稳。</p>
+<p>同理，用 WPS 或 Office 的人不要把 <code>.docx\WPS.Docx.6</code> &#x2F; <code>.pptx</code> &#x2F; <code>.xlsx</code> 那三行也删了，否则”新建 Word 文档”这个入口就没了。</p>
+<h2 id="六、资源管理器个性化"><a href="#六、资源管理器个性化" class="headerlink" title="六、资源管理器个性化"></a>六、资源管理器个性化</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br><span class="line">44</span><br><span class="line">45</span><br><span class="line">46</span><br><span class="line">47</span><br><span class="line">48</span><br><span class="line">49</span><br><span class="line">50</span><br><span class="line">51</span><br><span class="line">52</span><br><span class="line">53</span><br><span class="line">54</span><br><span class="line">55</span><br><span class="line">56</span><br><span class="line">57</span><br><span class="line">58</span><br><span class="line">59</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 快速访问不显示常用文件夹和最近文件<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;ShowFrequent&quot;</span>=dword:<span class="hljs-number">00000000</span><br><span class="hljs-string">&quot;ShowRecent&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 把“固定到快速访问”收进 <span class="hljs-title class_">Shift</span> + 右键<br>[HKEY_CLASSES_ROOT\<span class="hljs-title class_">Folder</span>\shell\pintohome]<br><span class="hljs-string">&quot;Extended&quot;</span>=<span class="hljs-string">&quot;&quot;</span><br><br>; 此电脑不重复显示可移动磁盘<br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Desktop</span>\<span class="hljs-title class_">NameSpace</span>\<span class="hljs-title class_">DelegateFolders</span>\&#123;<span class="hljs-title class_">F5FB2C77</span>-0E2F-4A16-<span class="hljs-title class_">A381</span>-3E560C68BC83&#125;]<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">WOW6432Node</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Desktop</span>\<span class="hljs-title class_">NameSpace</span>\<span class="hljs-title class_">DelegateFolders</span>\&#123;-<span class="hljs-title class_">F5FB2C77</span>-0E2F-4A16-<span class="hljs-title class_">A381</span>-3E560C68BC83&#125;]<br>@=<span class="hljs-string">&quot;Removable Drives&quot;</span><br><br>; 隐藏此电脑里的 3D 对象、下载、文档、图片、音乐、视频、桌面六个文件夹<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">FolderDescriptions</span>\&#123;7d83ee9b-<span class="hljs-number">2244</span>-<span class="hljs-number">4e70</span>-b1f5-5393042af1e4&#125;\<span class="hljs-title class_">PropertyBag</span>]<br><span class="hljs-string">&quot;ThisPCPolicy&quot;</span>=<span class="hljs-string">&quot;Hide&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">FolderDescriptions</span>\&#123;<span class="hljs-title class_">B4BFCC3A</span>-<span class="hljs-title class_">DB2C</span>-424C-<span class="hljs-title class_">B029</span>-7FE99A87C641&#125;\<span class="hljs-title class_">PropertyBag</span>]<br><span class="hljs-string">&quot;ThisPCPolicy&quot;</span>=<span class="hljs-string">&quot;Hide&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">FolderDescriptions</span>\&#123;f42ee2d3-909f-<span class="hljs-number">4907</span>-<span class="hljs-number">8871</span>-4c22fc0bf756&#125;\<span class="hljs-title class_">PropertyBag</span>]<br><span class="hljs-string">&quot;ThisPCPolicy&quot;</span>=<span class="hljs-string">&quot;Hide&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">FolderDescriptions</span>\&#123;0ddd015d-b06c-45d5-8c4c-f59713854639&#125;\<span class="hljs-title class_">PropertyBag</span>]<br><span class="hljs-string">&quot;ThisPCPolicy&quot;</span>=<span class="hljs-string">&quot;Hide&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">FolderDescriptions</span>\&#123;35286a68-3c57-41a1-bbb1-0eae73d76c95&#125;\<span class="hljs-title class_">PropertyBag</span>]<br><span class="hljs-string">&quot;ThisPCPolicy&quot;</span>=<span class="hljs-string">&quot;Hide&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">FolderDescriptions</span>\&#123;a0c69a99-21c8-<span class="hljs-number">4671</span>-<span class="hljs-number">8703</span>-7934162fcf1d&#125;\<span class="hljs-title class_">PropertyBag</span>]<br><span class="hljs-string">&quot;ThisPCPolicy&quot;</span>=<span class="hljs-string">&quot;Hide&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">FolderDescriptions</span>\&#123;31C0DD25-<span class="hljs-number">9439</span>-4F12-<span class="hljs-title class_">BF41</span>-7FF4EDA38722&#125;\<span class="hljs-title class_">PropertyBag</span>]<br><span class="hljs-string">&quot;ThisPCPolicy&quot;</span>=<span class="hljs-string">&quot;Hide&quot;</span><br><br>; 资源管理器标题栏显示完整路径<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">CabinetState</span>]<br><span class="hljs-string">&quot;FullPath&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 关掉视频/音频缩略图预览（先放常用格式，其余按同样结构补）<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.mp4\<span class="hljs-title class_">ShellEx</span>\&#123;e357fccd-a995-<span class="hljs-number">4576</span>-b01f-<span class="hljs-number">234630154e96</span>&#125;]<br>@=<span class="hljs-string">&quot;&#123;9DBD2C50-62AD-11D0-B806-00C04FD706EC&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.mp4\<span class="hljs-title class_">ShellEx</span>\&#123;<span class="hljs-title class_">BB2E617C</span>-<span class="hljs-number">0920</span>-11D1-9A0B-00C04FC2D6C1&#125;]<br>@=<span class="hljs-string">&quot;&#123;9DBD2C50-62AD-11D0-B806-00C04FD706EC&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.mkv\<span class="hljs-title class_">ShellEx</span>\&#123;e357fccd-a995-<span class="hljs-number">4576</span>-b01f-<span class="hljs-number">234630154e96</span>&#125;]<br>@=<span class="hljs-string">&quot;&#123;9DBD2C50-62AD-11D0-B806-00C04FD706EC&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.mkv\<span class="hljs-title class_">ShellEx</span>\&#123;<span class="hljs-title class_">BB2E617C</span>-<span class="hljs-number">0920</span>-11D1-9A0B-00C04FC2D6C1&#125;]<br>@=<span class="hljs-string">&quot;&#123;9DBD2C50-62AD-11D0-B806-00C04FD706EC&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.mp3\<span class="hljs-title class_">ShellEx</span>\&#123;e357fccd-a995-<span class="hljs-number">4576</span>-b01f-<span class="hljs-number">234630154e96</span>&#125;]<br>@=<span class="hljs-string">&quot;&#123;9DBD2C50-62AD-11D0-B806-00C04FD706EC&#125;&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Classes</span>\.mp3\<span class="hljs-title class_">ShellEx</span>\&#123;<span class="hljs-title class_">BB2E617C</span>-<span class="hljs-number">0920</span>-11D1-9A0B-00C04FC2D6C1&#125;]<br>@=<span class="hljs-string">&quot;&#123;9DBD2C50-62AD-11D0-B806-00C04FD706EC&#125;&quot;</span><br><br>; 禁用自动播放<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">AutoplayHandlers</span>]<br><span class="hljs-string">&quot;DisableAutoplay&quot;</span>=dword:<span class="hljs-number">00000001</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;NoDriveTypeAutoRun&quot;</span>=dword:000000dd<br><br>; 命令行补全用 <span class="hljs-title class_">Tab</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Command</span> <span class="hljs-title class_">Processor</span>]<br><span class="hljs-string">&quot;CompletionChar&quot;</span>=dword:<span class="hljs-number">00000040</span><br></code></pre></td></tr></table></figure>
+
+<p>视频预览那块原版把 <code>.3gp/.m4v/.mkv/.m4a/.mod/.avi/.wmv/.mpg/.mpeg/.mov/.mp3/.flac</code> 每个写两到三遍，一共六十多行，结构完全一样——把 <code>.mp4</code> 换成对应扩展名照抄即可，其中 <code>.avi/.wmv/.mpg/.mpeg</code> 还要多加一条 <code>\&#123;3D1975AF-0FC3-463d-8965-4DC6B5A840F4&#125;</code> 且值为空。</p>
+<p><code>ThisPCPolicy=Hide</code> 那七个 GUID 对应 3D 对象、下载、文档、图片、音乐、视频、桌面，只影响”此电脑”里的显示，文件还在原处。还原时把 <code>Hide</code> 改成 <code>Show</code>。</p>
+<p>最后两条 <code>AlwaysUnloadDll</code> &#x2F; <code>ReportAndContinue</code> 是 XP 时代的”内存优化”，在现代 Windows 上基本无感，可以跳过。</p>
+<h2 id="七、开始菜单、通知与托盘图标"><a href="#七、开始菜单、通知与托盘图标" class="headerlink" title="七、开始菜单、通知与托盘图标"></a>七、开始菜单、通知与托盘图标</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br><span class="line">27</span><br><span class="line">28</span><br><span class="line">29</span><br><span class="line">30</span><br><span class="line">31</span><br><span class="line">32</span><br><span class="line">33</span><br><span class="line">34</span><br><span class="line">35</span><br><span class="line">36</span><br><span class="line">37</span><br><span class="line">38</span><br><span class="line">39</span><br><span class="line">40</span><br><span class="line">41</span><br><span class="line">42</span><br><span class="line">43</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; <span class="hljs-title class_">Win</span>+X 菜单恢复“命令提示符”<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>]<br><span class="hljs-string">&quot;DontUsePowerShellOnWinX&quot;</span>=dword:<span class="hljs-number">00000001</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>\<span class="hljs-title class_">Xaml</span>]<br><span class="hljs-string">&quot;AllowFailFastOnAnyFailureF&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 开始菜单不显示应用建议<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">ContentDeliveryManager</span>]<br><span class="hljs-string">&quot;SystemPaneSuggestionsEnabled&quot;</span>=dword:<span class="hljs-number">00000000</span><br><span class="hljs-string">&quot;SubscribedContent-338388Enabled&quot;</span>=dword:<span class="hljs-number">00000000</span><br><span class="hljs-string">&quot;SubscribedContent-338389Enabled&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 不再“突出显示新安装的程序”<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>]<br><span class="hljs-string">&quot;Start_NotifyNewApps&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 隐藏任务视图按钮<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>]<br><span class="hljs-string">&quot;ShowTaskViewButton&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 关闭通知中心<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;DisableNotificationCenter&quot;</span>=dword:<span class="hljs-number">00000001</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;HideSCAHealth&quot;</span>=dword:<span class="hljs-number">00000001</span><br><span class="hljs-string">&quot;HideSCANetwork&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 任务栏去掉“人脉”<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>\<span class="hljs-title class_">People</span>]<br><span class="hljs-string">&quot;PeopleBand&quot;</span>=dword:<span class="hljs-number">00000000</span><br>[-HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Advanced</span>\<span class="hljs-title class_">People</span>\<span class="hljs-title class_">ContactPanel</span>]<br><br>; 关闭 <span class="hljs-title class_">Win10</span> 消息通知<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">ImmersiveShell</span>]<br><span class="hljs-string">&quot;UseActionCenterExperience&quot;</span>=dword:<span class="hljs-number">00000000</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">ImmersiveShell</span>\<span class="hljs-title class_">Launcher</span>]<br><span class="hljs-string">&quot;DisableLightDismiss&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 不自动推送安装消费级应用<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CloudContent</span>]<br><span class="hljs-string">&quot;DisableWindowsConsumerFeatures&quot;</span>=dword:<span class="hljs-number">00000001</span><br></code></pre></td></tr></table></figure>
+
+<p><code>DisableNotificationCenter=1</code> 之后点右下角时钟不会有任何反应，微信、邮件、日历提醒也一起消失——这大概是这一节里最容易后悔的一条。<code>HideSCAHealth</code> 会把盾牌图标藏起来，但安全中心本身照常工作。</p>
+<h2 id="八、UAC-与管理员令牌"><a href="#八、UAC-与管理员令牌" class="headerlink" title="八、UAC 与管理员令牌"></a>八、UAC 与管理员令牌</h2><p>先说结论：<strong>这一节最大的坑是 <code>EnableLUA=0</code>。</strong> 它不止是”不弹窗”，在 Win10&#x2F;11 上会导致 Microsoft Store 应用全部无法启动、Edge 与”设置”闪退、部分安装包装到一半失败。网上大量”优化后商店打不开”的求助都出在这里。</p>
+<p>想少弹几次，正确做法是把 UAC 滑块往下调一格（”设置 → 账户 → 更改用户账户控制设置”），而不是改注册表。</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 让内置 <span class="hljs-title class_">Administrator</span> 也走 UAC 令牌<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">System</span>]<br><span class="hljs-string">&quot;ConsentPromptBehaviorAdmin&quot;</span>=dword:<span class="hljs-number">00000005</span><br><span class="hljs-string">&quot;PromptOnSecureDesktop&quot;</span>=dword:<span class="hljs-number">00000001</span><br><span class="hljs-string">&quot;FilterAdministratorToken&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 【不建议】关闭 UAC，会导致商店应用无法运行<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">System</span>]<br><span class="hljs-string">&quot;ConsentPromptBehaviorAdmin&quot;</span>=dword:<span class="hljs-number">00000000</span><br><span class="hljs-string">&quot;EnableLUA&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 【不建议】打开 exe/bat/reg 时不再给安全提示<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Associations</span>]<br><span class="hljs-string">&quot;ModRiskFileTypes&quot;</span>=<span class="hljs-string">&quot;.bat;.exe;.reg;.vbs;.chm;.msi;.js;.cmd&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Associations</span>]<br><span class="hljs-string">&quot;ModRiskFileTypes&quot;</span>=<span class="hljs-string">&quot;.bat;.exe;.reg;.vbs;.chm;.msi;.js;.cmd&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p>注意这两组写在同一个键下，后导入的会覆盖前面的 <code>ConsentPromptBehaviorAdmin</code>，别把两段一起塞进一个文件。</p>
+<p>最后那条 <code>ModRiskFileTypes</code> 是把 <code>.exe/.bat/.reg</code> 从”高风险类型”名单里拿掉，这样一来随便从哪儿双击一个 exe 都不会再提示。这是木马最希望看到的设置，我把它列在这里只是为了说明它存在，不建议导入。</p>
+<p>“少弹一次窗”和”把门拆掉”之间差着一整扇门板——门板后面那排应用，是跟着门一起倒的。</p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/win10-win11-registry-optimization/04-uac-door.png" srcset="/img/loading.gif" lazyload alt="弹窗没了，门后那排应用跟着一起倒"></p>
+<h2 id="九、关闭系统还原与自动维护"><a href="#九、关闭系统还原与自动维护" class="headerlink" title="九、关闭系统还原与自动维护"></a>九、关闭系统还原与自动维护</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 关闭系统还原<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span> NT\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">SystemRestore</span>]<br><span class="hljs-string">&quot;RPSessionInterval&quot;</span>=dword:<span class="hljs-number">00000000</span><br><span class="hljs-string">&quot;DisableSR&quot;</span>=dword:<span class="hljs-number">00000001</span><br><span class="hljs-string">&quot;CreateFirstRunRp&quot;</span>=dword:<span class="hljs-number">00000000</span><br>[-HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span> NT\<span class="hljs-title class_">CurrentVersion</span>\SPP\<span class="hljs-title class_">Clients</span>]<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span> NT\<span class="hljs-title class_">SystemRestore</span>]<br><span class="hljs-string">&quot;DisableSR&quot;</span>=dword:<span class="hljs-number">00000001</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">Installer</span>]<br><span class="hljs-string">&quot;LimitSystemRestoreCheckpointing&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 关闭应用自动备份<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">SettingSync</span>]<br><span class="hljs-string">&quot;EnableBackupForWin8Apps&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 禁止自动维护计划<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">ScheduledDiagnostics</span>]<br><span class="hljs-string">&quot;EnabledExecution&quot;</span>=dword:<span class="hljs-number">00000000</span><br></code></pre></td></tr></table></figure>
+
+<p>省下的空间大概几 GB，代价是系统更新或装驱动翻车后没有”时光机”，最后只能进恢复环境重置。我的做法相反：把还原点上限压到 3%，而不是关掉它。真正想省空间，删 <code>C:\Windows\SoftwareDistribution\Download</code> 和休眠文件更划算（<code>powercfg -h off</code>）。</p>
+<h2 id="十、遥测、错误报告与兼容性助手"><a href="#十、遥测、错误报告与兼容性助手" class="headerlink" title="十、遥测、错误报告与兼容性助手"></a>十、遥测、错误报告与兼容性助手</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 关闭遥测（仅企业版/教育版生效，家庭版最低为 <span class="hljs-number">1</span>）<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">DataCollection</span>]<br><span class="hljs-string">&quot;AllowTelemetry&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 关闭程序兼容性助手<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">AppCompat</span>]<br><span class="hljs-string">&quot;DisablePCA&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 关闭错误报告<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Error</span> <span class="hljs-title class_">Reporting</span>]<br><span class="hljs-string">&quot;Disabled&quot;</span>=dword:<span class="hljs-number">00000001</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">PCHealth</span>\<span class="hljs-title class_">ErrorReporting</span>]<br><span class="hljs-string">&quot;DoReport&quot;</span>=dword:<span class="hljs-number">00000000</span><br><span class="hljs-string">&quot;ShowUI&quot;</span>=dword:<span class="hljs-number">00000000</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Error</span> <span class="hljs-title class_">Reporting</span>]<br><span class="hljs-string">&quot;LoggingDisabled&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 关闭客户体验改善计划<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">SQMClient</span>\<span class="hljs-title class_">Windows</span>]<br><span class="hljs-string">&quot;CEIPEnable&quot;</span>=dword:<span class="hljs-number">00000000</span><br></code></pre></td></tr></table></figure>
+
+<p><code>AllowTelemetry</code> 在家庭版和专业版会被系统强行提到 1（基本），只有企业版、教育版能压到 0，别指望它真的”完全不上报”。</p>
+<p>原文里还有三条删 <code>Speech</code>、<code>Speech Virtual</code>、<code>Speech_OneCore</code> 的条目，我没有放进来：那是用户级语音配置，删掉之后讲述人、语音识别要重新初始化，收益却几乎为零。</p>
+<h2 id="十一、OneDrive、小娜与游戏录制"><a href="#十一、OneDrive、小娜与游戏录制" class="headerlink" title="十一、OneDrive、小娜与游戏录制"></a>十一、OneDrive、小娜与游戏录制</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 降低 <span class="hljs-title class_">TimeBroker</span> 的空闲唤醒（会影响部分后台任务，谨慎）<br>[HKEY_LOCAL_MACHINE\SYSTEM\<span class="hljs-title class_">CurrentControlSet</span>\<span class="hljs-title class_">Services</span>\<span class="hljs-title class_">TimeBroker</span>]<br><span class="hljs-string">&quot;Start&quot;</span>=dword:<span class="hljs-number">00000004</span><br><br>; 关闭游戏录制 <span class="hljs-title class_">GameDVR</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">GameDVR</span>]<br><span class="hljs-string">&quot;AppCaptureEnabled&quot;</span>=dword:<span class="hljs-number">00000000</span><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">System</span>\<span class="hljs-title class_">GameConfigStore</span>]<br><span class="hljs-string">&quot;GameDVR_Enabled&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 关闭 <span class="hljs-title class_">OneDrive</span> 文件同步<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">OneDrive</span>]<br><span class="hljs-string">&quot;DisableFileSyncNGSC&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 关闭小娜<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Search</span>]<br><span class="hljs-string">&quot;AllowCortana&quot;</span>=dword:<span class="hljs-number">00000000</span><br></code></pre></td></tr></table></figure>
+
+<p><code>DisableFileSyncNGSC=1</code> 之后 OneDrive 客户端会弹”你的组织不允许使用 OneDrive 同步”，已经同步的文件夹停在原地不再更新。局域网里被 IT 策略管着的电脑判断不了是策略还是你自己改的，一样会报这个错，所以域环境别碰这条。</p>
+<h2 id="十二、Defender-与-SmartScreen"><a href="#十二、Defender-与-SmartScreen" class="headerlink" title="十二、Defender 与 SmartScreen"></a>十二、Defender 与 SmartScreen</h2><p>这一节我单独拎出来，因为它和前面十二节的性质不一样：前面是”让界面更好用”，这一节是”拆掉防护”。</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 【不建议导入】关闭 <span class="hljs-title class_">Defender</span> 实时防护<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Defender</span>]<br><span class="hljs-string">&quot;DisableAntiSpyware&quot;</span>=dword:<span class="hljs-number">00000001</span><br><span class="hljs-string">&quot;DisableRoutinelyTakingAction&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 【不建议导入】关闭 <span class="hljs-title class_">SmartScreen</span> 与钓鱼筛选<br>[HKEY_CURRENT_USER\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Internet</span> <span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">PhishingFilter</span>]<br><span class="hljs-string">&quot;EnabledV9&quot;</span>=dword:<span class="hljs-number">00000000</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;SmartScreenEnabled&quot;</span>=<span class="hljs-string">&quot;off&quot;</span><br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">MicrosoftEdge</span>\<span class="hljs-title class_">PhishingFilter</span>]<br><span class="hljs-string">&quot;EnabledV9&quot;</span>=dword:<span class="hljs-number">00000000</span><br></code></pre></td></tr></table></figure>
+
+<p>三点实话。第一，**<code>DisableAntiSpyware</code> 从 Windows 10 20H2 起就被”防篡改保护”挡住了**，导入后大概率什么都不发生，只在很老的版本上有效。第二，如果它真生效了，你现在就是裸奔状态，而 SmartScreen 那条的影响更大：它是下载 exe、打开压缩包时唯一会拦一下的东西，钓鱼站点投递的木马基本都靠这一步进去。第三，Defender 本身占用并不高，真要减负，用”排除项”把编译目录、虚拟机镜像、游戏盘排除掉，效果比关掉它好得多，也安全得多。</p>
+<p>要关的话系统设置里就有开关，不需要改注册表——这条路径我写在这里，但依旧不建议走。</p>
+<h2 id="十三、自动运行、U-盘、默认共享与网络探测"><a href="#十三、自动运行、U-盘、默认共享与网络探测" class="headerlink" title="十三、自动运行、U 盘、默认共享与网络探测"></a>十三、自动运行、U 盘、默认共享与网络探测</h2><figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br><span class="line">17</span><br><span class="line">18</span><br><span class="line">19</span><br><span class="line">20</span><br><span class="line">21</span><br><span class="line">22</span><br><span class="line">23</span><br><span class="line">24</span><br><span class="line">25</span><br><span class="line">26</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; 禁止所有驱动器自动运行（只保留光盘）<br>[HKEY_LOCAL_MACHINE\SOFTWARE\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;NoDriveTypeAutoRun&quot;</span>=dword:000000ff<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Policies</span>\<span class="hljs-title class_">Explorer</span>]<br><span class="hljs-string">&quot;NoDriveTypeAutoRun&quot;</span>=dword:000000ff<br><br>; 禁用 USB 存储设备（键鼠不受影响）<br>[HKEY_LOCAL_MACHINE\SYSTEM\<span class="hljs-title class_">CurrentControlSet</span>\<span class="hljs-title class_">Services</span>\USBSTOR]<br><span class="hljs-string">&quot;Start&quot;</span>=dword:<span class="hljs-number">00000004</span><br><br>; 关闭 C$ / ADMIN$ 等默认共享<br>[HKEY_LOCAL_MACHINE\SYSTEM\<span class="hljs-title class_">CurrentControlSet</span>\<span class="hljs-title class_">Services</span>\<span class="hljs-title class_">LanmanServer</span>\<span class="hljs-title class_">Parameters</span>]<br><span class="hljs-string">&quot;AutoShareWks&quot;</span>=dword:<span class="hljs-number">00000000</span><br><span class="hljs-string">&quot;AutoShareServer&quot;</span>=dword:<span class="hljs-number">00000000</span><br><br>; 禁止匿名枚举账户与共享<br>[HKEY_LOCAL_MACHINE\SYSTEM\<span class="hljs-title class_">CurrentControlSet</span>\<span class="hljs-title class_">Control</span>\<span class="hljs-title class_">Lsa</span>]<br><span class="hljs-string">&quot;restrictanonymous&quot;</span>=dword:<span class="hljs-number">00000001</span><br><span class="hljs-string">&quot;NoLMHash&quot;</span>=dword:<span class="hljs-number">00000001</span><br><br>; 关闭 ICMP 重定向与源路由<br>[HKEY_LOCAL_MACHINE\SYSTEM\<span class="hljs-title class_">CurrentControlSet</span>\<span class="hljs-title class_">Services</span>\<span class="hljs-title class_">Tcpip</span>\<span class="hljs-title class_">Parameters</span>]<br><span class="hljs-string">&quot;EnableICMPRedirect&quot;</span>=dword:<span class="hljs-number">00000000</span><br><span class="hljs-string">&quot;DisableIPSourceRouting&quot;</span>=dword:<span class="hljs-number">00000002</span><br></code></pre></td></tr></table></figure>
+
+<p>这里有个隐藏冲突：<strong>模块六把 <code>NoDriveTypeAutoRun</code> 设成 <code>dd</code>（只对未知类型生效），模块十三设成 <code>ff</code>（对所有驱动器生效）</strong>，两个文件一起导，后导入的赢。我的建议是只保留 <code>ff</code> 这一份，别让两份配置互相打架。</p>
+<p><code>USBSTOR</code> 的 <code>Start=4</code> 会让所有 U 盘和 USB 移动硬盘不再识别，键鼠、打印机、网卡这些 HID 和 USB 复合设备不受影响。需要拷文件的机器别导这段，或者临时把 <code>Start</code> 改回 <code>3</code> 再重启。</p>
+<p><code>AutoShareWks=0</code> 只是关掉隐藏共享，重启后 <code>net share</code> 里就看不到 <code>C$</code>，但已经被挂载的连接不受影响。域环境里如果有部署脚本依赖 <code>ADMIN$</code> 复制文件，会因此失败。</p>
+<h2 id="附录一：服务禁用清单"><a href="#附录一：服务禁用清单" class="headerlink" title="附录一：服务禁用清单"></a>附录一：服务禁用清单</h2><p>流传的”优化脚本”里另一大块是关服务。注册表里改服务就是往 <code>HKLM\SYSTEM\CurrentControlSet\Services\&lt;服务名&gt;</code> 写 <code>&quot;Start&quot;</code>：<code>2</code> 自动、<code>3</code> 手动、<code>4</code> 禁用。直接改注册表不如 <code>sc config &lt;服务名&gt; start= disabled</code> 来得稳，改完必须重启。</p>
+<table>
+<thead>
+<tr>
+<th>服务名</th>
+<th>显示名</th>
+<th>默认</th>
+<th>建议</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>DiagTrack</td>
+<td>连接用户体验和遥测</td>
+<td>自动</td>
+<td>可禁用</td>
+</tr>
+<tr>
+<td>dmwappushservice</td>
+<td>WAP 推送消息路由</td>
+<td>手动</td>
+<td>可禁用</td>
+</tr>
+<tr>
+<td>SysMain</td>
+<td>SysMain（原 Superfetch）</td>
+<td>自动</td>
+<td>SSD 可禁用，机械盘别动</td>
+</tr>
+<tr>
+<td>WSearch</td>
+<td>Windows Search</td>
+<td>自动</td>
+<td>禁用后开始菜单搜不到文件</td>
+</tr>
+<tr>
+<td>WerSvc</td>
+<td>Windows 错误报告</td>
+<td>手动</td>
+<td>可禁用</td>
+</tr>
+<tr>
+<td>Fax</td>
+<td>传真</td>
+<td>手动</td>
+<td>可禁用</td>
+</tr>
+<tr>
+<td>MapsBroker</td>
+<td>下载地图管理器</td>
+<td>自动</td>
+<td>可禁用</td>
+</tr>
+<tr>
+<td>RetailDemo</td>
+<td>零售演示服务</td>
+<td>手动</td>
+<td>可禁用</td>
+</tr>
+<tr>
+<td>WMPNetworkSvc</td>
+<td>WMP 网络共享</td>
+<td>手动</td>
+<td>可禁用</td>
+</tr>
+<tr>
+<td>TrkWks</td>
+<td>分布式链接跟踪客户端</td>
+<td>自动</td>
+<td>可禁用</td>
+</tr>
+<tr>
+<td>Spooler</td>
+<td>Print Spooler</td>
+<td>自动</td>
+<td>有打印机就留着</td>
+</tr>
+<tr>
+<td>WpnService</td>
+<td>Windows 推送通知</td>
+<td>自动</td>
+<td>禁用后所有通知失效</td>
+</tr>
+<tr>
+<td>XblAuthManager &#x2F; XblGameSave &#x2F; XboxNetApiSvc &#x2F; XboxGipSvc</td>
+<td>Xbox 相关</td>
+<td>手动</td>
+<td>不玩游戏可禁用</td>
+</tr>
+<tr>
+<td>RemoteRegistry</td>
+<td>远程注册表</td>
+<td>禁用</td>
+<td>保持禁用</td>
+</tr>
+<tr>
+<td>W32Time</td>
+<td>Windows 时间</td>
+<td>手动</td>
+<td>域环境必须保留</td>
+</tr>
+</tbody></table>
+<p>宁可少关。SysMain 和 WSearch 两个服务是论坛里争议最大的：前者在 8GB 内存的机器上确实能缓解卡顿，后者决定了你按 Win 键能不能搜到文件。机器不算老的话，关掉 DiagTrack、WerSvc、Fax、MapsBroker 这几个就够了。</p>
+<h2 id="附录二：网络与-IE-的老参数"><a href="#附录二：网络与-IE-的老参数" class="headerlink" title="附录二：网络与 IE 的老参数"></a>附录二：网络与 IE 的老参数</h2><p>这一组是最典型的”看起来专业、实际收益接近于零”。放在这里是因为很多人搜得到，我给个判断依据：千兆内网、光纤入户的环境下，下面这些值改与不改，测速结果差不出 3%。</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>; IE / 系统 HTTP 并发连接数<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Windows</span>\<span class="hljs-title class_">CurrentVersion</span>\<span class="hljs-title class_">Internet</span> <span class="hljs-title class_">Settings</span>]<br><span class="hljs-string">&quot;MaxConnectionsPerServer&quot;</span>=dword:<span class="hljs-number">00000010</span><br><span class="hljs-string">&quot;MaxConnectionsPer1_0Server&quot;</span>=dword:<span class="hljs-number">00000010</span><br><br>; TCP 端口与 TIME_WAIT（老式调参，现代系统上收益极小）<br>[HKEY_LOCAL_MACHINE\SYSTEM\<span class="hljs-title class_">CurrentControlSet</span>\<span class="hljs-title class_">Services</span>\<span class="hljs-title class_">Tcpip</span>\<span class="hljs-title class_">Parameters</span>]<br><span class="hljs-string">&quot;MaxUserPort&quot;</span>=dword:0000fffe<br><span class="hljs-string">&quot;TcpTimedWaitDelay&quot;</span>=dword:0000001e<br><br>; IE 关掉脚本调试器和页面动画<br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Microsoft</span>\<span class="hljs-title class_">Internet</span> <span class="hljs-title class_">Explorer</span>\<span class="hljs-title class_">Main</span>]<br><span class="hljs-string">&quot;Disable Script Debugger&quot;</span>=<span class="hljs-string">&quot;yes&quot;</span><br><span class="hljs-string">&quot;Play_Animations&quot;</span>=<span class="hljs-string">&quot;no&quot;</span><br></code></pre></td></tr></table></figure>
+
+<h2 id="常见问题"><a href="#常见问题" class="headerlink" title="常见问题"></a>常见问题</h2><p><strong>双击提示”并非有效的注册表脚本”。</strong> 三种原因：文件头缺 <code>Windows Registry Editor Version 5.00</code>；存成了 UTF-8 且带 BOM；里面混了全角标点。尤其是注释——**<code>.reg</code> 只认半角分号 <code>;</code>**，从网页复制时”；”这种全角分号会让整行变成非法语句，导入直接中断。</p>
+<p><strong>导进去了但没变化。</strong> 先重启资源管理器，配色和 UAC 类要注销。如果还没变化，多半是这个键在新版本已经失效：<code>EnableMtcUvc</code>、<code>DisableCharms</code>、<code>PeopleBand</code>、<code>UseOLEDTaskbarTransparency</code> 在 Win11 上都属于这一类。</p>
+<p><strong>Win11 右键里看不到新增项。</strong> Win11 默认是新版精简菜单，新增的 <code>shell</code> 项被折叠到”显示更多选项”里。想直接回到经典菜单，加这一段（24H2 起微软在部分版本上做了限制）：</p>
+<figure class="highlight dart"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br></pre></td><td class="code"><pre><code class="hljs dart"><span class="hljs-title class_">Windows</span> <span class="hljs-title class_">Registry</span> <span class="hljs-title class_">Editor</span> <span class="hljs-title class_">Version</span> <span class="hljs-number">5.00</span><br><br>[HKEY_CURRENT_USER\<span class="hljs-title class_">Software</span>\<span class="hljs-title class_">Classes</span>\CLSID\&#123;86ca1aa0-34aa-4e8b-a509-50c905bae2a2&#125;\<span class="hljs-title class_">InprocServer32</span>]<br>@=<span class="hljs-string">&quot;&quot;</span><br></code></pre></td></tr></table></figure>
+
+<p><strong>怎么撤销。</strong> 有备份就双击备份文件覆盖回去。没有备份的话：键值类（<code>dword</code>）改回原值即可，删项类（<code>[-HKEY_...]</code>）只能重建——这也是我一直强调”一个模块一个文件、导入前先导出”的原因。</p>
+<p><strong>要不要上”一键优化”工具。</strong> 不要。这类工具的问题不在于它改错了什么，而在于它一次改两百项、不给清单、不留备份，出问题你连从哪儿查都不知道。上面这十三个模块，挑三四个真正用得上的，比全导一遍安全得多。</p>
+<h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>如果只让我留五条，我会留：任务栏显示秒、右键复制路径、关闭自动播放、开始菜单关推荐、精简”新建”菜单。剩下的要么收益看运气，要么代价是一个下午的重装。</p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/win10-win11-registry-optimization/05-five-kept.png" srcset="/img/loading.gif" lazyload alt="只挑五条装进口袋，其余留在原地"></p>
+<p>改注册表这件事，成本从来不在”改”，而在”改错了怎么回去”。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/win%E7%B3%BB%E7%BB%9F/" class="category-chain-item">win系统</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Windows/" class="print-no-link">#Windows</a>
+      
+        <a href="/tags/%E6%B3%A8%E5%86%8C%E8%A1%A8/" class="print-no-link">#注册表</a>
+      
+        <a href="/tags/%E7%B3%BB%E7%BB%9F%E4%BC%98%E5%8C%96/" class="print-no-link">#系统优化</a>
+      
+        <a href="/tags/Windows11/" class="print-no-link">#Windows11</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>Win10/Win11 系统全能优化注册表合集：13 个模块挨个拆一遍</div>
+      <div>https://blog.073877.xyz/2026/12/09/win10-win11-registry-optimization/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>拾光</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月9日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                      <a href="/2026/12/10/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/" title="用 Docker 搭一个 PicX 图床">
+                        <i class="iconfont icon-arrowleft"></i>
+                        <span class="hidden-mobile">用 Docker 搭一个 PicX 图床</span>
+                        <span class="visible-mobile">上一篇</span>
+                      </a>
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/09/WebDAV/" title="Windows 通过 WebDAV 挂载注意事项">
+                        <span class="hidden-mobile">Windows 通过 WebDAV 挂载注意事项</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      // subtitle 是「一言 API」地址时，文案要等 fetch 回来才知道，
+      // 这里不处理，交给 banner.ejs 里的脚本取回后调用 Fluid.plugins.typing
+      if (subtitle.getAttribute('data-yiyan-url')) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/footer-runtime.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
