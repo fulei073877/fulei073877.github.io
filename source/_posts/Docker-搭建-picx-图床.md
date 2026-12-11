@@ -10,7 +10,7 @@ tags:
   - GitHub
   - Hexo
 categories:
-  - - ["NAS运维"]
+  - NAS运维
 keywords: PicX,Docker 图床,GitHub 图床,jsDelivr,PicX 自建
 description: 一行 docker run 把 PicX 跑起来，图片存进自己的 GitHub 仓库，顺手说清自建版为什么只能用 Token 登录、以及这件事到底值不值得做。
 

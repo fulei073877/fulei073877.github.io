@@ -10,7 +10,7 @@ menu:
   - { key: "home", link: "/", icon: "iconfont icon-home-fill", name: "主页" }
   - { key: "web", link: "/categories/NAS运维/", icon: "iconfont icon-chart", name: "NAS运维" }
   - { key: "hardware", link: "/categories/win系统/", icon: "iconfont icon-category-fill", name: "Windows系统" }
-  - { key: "ai", link: "/ai/", icon: "iconfont icon-light", name: "人工智能" }
+  - { key: "ai", link: "/categories/人工智能/", icon: "iconfont icon-light", name: "人工智能" }
   - { key: "media", link: "/categories/随笔/", icon: "iconfont icon-articles", name: "随笔" }
   - { key: "archive", link: "/archives/", icon: "iconfont icon-clock-fill", name: "时间轴" }
   - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill", name: "标签" }

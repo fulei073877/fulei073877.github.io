@@ -5,4 +5,7 @@ layout: page
 permalink: /suibi/
 ---
 
-本栏目暂无文章，正在整理中。
+<meta http-equiv="refresh" content="0; url=/categories/随笔/">
+<script>location.replace("/categories/随笔/");</script>
+
+这个栏目已经改成分类页，正在跳转到 [随笔分类](/categories/随笔/)。

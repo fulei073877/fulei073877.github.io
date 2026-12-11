@@ -126,9 +126,9 @@ index_img: $coverPath
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
 $tagsYaml
-# 分类：直接写分类名，只写一个，例如 - ["随笔"]
+# 分类：直接写分类名，只写一个，例如 - 随笔
 categories:
-    - ["$Category"]
+    - $(Format-Scalar $Category)
 # 关键词：给搜索引擎看，逗号分隔，例如 Windows,NAS,WebDAV
 keywords:
 $keyYaml
