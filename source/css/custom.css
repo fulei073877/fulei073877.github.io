@@ -214,3 +214,19 @@
   text-align: center;
   white-space: nowrap;
 }
+
+/* 访问量数字加底色，与页脚运行信息栏的小方块保持一致 */
+.footer-inner .statistics #site-pv,
+.footer-inner .statistics #site-today {
+  display: inline-block;
+  min-width: 2.1em;
+  margin: 0 0.3rem;
+  padding: 0.04em 0.45em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.38);
+  color: #4dff5a;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 6px rgba(77, 255, 90, 0.55);
+}
