@@ -59,24 +59,9 @@ git commit -q -m ("deploy: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")) 2>$null
 Write-Host ""
 Write-Host "[3/3] 推送到 GitHub……"
 
-# hosts 里写死的那个 github IP 可能已经失效，那就会一直 push 失败。
-# 这里先探一条能连上的 IP，用 curloptResolve 绕开 hosts 直连，不用管理员权限。
-$goodIp = $null
-foreach ($ip in @("140.82.112.3", "140.82.113.3", "140.82.114.3", "20.27.177.113", "4.237.22.38")) {
-    $tcp = New-Object System.Net.Sockets.TcpClient
-    if ($tcp.ConnectAsync($ip, 443).Wait(1500)) { $goodIp = $ip; $tcp.Close(); break }
-    $tcp.Close()
-}
-if ($goodIp) { Write-Host "  改走 $goodIp 连 github.com" } else { Write-Host "  没探到可用 IP，按系统 DNS 试试" }
-
 $ok = $false
 for ($i = 1; $i -le $maxTry; $i++) {
-    if ($goodIp) {
-        git -c "http.curloptResolve=github.com:443:$goodIp" push -f origin main 2>&1 | Out-Null
-    }
-    else {
-        git push -f origin main 2>&1 | Out-Null
-    }
+    git push -f origin main 2>&1 | Out-Null
     if ($LASTEXITCODE -eq 0) { $ok = $true; break }
     Write-Host "  第 $i 次没连上，5 秒后重试……"
     Start-Sleep -Seconds 5
@@ -97,12 +82,7 @@ git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
     git commit -q -m ("post: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")) 2>$null | Out-Null
     for ($i = 1; $i -le $maxTry; $i++) {
-        if ($goodIp) {
-            git -c "http.curloptResolve=github.com:443:$goodIp" push origin src 2>&1 | Out-Null
-        }
-        else {
-            git push origin src 2>&1 | Out-Null
-        }
+        git push origin src 2>&1 | Out-Null
         if ($LASTEXITCODE -eq 0) { break }
         Start-Sleep -Seconds 5
     }
