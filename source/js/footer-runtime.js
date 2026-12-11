@@ -44,10 +44,10 @@
       '<div class="rt-row">',
       '  <span class="rt-ico">\uD83D\uDD50</span>',
       '  <span class="rt-label">当前时辰：</span>',
-      '  <span class="rt-hl" id="rt-sc">--</span>',
+      '  <span class="rt-box" id="rt-sc">--</span>',
       '  <span class="rt-ico rt-gap">\u26A1</span>',
       '  <span class="rt-label">载入耗时：</span>',
-      '  <span class="rt-hl" id="rt-load">-- ms</span>',
+      '  <span class="rt-box" id="rt-load">-- ms</span>',
       '</div>'
     ].join('');
     return bar;

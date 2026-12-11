@@ -2,7 +2,24 @@
   <% let pv_texts = (theme.footer.statistics.pv_format || __('footer.pv')).split('{}') %>
   <% let uv_texts = (theme.footer.statistics.uv_format || __('footer.uv')).split('{}') %>
 
-  <% if (theme.footer.statistics.source === 'leancloud') { %>
+  <% if (theme.footer.statistics.source === 'custom') { %>
+    <% if (pv_texts.length >= 2) { %>
+      <span id="site-pv-container" style="display: none">
+        <%- pv_texts[0] %>
+        <span id="site-pv"></span>
+        <%- pv_texts[1] %>
+      </span>
+    <% } %>
+    <% if (uv_texts.length >= 2) { %>
+      <span id="site-today-container" style="display: none">
+        <%- uv_texts[0] %>
+        <span id="site-today"></span>
+        <%- uv_texts[1] %>
+      </span>
+    <% } %>
+    <script src="<%= url_for('/js/site-counter.js') %>" defer></script>
+
+  <% } else if (theme.footer.statistics.source === 'leancloud') { %>
     <% if (pv_texts.length >= 2) { %>
       <span id="leancloud-site-pv-container" style="display: none">
         <%- pv_texts[0] %>

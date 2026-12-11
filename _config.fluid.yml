@@ -114,6 +114,7 @@ footer:
   content: ''
   statistics:
     enable: true
-    source: busuanzi
+    # custom = 本站自建计数（source/js/site-counter.js），不再依赖不蒜子
+    source: custom
     pv_format: '总访问量 {} 次'
-    uv_format: '总访客数 {} 人'
+    uv_format: '今日访问量 {} 次'
