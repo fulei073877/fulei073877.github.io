@@ -197,3 +197,20 @@
     height: 1.35rem;
   }
 }
+
+/* ------------------------------------------------------------------
+ * 页脚统计居中：主题默认让两个 span 各占一半，文案被推到左右两端。
+ * 这里改成两端内容宽度、整体居中，中间留固定间距。
+ * ------------------------------------------------------------------ */
+.footer-inner .statistics {
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.5rem 1.75rem;
+}
+
+.footer-inner .statistics > span {
+  flex: 0 0 auto;
+  margin: 0;
+  text-align: center;
+  white-space: nowrap;
+}
