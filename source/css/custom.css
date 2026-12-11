@@ -378,3 +378,49 @@
 #board .hbe-input-field {
   margin: 0 !important;
 }
+
+/* 密码提示文字固定字号：关掉主题的浮动缩小效果，聚焦和输入时都不变 */
+#board .hbe-input-label,
+#board .hbe-classic .hbe-input-label {
+  position: static !important;
+  inset: auto !important;
+  top: auto !important;
+  transform: none !important;
+  transform-origin: center !important;
+  align-self: auto !important;
+  pointer-events: auto !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  transition: none !important;
+  color: #444 !important;
+  margin: 0 0 0.45rem !important;
+}
+
+#board .hbe-classic .hbe-input-label-content,
+#board .hbe-input-label-content {
+  display: inline !important;
+  font-size: inherit !important;
+  font-weight: 600 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+#board .hbe-roll {
+  display: none !important;
+}
+
+#board .hbe-input:focus-within .hbe-input-label,
+#board .hbe-input--filled .hbe-input-label,
+#board .hbe-input:focus-within .hbe-input-label-content,
+#board .hbe-input--filled .hbe-input-label-content {
+  transform: none !important;
+  font-size: 0.95rem !important;
+  color: #444 !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-classic .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input:focus-within .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input--filled .hbe-input-label {
+  color: #cfd6dd !important;
+}
