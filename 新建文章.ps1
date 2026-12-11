@@ -1,20 +1,56 @@
 ﻿# 新建文章：在 source\_posts 生成 md，并顺手建好配图文件夹
-# 用法：右键 → 使用 PowerShell 运行；或  .\新建文章.ps1 -Title "文章标题"
+# 交互式填表头：标题 → 标签 → 分类 → 关键词 → 描述 → 封面图，逐项回车确认
+#
+#   .\新建文章.ps1                          一项一项问
+#   .\新建文章.ps1 -Title "文章标题"        标题先给，其余继续问
+#   .\新建文章.ps1 -Title "标题" -Quiet     全部走默认值，不提问（批量用）
+
 param(
     [string]$Title,
-    [switch]$NoOpen     # 只生成文件，不自动打开编辑器（批量创建时用）
+    [string]$Tags,
+    [string]$Category,
+    [string]$Keywords,
+    [string]$Description,
+    [string]$Cover,
+    [switch]$Quiet,     # 不提问，按默认值直接生成
+    [switch]$NoOpen     # 只生成文件，不自动打开编辑器
 )
 
 $root = Split-Path -Parent $MyInvocation.MyCommand.Path
 Set-Location $root
 
+# YAML 标量：含冒号、井号、引号这类字符时自动加引号，避免把表头写坏
+function Format-Scalar {
+    param([string]$Value)
+    if ($null -eq $Value) { return '""' }
+    $v = $Value.Trim()
+    if ($v -eq "") { return '""' }
+    if ($v -match '[:#\[\]\{\}\&\*!\|>''"%@`]' -or $v -match '^\s|\s$' -or $v -match '^[\-\?\:]') {
+        return '"' + $v.Replace('\', '\\').Replace('"', '\"') + '"'
+    }
+    return $v
+}
+
+function Read-Field {
+    param([string]$Prompt, [string]$Default = "")
+    if ($Default) {
+        $line = Read-Host ("{0}（回车用「{1}」）" -f $Prompt, $Default)
+    }
+    else {
+        $line = Read-Host ("{0}（回车跳过）" -f $Prompt)
+    }
+    if ("$line".Trim()) { return "$line".Trim() }
+    return $Default
+}
+
+# ---------- 标题 ----------
 if (-not $Title) {
     $Title = Read-Host "请输入文章标题（中文也可以）"
 }
-$Title = $Title.Trim()
+$Title = "$Title".Trim()
 if (-not $Title) { Write-Host "标题为空，已取消"; exit 1 }
 
-# 文件名：去掉 Windows 不允许的字符，空格换成短横线
+# ---------- 文件名 ----------
 $slug = $Title
 foreach ($ch in [System.IO.Path]::GetInvalidFileNameChars()) { $slug = $slug.Replace([string]$ch, '') }
 $slug = ($slug -replace '\s+', '-') -replace '"', '' -replace '\.+$', ''
@@ -35,34 +71,69 @@ if (Test-Path -LiteralPath $postPath) {
     exit 0
 }
 
-New-Item -ItemType Directory -Path $imgDir -Force | Out-Null
+# ---------- 逐项填表头 ----------
+if (-not $Quiet) {
+    Write-Host ""
+    Write-Host ("标题：" + $Title) -ForegroundColor Cyan
+    Write-Host "接着把下面几项填完，直接回车表示用方括号里的值。" -ForegroundColor Cyan
+    Write-Host ""
 
+    $Tags = Read-Field "标签，多个用逗号隔开，例：Hexo,建站,主题" $Tags
+    $Category = Read-Field "分类，只填一个" $(if ($Category) { $Category } else { "随笔" })
+    $Keywords = Read-Field "关键词，多个用逗号隔开，回车就用标签" $Keywords
+    $Description = Read-Field "描述，显示在列表卡片和搜索结果里，一行写完" $Description
+    $Cover = Read-Field "封面图文件名（放在配图目录下）" $(if ($Cover) { $Cover } else { "封面.png" })
+}
+
+if (-not $Category) { $Category = "随笔" }
+if (-not $Cover) { $Cover = "封面.png" }
+
+# 标签、关键词统一拆成列表
+function Split-List([string]$Text) {
+    if (-not $Text) { return @() }
+    return @($Text -split '[,，、;；]' | ForEach-Object { $_.Trim().Trim('"') } | Where-Object { $_ })
+}
+
+$tagList = Split-List $Tags
+$keyList = Split-List $Keywords
+if ($keyList.Count -eq 0) { $keyList = $tagList }
+
+# 封面：填的是文件名就拼到配图目录，填 / 开头就当成站内绝对路径
+if ($Cover.StartsWith("/")) { $coverPath = $Cover } else { $coverPath = "/文章配图/$slug/$Cover" }
+
+# ---------- 拼表头 ----------
 $date = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
-# 标题里的反斜杠和双引号要做转义，否则会把 front matter 写坏
-$titleYaml = $Title.Replace('\', '\\').Replace('"', '\"')
+
+$tagsYaml = ""
+if ($tagList.Count -gt 0) {
+    $tagsYaml = ($tagList | ForEach-Object { '  - "' + $_.Replace('\', '\\').Replace('"', '\"') + '"' }) -join "`r`n"
+}
+$keyYaml = ""
+if ($keyList.Count -gt 0) {
+    $keyYaml = ($keyList | ForEach-Object { '   - ' + (Format-Scalar $_) }) -join "`r`n"
+}
 
 $content = @"
 ---
 # 标题：显示在文章页顶部、列表卡片和浏览器标签上
-title: "$titleYaml"
+title: "$($Title.Replace('\', '\\').Replace('"', '\"'))"
 # 发布时间：决定网址里的 /年/月/日/，发布后别随便改
 date: $date
 # 更新时间：留空就等于 date
 updated:
 # 列表封面图：首页卡片和文章页顶部的图，图片放在配图目录里
-index_img: /文章配图/$slug/封面.png
+index_img: $coverPath
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
-  - "标签一"
-  - "标签二"
+$tagsYaml
 # 分类：直接写分类名，只写一个，例如 - ["随笔"]
 categories:
-    - ["随笔"]
+    - ["$Category"]
 # 关键词：给搜索引擎看，逗号分隔，例如 Windows,NAS,WebDAV
 keywords:
-   - 关键词一
+$keyYaml
 # 描述：列表摘要和搜索结果里显示的那句话（必须写成一整行，断行会导致整站生成失败）
-description: 在这里写摘要，一整行，不要换行。
+description: $(Format-Scalar $Description)
 ---
 
 在这里开始写正文，Markdown 语法。
@@ -72,6 +143,24 @@ description: 在这里写摘要，一整行，不要换行。
 ![](/文章配图/$slug/图片名.png)
 "@
 
+# 空列表时去掉多余的空行，保持表头干净
+$content = $content -replace "(?m)^tags:\r?\n\r?\n", "tags:`r`n"
+$content = $content -replace "(?m)^keywords:\r?\n\r?\n", "keywords:`r`n"
+
+# ---------- 生成前确认 ----------
+if (-not $Quiet) {
+    Write-Host ""
+    Write-Host "———— 将要写入的表头 ————" -ForegroundColor Cyan
+    ($content -split "(?m)^---`r?$")[1].Trim() | Write-Host
+    Write-Host ""
+    $yes = Read-Host "确认生成？(Y/n)"
+    if ("$yes".Trim() -and "$yes".Trim() -notmatch '^(y|Y)') {
+        Write-Host "已取消，没有创建文件。"
+        exit 0
+    }
+}
+
+New-Item -ItemType Directory -Path $imgDir -Force | Out-Null
 [System.IO.File]::WriteAllText($postPath, $content, (New-Object System.Text.UTF8Encoding($false)))
 
 # 自检：用 Hexo 自带的解析器读一遍刚写的 front matter，写坏了当场就能发现
@@ -89,8 +178,7 @@ Write-Host ""
 Write-Host "已创建文章： source\_posts\$slug.md"
 Write-Host "配图目录：   source\文章配图\$slug\"
 Write-Host "格式自检：   $fmStatus"
-Write-Host ""
-Write-Host "表头里要替换：tags 标签、categories 分类、keywords 关键词、description 摘要（只能写一行）；封面图放进配图目录，命名 封面.png。"
+Write-Host "封面图：     $coverPath（记得把这个文件放进配图目录，缺了首页卡片是裂图）"
 Write-Host "写完后运行「发布文章.ps1」就能上线。"
 if (-not $NoOpen) { Start-Process $postPath }
 
