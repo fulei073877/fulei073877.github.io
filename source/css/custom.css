@@ -147,3 +147,53 @@
     font-size: 1.4rem;
   }
 }
+
+/* ------------------------------------------------------------------
+ * 关于页社交图标行（QQ / 微信 / 公众号 / 小红书 / 哔哩哔哩 / 抖音 / 视频号）
+ * 图标为内联 SVG，颜色跟随文字，悬停变主题色并轻微上浮。
+ * 链接暂为 # 占位，填真实地址时把 href="#" 换掉即可。
+ * ------------------------------------------------------------------ */
+.md-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.1rem 0 0.2rem;
+}
+
+.md-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.md-social a:hover,
+.md-social a:focus-visible {
+  opacity: 1;
+  color: var(--fluid-theme-color, #1abc9c);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.md-social svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: currentColor;
+}
+
+@media (max-width: 767px) {
+  .md-social {
+    gap: 0.75rem;
+  }
+  .md-social a {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+}

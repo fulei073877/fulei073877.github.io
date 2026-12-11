@@ -9,7 +9,7 @@
 param(
     [switch]$Clean,      # 清构建产物
     [switch]$Wipe,       # 连同文章、配图一起清（含 node_modules）
-    [switch]$Pages,      # 连 about / ai / links / nav / suibi 这些自定义页面一起清
+    [switch]$Pages,      # 连 about / links 这些自定义页面一起清
     [switch]$Backup,     # 删之前先打一个 zip 备份
     [switch]$Redeploy,   # 清完重新装依赖并生成站点
     [switch]$Yes         # 跳过交互确认（谨慎使用）
@@ -82,7 +82,7 @@ if (Test-Path -LiteralPath "source\文章配图") {
 }
 
 $pageDirs = @()
-foreach ($p in @("source\about", "source\ai", "source\links", "source\nav", "source\suibi")) {
+foreach ($p in @("source\about", "source\links")) {
     if (Test-Path -LiteralPath $p) { $pageDirs += (Get-Item -LiteralPath $p -Force) }
 }
 

@@ -3,4 +3,6 @@ public/
 db.json
 .debris/
 .workbuddy/
+_backup/
 _blog_backup/
+.disk-manager/

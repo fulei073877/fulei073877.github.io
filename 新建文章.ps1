@@ -82,11 +82,10 @@ if (-not $Quiet) {
     $Category = Read-Field "分类，只填一个" $(if ($Category) { $Category } else { "随笔" })
     $Keywords = Read-Field "关键词，多个用逗号隔开，回车就用标签" $Keywords
     $Description = Read-Field "描述，显示在列表卡片和搜索结果里，一行写完" $Description
-    $Cover = Read-Field "封面图文件名（放在配图目录下）" $(if ($Cover) { $Cover } else { "封面.png" })
+    $Cover = Read-Field "封面图文件名（放在配图目录下，回车表示不用封面图）" $Cover
 }
 
 if (-not $Category) { $Category = "随笔" }
-if (-not $Cover) { $Cover = "封面.png" }
 
 # 标签、关键词统一拆成列表
 function Split-List([string]$Text) {
@@ -99,7 +98,23 @@ $keyList = Split-List $Keywords
 if ($keyList.Count -eq 0) { $keyList = $tagList }
 
 # 封面：填的是文件名就拼到配图目录，填 / 开头就当成站内绝对路径
-if ($Cover.StartsWith("/")) { $coverPath = $Cover } else { $coverPath = "/文章配图/$slug/$Cover" }
+# 留空 = 不用封面图，列表卡片走主题默认随机图（避免指向不存在的图片导致裂图）
+$coverPath = ""
+if ($Cover) {
+    if ($Cover.StartsWith("/")) {
+        $coverPath = $Cover
+        $coverDisk = Join-Path $root ("source" + $Cover.Replace('/', '\'))
+    } else {
+        $coverPath = "/文章配图/$slug/$Cover"
+        $coverDisk = Join-Path $imgDir $Cover
+    }
+    if (-not (Test-Path -LiteralPath $coverDisk)) {
+        Write-Host ""
+        Write-Host ("提示：图片 " + $Cover + " 还不存在，已把封面留空（列表会用主题默认图）。") -ForegroundColor Yellow
+        Write-Host ("把图放到 " + $imgDir + " 后，把表头的 index_img 改成 /文章配图/$slug/$Cover 即可。") -ForegroundColor Yellow
+        $coverPath = ""
+    }
+}
 
 # ---------- 拼表头 ----------
 $date = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
@@ -178,7 +193,7 @@ Write-Host ""
 Write-Host "已创建文章： source\_posts\$slug.md"
 Write-Host "配图目录：   source\文章配图\$slug\"
 Write-Host "格式自检：   $fmStatus"
-Write-Host "封面图：     $coverPath（记得把这个文件放进配图目录，缺了首页卡片是裂图）"
+Write-Host "封面图：     $(if ($coverPath) { $coverPath } else { '未设置（列表卡片用主题默认图）' })"
 Write-Host "写完后运行「发布文章.ps1」就能上线。"
 if (-not $NoOpen) { Start-Process $postPath }
 

@@ -6,7 +6,7 @@
 navbar:
   # 左侧标题，留空则用站点 title
   blog_title: "拾光小记"
-  # 顶部导航菜单（兜底用）：与 source/nav/index.md 保持一致；
+  # 顶部导航菜单（兜底用）：与 source/_data/nav.yml 保持一致；
   # 图标必须存在于主题外链的 iconfont（font_1749284，共 33 个），写不存在的名字会显示空白。
   menu:
     - { key: "home", link: "/", icon: "iconfont icon-home-fill", name: "主页" }
@@ -108,8 +108,8 @@ custom_css: /css/custom.css
 # 逻辑见 source/js/footer-runtime.js，样式见 source/css/custom.css
 custom_js: /js/footer-runtime.js
 
-# 页脚：去掉版权与 Hexo / Fluid 推广链接，改为站点总访问量 / 总访客数统计
-# 文案 pv_format / uv_format 中的 {} 为数字占位符，由 busuanzi 脚本填充
+# 页脚：去掉版权与 Hexo / Fluid 推广链接，改为站点总访问量 / 今日访问量
+# 文案 pv_format / uv_format 中的 {} 为数字占位符，由 source/js/site-counter.js 填
 footer:
   content: ''
   statistics:
