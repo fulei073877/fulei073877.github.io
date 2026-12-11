@@ -84,7 +84,7 @@ if (-not $Quiet) {
     $Category = Read-Field "分类，只填一个" $(if ($Category) { $Category } else { "随笔" })
     $Keywords = Read-Field "关键词，多个用逗号隔开，回车就用标签" $Keywords
     $Description = Read-Field "描述，显示在列表卡片和搜索结果里，一行写完" $Description
-    $Cover = Read-Field "封面图文件名（放在配图目录下，回车表示不用封面图）" $Cover
+    $Cover = Read-Field "封面图文件名（放在配图目录下，回车=加密文章用默认加密封面、公开文章不用封面）" $Cover
 }
 
 # ---------- 是否加密 ----------
@@ -150,6 +150,12 @@ if ($Cover) {
         Write-Host ("把图放到 " + $imgDir + " 后，把表头的 index_img 改成 /文章配图/$slug/$Cover 即可。") -ForegroundColor Yellow
         $coverPath = ""
     }
+}
+
+# 加密文章的默认封面：没指定封面时统一用这张（source\images\加密默认封面.jpg）
+$DefaultEncryptedCover = "/images/加密默认封面.jpg"
+if ($Password -and -not $coverPath) {
+    $coverPath = $DefaultEncryptedCover
 }
 
 # ---------- 拼表头 ----------
@@ -234,7 +240,7 @@ Write-Host ""
 Write-Host "已创建文章： source\_posts\$slug.md"
 Write-Host "配图目录：   source\文章配图\$slug\"
 Write-Host "格式自检：   $fmStatus"
-Write-Host "封面图：     $(if ($coverPath) { $coverPath } else { '未设置（列表卡片用主题默认图）' })"
+Write-Host "封面图：     $(if ($coverPath) { if ($coverPath -eq $DefaultEncryptedCover) { "$coverPath（加密文章默认封面）" } else { $coverPath } } else { '未设置（列表卡片用主题默认图）' })"
 if ($Password) {
     Write-Host "加密：       已加密（表头 password 字段），忘记密码只能改表头重新发布" -ForegroundColor Cyan
     Write-Host "             标题、摘要、封面仍公开，正文需要密码才能看"

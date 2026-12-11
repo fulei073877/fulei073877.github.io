@@ -102,19 +102,20 @@ favicon: /favicon.png
 apple_touch_icon: /favicon.png
 
 # 自定义样式：把代码块右上角的英文语言名改成中文「复制」
-custom_css: /css/custom.css
+# 主题的 custom_css 会自动给路径补 .css，塞不进 ?v= 缓存版本号，
+# 所以改成在 custom_head 里手写 link；改了 custom.css 就把下面的 v 改一下，
+# 浏览器才会重新拉取（否则可能一直用旧 CSS，看着像样式没生效）
+custom_css:
+custom_head: |
+  <link rel="stylesheet" href="/css/custom.css?v=20261211b">
 
 # 自定义脚本：页脚站点运行信息栏（建站时长 / 当前时辰 / 载入耗时）
 # 逻辑见 source/js/footer-runtime.js，样式见 source/css/custom.css
 custom_js: /js/footer-runtime.js
 
-# 页脚：去掉版权与 Hexo / Fluid 推广链接，改为站点总访问量 / 今日访问量
-# 文案 pv_format / uv_format 中的 {} 为数字占位符，由 source/js/site-counter.js 填
+# 页脚：去掉版权与 Hexo / Fluid 推广链接
+# 站点访问量（总访问量 / 今日访问量）已按要求关闭，仅保留下方的运行信息栏
 footer:
   content: ''
   statistics:
-    enable: true
-    # custom = 本站自建计数（source/js/site-counter.js），不再依赖不蒜子
-    source: custom
-    pv_format: '总访问量 {} 次'
-    uv_format: '今日访问量 {} 次'
+    enable: false
