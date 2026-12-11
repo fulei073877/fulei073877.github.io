@@ -1,9 +1,10 @@
 ﻿# 新建文章：在 source\_posts 生成 md，并顺手建好配图文件夹
-# 交互式填表头：标题 → 标签 → 分类 → 关键词 → 描述 → 封面图，逐项回车确认
+# 交互式填表头：标题 → 标签 → 分类 → 关键词 → 描述 → 封面图 → 是否加密
 #
 #   .\新建文章.ps1                          一项一项问
 #   .\新建文章.ps1 -Title "文章标题"        标题先给，其余继续问
 #   .\新建文章.ps1 -Title "标题" -Quiet     全部走默认值，不提问（批量用）
+#   .\新建文章.ps1 -Title "标题" -Password "口令"   直接生成加密文章
 
 param(
     [string]$Title,
@@ -12,6 +13,7 @@ param(
     [string]$Keywords,
     [string]$Description,
     [string]$Cover,
+    [string]$Password,  # 给了就加密这篇（写入表头 password 字段）
     [switch]$Quiet,     # 不提问，按默认值直接生成
     [switch]$NoOpen     # 只生成文件，不自动打开编辑器
 )
@@ -85,6 +87,40 @@ if (-not $Quiet) {
     $Cover = Read-Field "封面图文件名（放在配图目录下，回车表示不用封面图）" $Cover
 }
 
+# ---------- 是否加密 ----------
+# 加密是前端加密：标题、摘要、封面仍公开，密码别用弱口令，也别存账号密码
+function ConvertFrom-SecureStringText {
+    param([Security.SecureString]$Secure)
+    $bstr = [Runtime.InteropServices.Marshal]::SecureStringToBSTR($Secure)
+    try { return [Runtime.InteropServices.Marshal]::PtrToStringBSTR($bstr) }
+    finally { [Runtime.InteropServices.Marshal]::ZeroFreeBSTR($bstr) }
+}
+
+if (-not $Quiet -and -not $Password) {
+    Write-Host ""
+    $ans = Read-Host "这篇要加密吗？输密码就加密，直接回车表示公开"
+    if ("$ans".Trim()) {
+        $Password = "$ans".Trim()
+        Write-Host "（密码不会显示成星号，输错了可以现在重输一次）" -ForegroundColor DarkGray
+        $again = Read-Host "再输一遍刚才的密码确认"
+        if ("$again".Trim() -ne $Password) {
+            Write-Host ""
+            Write-Host "两次输入不一致，重新输一遍密码。" -ForegroundColor Yellow
+            $sec = Read-Host "密码" -AsSecureString
+            $Password = ConvertFrom-SecureStringText $sec
+        }
+        if ("$Password".Trim().Length -lt 4) {
+            Write-Host ("密码太短（" + $Password.Length + " 位），加密基本等于没加密，建议至少 8 位。" ) -ForegroundColor Yellow
+        }
+        Write-Host "这篇会加密：标题和摘要仍公开，正文需要密码才能看。" -ForegroundColor Cyan
+    }
+    else {
+        $Password = ""
+    }
+}
+
+if (-not $Password) { $Password = "" }
+
 if (-not $Category) { $Category = "随笔" }
 
 # 标签、关键词统一拆成列表
@@ -128,6 +164,11 @@ if ($keyList.Count -gt 0) {
     $keyYaml = ($keyList | ForEach-Object { '   - ' + (Format-Scalar $_) }) -join "`r`n"
 }
 
+$encryptYaml = ""
+if ($Password) {
+    $encryptYaml = "# 密码：填了就加密这篇（前端加密，别用弱密码）`r`npassword: $(Format-Scalar $Password)`r`n"
+}
+
 $content = @"
 ---
 # 标题：显示在文章页顶部、列表卡片和浏览器标签上
@@ -136,7 +177,7 @@ title: "$($Title.Replace('\', '\\').Replace('"', '\"'))"
 date: $date
 # 更新时间：留空就等于 date
 updated:
-# 列表封面图：首页卡片和文章页顶部的图，图片放在配图目录里
+$encryptYaml# 列表封面图：首页卡片和文章页顶部的图，图片放在配图目录里
 index_img: $coverPath
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
@@ -194,6 +235,13 @@ Write-Host "已创建文章： source\_posts\$slug.md"
 Write-Host "配图目录：   source\文章配图\$slug\"
 Write-Host "格式自检：   $fmStatus"
 Write-Host "封面图：     $(if ($coverPath) { $coverPath } else { '未设置（列表卡片用主题默认图）' })"
+if ($Password) {
+    Write-Host "加密：       已加密（表头 password 字段），忘记密码只能改表头重新发布" -ForegroundColor Cyan
+    Write-Host "             标题、摘要、封面仍公开，正文需要密码才能看"
+}
+else {
+    Write-Host "加密：       未加密（公开文章）"
+}
 Write-Host "写完后运行「发布文章.ps1」就能上线。"
 if (-not $NoOpen) { Start-Process $postPath }
 
