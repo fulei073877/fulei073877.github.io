@@ -23,6 +23,26 @@ if (-not $nodeExe) {
 }
 
 Write-Host "[1/3] 生成站点……"
+
+# 先扫一遍有没有忘了替换的占位内容：红色提示行、默认标签、占位摘要
+$todo = @()
+foreach ($f in Get-ChildItem (Join-Path $root "source\_posts") -Filter *.md) {
+    $head = (Get-Content -LiteralPath $f.FullName -TotalCount 40 -Encoding UTF8) -join "`n"
+    if ($head -match 'style="color:red"') { $todo += "$($f.Name) → 正文顶部那段红色提示还没删" }
+    if ($head -match '在这里写摘要') { $todo += "$($f.Name) → description 还是占位文字" }
+    if ($head -match '- "标签[一二]"') { $todo += "$($f.Name) → tags 还是「标签一 / 标签二」" }
+    if ($head -match '(?m)^\s+- 关键词一\s*$') { $todo += "$($f.Name) → keywords 还是「关键词一」" }
+}
+if ($todo.Count -gt 0) {
+    Write-Host ""
+    Write-Host "有文章还没替换表头里的占位内容，已停止，没推送：" -ForegroundColor Red
+    $todo | ForEach-Object { Write-Host "  · $_" -ForegroundColor Red }
+    Write-Host ""
+    Write-Host "改完再跑一次就行。" -ForegroundColor Red
+    if ($Host.Name -eq 'ConsoleHost' -and -not $NoPause) { Read-Host "按回车关闭窗口" | Out-Null }
+    exit 1
+}
+
 & $nodeExe node_modules/hexo-cli/bin/hexo clean | Out-Null
 $genText = (& $nodeExe node_modules/hexo-cli/bin/hexo generate 2>&1 | Out-String)
 Write-Host $genText.Trim()
