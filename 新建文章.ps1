@@ -65,8 +65,6 @@ keywords:
 description: 在这里写摘要，一整行，不要换行。
 ---
 
-<p style="color:red">表头这 4 处要换成你的内容：tags 标签、categories 分类、keywords 关键词、description 摘要；封面图记得放一张 封面.png。写完把这段红色提示删掉，没删发布脚本会拦住不让发。</p>
-
 在这里开始写正文，Markdown 语法。
 
 配图放在 source\文章配图\$slug\ 下，正文里这样引用：
@@ -92,15 +90,7 @@ Write-Host "已创建文章： source\_posts\$slug.md"
 Write-Host "配图目录：   source\文章配图\$slug\"
 Write-Host "格式自检：   $fmStatus"
 Write-Host ""
-Write-Host "———— 表头里需要你替换的地方 ————" -ForegroundColor Red
-Write-Host "  tags         标签，一行一个，例：- `"Hexo`"" -ForegroundColor Red
-Write-Host "  categories   分类，改方括号里的字，例：- [`"随笔`"]" -ForegroundColor Red
-Write-Host "  keywords     关键词，一行一个" -ForegroundColor Red
-Write-Host "  description  摘要，只能写一行，断行会让整站生成失败" -ForegroundColor Red
-Write-Host "  封面图       往 source\文章配图\$slug\ 里放一张 封面.png，缺了首页卡片是裂图" -ForegroundColor Red
-Write-Host ""
-Write-Host "正文顶部还有一行红色提示，写完删掉；不删的话发布脚本会拦下来。" -ForegroundColor Red
-Write-Host ""
+Write-Host "表头里要替换：tags 标签、categories 分类、keywords 关键词、description 摘要（只能写一行）；封面图放进配图目录，命名 封面.png。"
 Write-Host "写完后运行「发布文章.ps1」就能上线。"
 if (-not $NoOpen) { Start-Process $postPath }
 
