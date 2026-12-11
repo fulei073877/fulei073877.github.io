@@ -3,7 +3,7 @@ title: "Windows 通过 WebDAV 挂载注意事项"
 date: 2026-12-09 10:00:00
 index_img: /文章配图/webdav配图/01-http被封.png
 categories:
-  - ["NAS运维"]
+    - ["win系统"]
 tags:
 - "WebDAV"
 - "Windows"

@@ -9,13 +9,13 @@ updated:
 index_img: /文章配图/hexo博客搭建指南/05-mailbox.png
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
-  - Hexo
-  - 建站
-  - GitHub Pages
-  - Cloudflare Pages
-# 分类：直接写分类名，只写一个，例如 NAS运维
+  - "Hexo"
+  - "建站"
+  - "GitHub Pages"
+  - "Cloudflare Pages"
+# 分类：直接写分类名，只写一个，例如 - ["随笔"]
 categories:
-    - 随笔
+    - ["随笔"]
 # 关键词：给搜索引擎看，逗号分隔，例如 Windows,NAS,WebDAV
 keywords:
    - 从零搭一个自己的博客：Hexo + GitHub Pages + Cloudflare Pages

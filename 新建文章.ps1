@@ -38,10 +38,13 @@ if (Test-Path -LiteralPath $postPath) {
 New-Item -ItemType Directory -Path $imgDir -Force | Out-Null
 
 $date = Get-Date -Format "yyyy-MM-dd HH:mm:ss"
+# 标题里的反斜杠和双引号要做转义，否则会把 front matter 写坏
+$titleYaml = $Title.Replace('\', '\\').Replace('"', '\"')
+
 $content = @"
 ---
 # 标题：显示在文章页顶部、列表卡片和浏览器标签上
-title: "$Title"
+title: "$titleYaml"
 # 发布时间：决定网址里的 /年/月/日/，发布后别随便改
 date: $date
 # 更新时间：留空就等于 date
@@ -50,12 +53,16 @@ updated:
 index_img: /文章配图/$slug/封面.png
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
-# 分类：直接写分类名，只写一个，例如 NAS运维
-categories: 未分类
+  - "标签一"
+  - "标签二"
+# 分类：直接写分类名，只写一个，例如 - ["随笔"]
+categories:
+    - ["随笔"]
 # 关键词：给搜索引擎看，逗号分隔，例如 Windows,NAS,WebDAV
 keywords:
-# 描述：列表摘要和搜索结果里显示的那句话
-description:
+   - 关键词一
+# 描述：列表摘要和搜索结果里显示的那句话（必须写成一整行，断行会导致整站生成失败）
+description: 这里写一到两句话的摘要，一整行写完，不要按回车换行。
 ---
 
 在这里开始写正文，Markdown 语法。
@@ -67,9 +74,25 @@ description:
 
 [System.IO.File]::WriteAllText($postPath, $content, (New-Object System.Text.UTF8Encoding($false)))
 
+# 自检：用 Hexo 自带的解析器读一遍刚写的 front matter，写坏了当场就能发现
+$nodeExe = (Get-Command node -ErrorAction SilentlyContinue).Source
+$fmStatus = "未检查"
+if ($nodeExe -and (Test-Path (Join-Path $root "node_modules\hexo-front-matter"))) {
+    $env:FM_CHECK_PATH = $postPath
+    $fmOut = & $nodeExe -e "try{require('hexo-front-matter').parse(require('fs').readFileSync(process.env.FM_CHECK_PATH,'utf8'));console.log('OK')}catch(e){console.log('FAIL: '+e.message)}" 2>&1
+    Remove-Item Env:\FM_CHECK_PATH -ErrorAction SilentlyContinue
+    if ("$fmOut".Trim() -eq "OK") { $fmStatus = "front matter 解析通过" }
+    else { $fmStatus = "front matter 有问题 → $fmOut" }
+}
+
 Write-Host ""
 Write-Host "已创建文章： source\_posts\$slug.md"
 Write-Host "配图目录：   source\文章配图\$slug\"
+Write-Host "格式自检：   $fmStatus"
+Write-Host ""
+Write-Host "要替换的只有这 7 处：标题 title、标签 tags、分类 categories、关键词 keywords、描述 description，以及封面图 index_img。"
+Write-Host "封面图记得自己往 source\文章配图\$slug\ 里放一张 封面.png，缺了首页卡片会是裂图。"
+Write-Host "描述 description 只能写一行，按回车断行会让整站生成失败。"
 Write-Host ""
 Write-Host "写完后运行「发布文章.ps1」就能上线。"
 if (-not $NoOpen) { Start-Process $postPath }
