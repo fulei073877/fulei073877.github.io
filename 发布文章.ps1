@@ -53,6 +53,11 @@ else {
     Push-Location $site
 }
 
+# 仓库根目录的 README.md 一起带到线上根目录，这样 GitHub 仓库首页有说明看
+# （/MIR 只镜像 public，放在根目录的 README 不手动拷就会被清掉）
+$readme = Join-Path $root "README.md"
+if (Test-Path -LiteralPath $readme) { Copy-Item -LiteralPath $readme -Destination (Join-Path $site "README.md") -Force }
+
 # 快照仓库是独立 git 仓库，不继承主仓库身份；缺身份时 commit 会失败，
 # 表现为「推送失败」但其实是根本没有可推送的提交，所以先补齐身份
 $idName = git -C $root config --get user.name
