@@ -111,10 +111,20 @@ git add -A
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
     git commit -q -m ("post: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")) 2>$null | Out-Null
+    $srcOk = $false
+    $srcOut = ""
     for ($i = 1; $i -le $maxTry; $i++) {
-        git push origin src 2>&1 | Out-Null
-        if ($LASTEXITCODE -eq 0) { break }
+        $srcOut = (git push origin src 2>&1 | Out-String)
+        if ($LASTEXITCODE -eq 0) { $srcOk = $true; break }
         Start-Sleep -Seconds 5
+    }
+    if (-not $srcOk) {
+        Write-Host ""
+        Write-Host "提醒：网站已经发布成功，但源码没同步到 src 分支（不影响线上）。"
+        ($srcOut -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -Last 3) | ForEach-Object { Write-Host "  $_" }
+        if ($srcOut -match 'behind|non-fast-forward|rejected') {
+            Write-Host "  本地和远端 src 分叉了，确认本地是最新源码后可以用：git push -f origin src"
+        }
     }
 }
 
