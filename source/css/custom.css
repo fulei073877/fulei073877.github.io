@@ -230,3 +230,151 @@
   font-variant-numeric: tabular-nums;
   text-shadow: 0 0 6px rgba(77, 255, 90, 0.55);
 }
+
+/* ============================================================
+   文章加密密码框（hexo-blog-encrypt）
+   主题自带样式会被 Fluid 的 input 规则覆盖（白字透明底、只剩下边框），
+   这里统一成和站点一致的白底卡片风格，并补暗色模式。
+   ============================================================ */
+#board .hbe-container {
+  margin: 1.5rem 0 2rem;
+  padding: 2rem 1.5rem;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+}
+
+#board .hbe-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+#board .hbe-input {
+  width: 100%;
+}
+
+#board .hbe-input-label,
+#board .hbe-input-label-content {
+  color: #444 !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+}
+
+#board .hbe-input-field,
+#board input[type="password"].hbe-input-field {
+  width: 100% !important;
+  height: 2.75rem !important;
+  padding: 0.5rem 0.85rem !important;
+  color: #303030 !important;
+  background: #fff !important;
+  border: 1px solid #d5dbe3 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-size: 1rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#board .hbe-input-field:focus {
+  border-color: var(--fluid-theme-color, #1abc9c) !important;
+  box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.16) !important;
+  outline: none;
+}
+
+#board .hbe-button,
+#board .hbe-forget-button {
+  min-width: 7.5rem;
+  padding: 0.5rem 1.5rem !important;
+  color: #fff !important;
+  background: var(--fluid-theme-color, #1abc9c) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+#board .hbe-button:hover,
+#board .hbe-forget-button:hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+#board .hbe-error {
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  color: #c0392b !important;
+  background: rgba(192, 57, 43, 0.07);
+  border: 1px solid rgba(192, 57, 43, 0.28);
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+#board .hbe-error:empty {
+  display: none;
+}
+
+#board .hbe-forget {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: #888;
+}
+
+/* 暗色模式 */
+[data-user-color-scheme="dark"] #board .hbe-container {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input-label-content {
+  color: #cfd6dd !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-field,
+[data-user-color-scheme="dark"] #board input[type="password"].hbe-input-field {
+  color: #e8edf2 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-error {
+  color: #ff9b90 !important;
+  background: rgba(255, 99, 71, 0.12);
+  border-color: rgba(255, 99, 71, 0.32);
+}
+
+/* 修正密码框内部排版：标签放输入框上方，去掉主题残留的下划线条 */
+#board .hbe-input {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+#board .hbe-input-label {
+  order: -1 !important;
+  position: static !important;
+  margin: 0 0 0.45rem !important;
+  padding: 0 !important;
+  text-align: left !important;
+  line-height: 1.4 !important;
+}
+
+#board .hbe-input-label-content {
+  display: inline !important;
+  transform: none !important;
+}
+
+#board .hbe-track,
+#board .hbe-graphic {
+  display: none !important;
+}
+
+#board .hbe-input-field {
+  margin: 0 !important;
+}

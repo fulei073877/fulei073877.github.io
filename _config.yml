@@ -53,3 +53,24 @@ theme: fluid
 # Deployment (not used; published via static output)
 deploy:
   type: ''
+
+# 文章加密（hexo-blog-encrypt）
+# 用法：在文章表头加一行 password: 你的密码，该篇正文就会变成密文，页面先显示密码框
+# 注意：这是前端加密，密码哈希写在页面里，别用弱密码，也别拿来存账号密码
+encrypt:
+  # 列表卡片和文章顶部显示的摘要文案
+  abstract: 这篇内容加密了，需要密码才能查看。
+  # 密码框上方的提示语
+  message: 请输入密码
+  # 密码框样式，可选：default / card / terminal / minimal / blink / flip / shrink / up / surge / wave / xray
+  theme: default
+  # 密码错时的提示
+  wrong_pass_message: 密码不对，再试一次。
+  # 解密按钮文字
+  decryptButton:
+    show: true
+    text: 解密
+  # 是否把这篇文章的解密密钥存在浏览器里（下次免输），默认关
+  autoSave: false
+  # 解密后是否重新执行页面脚本
+  silent: false
