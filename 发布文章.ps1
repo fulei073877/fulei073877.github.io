@@ -53,26 +53,56 @@ else {
     Push-Location $site
 }
 
+# 快照仓库是独立 git 仓库，不继承主仓库身份；缺身份时 commit 会失败，
+# 表现为「推送失败」但其实是根本没有可推送的提交，所以先补齐身份
+$idName = git -C $root config --get user.name
+$idMail = git -C $root config --get user.email
+if (-not $idName) { $idName = "fulei073877" }
+if (-not $idMail) { $idMail = "306111564@163.com" }
+if (-not (git config --local --get user.name)) { git config --local user.name $idName }
+if (-not (git config --local --get user.email)) { git config --local user.email $idMail }
+
 git add -A
 git commit -q -m ("deploy: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")) 2>$null | Out-Null
+
+# 没有 HEAD 说明这次提交没成功（不是「没有改动」那种情况）
+git rev-parse --verify HEAD 2>$null | Out-Null
+if ($LASTEXITCODE -ne 0) {
+    Write-Host ""
+    Write-Host "提交失败：快照仓库里没有生成提交，所以没有东西可推送。"
+    Write-Host "手动修一次（只需一次）："
+    Write-Host "  cd `"$site`""
+    Write-Host "  git config user.name `"$idName`""
+    Write-Host "  git config user.email `"$idMail`""
+    Pop-Location
+    if ($Host.Name -eq 'ConsoleHost' -and -not $NoPause) { Read-Host "按回车关闭窗口" | Out-Null }
+    exit 1
+}
 
 Write-Host ""
 Write-Host "[3/3] 推送到 GitHub……"
 
 $ok = $false
+$pushOut = ""
 for ($i = 1; $i -le $maxTry; $i++) {
-    git push -f origin main 2>&1 | Out-Null
+    $pushOut = (git push -f origin main 2>&1 | Out-String)
     if ($LASTEXITCODE -eq 0) { $ok = $true; break }
-    Write-Host "  第 $i 次没连上，5 秒后重试……"
+    Write-Host "  第 $i 次没推上去，5 秒后重试……"
     Start-Sleep -Seconds 5
 }
 Pop-Location
 
 if (-not $ok) {
     Write-Host ""
-    Write-Host "推送失败：连不上 github.com。"
-    Write-Host "先运行「修复GitHub连接.ps1」刷新 hosts 里的 IP，再回来重跑本脚本。"
-    if ($Host.Name -eq 'ConsoleHost' -and -not $NoPause) { Read-Host "按回车关闭窗口" | Out-Null }
+    Write-Host "推送失败，git 的最后报错："
+    ($pushOut -split "`r?`n" | Where-Object { $_.Trim() } | Select-Object -Last 4) | ForEach-Object { Write-Host "  $_" }
+    Write-Host ""
+    if ($pushOut -match 'Could not resolve|Failed to connect|Connection|timed out|TLS|RPC failed') {
+        Write-Host "看起来是网络问题：先运行「修复GitHub连接.ps1」刷新 hosts 里的 IP，再回来重跑本脚本。"
+    }
+    else {
+        Write-Host "报错不像网络问题，先按上面的提示处理；需要时把报错原文发给助手。"
+    }
     exit 1
 }
 
