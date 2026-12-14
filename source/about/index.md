@@ -8,7 +8,7 @@ permalink: /about/
 ---
 
 <div class="md-about">
-  <img class="md-about-avatar" src="/favicon.png" alt="拾光">
+  <img class="md-about-avatar" src="/favicon.webp" alt="拾光">
   <div class="md-about-name">拾光</div>
   <div class="md-about-intro">别人技术靠天赋，我靠折腾慢慢悟</div>
   <div class="md-social">

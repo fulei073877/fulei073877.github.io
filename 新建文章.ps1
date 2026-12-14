@@ -152,8 +152,8 @@ if ($Cover) {
     }
 }
 
-# 加密文章的默认封面：没指定封面时统一用这张（source\images\加密默认封面.jpg）
-$DefaultEncryptedCover = "/images/加密默认封面.jpg"
+# 加密文章的默认封面：没指定封面时统一用这张（source\images\加密默认封面.webp）
+$DefaultEncryptedCover = "/images/加密默认封面.webp"
 if ($Password -and -not $coverPath) {
     $coverPath = $DefaultEncryptedCover
 }

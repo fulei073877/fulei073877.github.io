@@ -7,5 +7,5 @@ permalink: /links/
 # title / link 必填；intro 为简介；avatar 为头像（可省略）。
 # 本文件的 items 优先，_config.fluid.yml 的 links.items 只在没有本文件时兜底。
 items:
-  - { title: "拾光导航", intro: "这是站长的个人导航", link: "https://dh.073877.xyz:88/", avatar: "/favicon.png" }
+  - { title: "拾光导航", intro: "这是站长的个人导航", link: "https://dh.073877.xyz:88/", avatar: "/favicon.webp" }
 ---

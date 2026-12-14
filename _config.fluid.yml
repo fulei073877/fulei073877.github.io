@@ -86,10 +86,10 @@ page404:
 links:
   banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
   items:
-    - { title: "拾光导航", intro: "这是站长的个人导航", link: "https://dh.073877.xyz:88/", avatar: "/favicon.png" }
+    - { title: "拾光导航", intro: "这是站长的个人导航", link: "https://dh.073877.xyz:88/", avatar: "/favicon.webp" }
 
 # 关于页：启用 Fluid 原生 layout: about 个人名片布局（圆形头像 + 名字 + 简介）
-# 头像复用 source/favicon.png —— 与用户提供的 C:\Users\Administrator\Pictures\icon.png 字节完全一致，零冗余
+# 头像复用 favicon 图标的 WebP 版（8KB -> 2KB），原 PNG 仅留给 iOS 的 apple-touch-icon
 # name / intro 取自站点已有的 author / subtitle，未引入新的品牌文字
 # icons 置空：避免渲染主题默认的 GitHub / 豆瓣 / 微信占位链接
 about:
@@ -98,14 +98,14 @@ about:
   # 因此页面标题必须在此配置，source/about/index.md 里的 title 字段无效
   title: "这就是我"
   subtitle: "这就是我"
-  avatar: /favicon.png
+  avatar: /favicon.webp
   name: "拾光"
   intro: "记录想法、工具与日常"
   icons: []
 
-# 站点图标：使用 source/favicon.png（用户提供，128x128 PNG）
-# apple_touch_icon 同步指向同一图，保证 iOS 添加到主屏幕时图标一致
-favicon: /favicon.png
+# 站点图标：favicon 用 WebP（体积更小），apple-touch-icon 必须留 PNG
+# （iOS 添加到主屏幕只认 PNG，换 WebP 会变白图）
+favicon: /favicon.webp
 apple_touch_icon: /favicon.png
 
 # 自定义样式：把代码块右上角的英文语言名改成中文「复制」
