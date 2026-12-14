@@ -1,0 +1,1050 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon.png">
+  <link rel="icon" href="/favicon.webp">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="拾光">
+  <meta name="keywords" content="AI监理,我把监理日志做成了一个本地小软件">
+  
+    <meta name="description" content="我把监理日志做成了一个本地小软件">
+<meta property="og:type" content="article">
+<meta property="og:title" content="AI监理">
+<meta property="og:url" content="https://blog.073877.xyz/2026/12/14/AI%E7%9B%91%E7%90%86/index.html">
+<meta property="og:site_name" content="拾光小记">
+<meta property="og:description" content="我把监理日志做成了一个本地小软件">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/01-%E8%A1%A8%E6%A0%BC%E5%8E%8B%E4%BD%8F%E4%BA%86%E4%BA%BA.webp">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/02-%E6%8C%89%E6%A0%BC%E5%A1%AB%E5%80%BC.webp">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/03-%E5%86%85%E5%AE%B9%E4%B8%B2%E6%A0%8F.webp">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/04-%E8%B5%B0%E5%90%91%E5%8F%91%E5%B8%83.webp">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/05-%E8%8D%89%E7%A8%BF%E4%B8%8E%E7%AD%BE%E5%AD%97.webp">
+<meta property="article:published_time" content="2026-12-14T04:03:51.000Z">
+<meta property="article:modified_time" content="2026-12-14T04:06:52.441Z">
+<meta property="article:author" content="拾光">
+<meta property="article:tag" content="AI">
+<meta property="article:tag" content="监理">
+<meta property="article:tag" content="AI监理">
+<meta property="article:tag" content="软件">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/01-%E8%A1%A8%E6%A0%BC%E5%8E%8B%E4%BD%8F%E4%BA%86%E4%BA%BA.webp">
+  
+  
+  
+    <link rel="stylesheet" href="/css/custom.css?v=20261214a">
+
+  
+  <title>AI监理 - 拾光小记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.073877.xyz","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>拾光小记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>主页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <i class="iconfont icon-chart"></i>
+                <span>NAS运维</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Windows系统</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <i class="iconfont icon-light"></i>
+                <span>人工智能</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <i class="iconfont icon-articles"></i>
+                <span>随笔</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-clock-fill"></i>
+                <span>时间轴</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-list"></i>
+                <span>更多</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/links/" target="_self">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>主页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-chart"></i>
+                  <span>NAS运维</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Windows系统</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-light"></i>
+                  <span>人工智能</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-articles"></i>
+                  <span>随笔</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-clock-fill"></i>
+                  <span>时间轴</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-list"></i>
+              <span>更多</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/links/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://api.073877.xyz:88/api/pc_wallpaper') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="AI监理"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-14 12:03" pubdate>
+          2026年12月14日 中午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          3.9k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          33 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">AI监理</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <blockquote>
+<p>这不是一篇 AI 万能论。它记录的是一件事：怎么把「每天重复抄同一套表格」这件事，从人手上挪给机器，同时不让机器碰它不该碰的地方。文中的功能、报错、版本号都来自一个真实在跑的 Windows 程序——AI监理，目前内测到 <code>1.1.2-beta.12</code>。</p>
+</blockquote>
+<h2 id="一、起点不是「让-AI-写文书」"><a href="#一、起点不是「让-AI-写文书」" class="headerlink" title="一、起点不是「让 AI 写文书」"></a>一、起点不是「让 AI 写文书」</h2><p>做这个工具的想法很朴素：监理的日常里，真正费时间的不是判断，是誊抄。</p>
+<p>一张监理日志上，日期、星期、天气、气温、风力、施工部位、进度、内容、形象进度，再加上检查巡视情况和其他记事——字段是固定的，每天都要重写一遍。旁站记录、监理通知单、联系单、月报、暂停令、工作总结，也都是同一套逻辑：格式早就定死了，人只是把现场那几行字搬进对应的格子里。</p>
+<p>所以第一版的目标我没敢定成「AI 帮你写文书」，而是定成了一个更小、也更难被质疑的目标：</p>
+<p><strong>版式不动，只把格子填对。</strong></p>
+<p>这句话后来成了整个项目的边界。它意味着程序不去创作格式、不去调整段落、不去「优化」措辞，它只做一件事——把你口述或粘贴的现场信息，拆成字段，塞进模板里已经画好的位置。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/01-%E8%A1%A8%E6%A0%BC%E5%8E%8B%E4%BD%8F%E4%BA%86%E4%BA%BA.webp" srcset="/img/loading.gif" lazyload alt="表格压住了人"></p>
+<h2 id="二、第一版只做一件事：填模板"><a href="#二、第一版只做一件事：填模板" class="headerlink" title="二、第一版只做一件事：填模板"></a>二、第一版只做一件事：填模板</h2><p>技术选型没有太多纠结，因为约束条件先摆在那儿：</p>
+<ul>
+<li>施工资料不能随便往外传，所以<strong>不联网存数据</strong>，服务只监听 <code>127.0.0.1</code>；</li>
+<li>用户的电脑不一定装了 Node，所以安装包得<strong>自带运行时</strong>；</li>
+<li>用户习惯的是 Word，交付物必须是<strong>能直接打开的 .docx</strong>，不是网页里的富文本。</li>
+</ul>
+<p>最后定下来的形态是：本地 Express 服务 + React 前端 + C# WinForms 外套一个 WebView2 窗口。启动器是个几十 KB 的小 exe，负责拉起本地服务、开窗口、退出时收尾；真正的界面在浏览器内核里跑。数据不用数据库，就一个 <code>state.json</code> 加若干文档 JSON，写盘用「先写 .tmp 再重命名」，避免断电写出半截文件。</p>
+<p>文档填充这一层，我一开始就放弃了「让模型生成整篇 Word」的路线，改成<strong>模板占位符直填</strong>：</p>
+<ol>
+<li>模板 <code>.docx</code> 里每个字段写成 <code>&#123;&#123;字段名&#125;&#125;</code>；</li>
+<li>后端解开 docx 包，替换 <code>document.xml</code> 里的占位符，再压回去；</li>
+<li>字体、表格、页边距、公章位置，全是模板自己的，程序一个像素都不动。</li>
+</ol>
+<p>这条路的好处是交付稳定：模型再怎么胡说，最坏结果也只是某几个格子填得不好，而不会得到一篇排版崩掉的文书。</p>
+<h2 id="三、真正的转折：别让模型写整篇，只让它交值"><a href="#三、真正的转折：别让模型写整篇，只让它交值" class="headerlink" title="三、真正的转折：别让模型写整篇，只让它交值"></a>三、真正的转折：别让模型写整篇，只让它交值</h2><p>第一版很快暴露了问题：模型很愿意「帮忙」，它会给你写一段漂亮的话，但它不知道哪个字该落在哪个格子里。你让它按模板输出，它就自己发明一套格式；你让它简洁，它又开始漏字段。</p>
+<p>后来改成了一套结构化标记：</p>
+<p><strong>提示词要求模型按 <code>&#123;&#123;F:字段名&#125;&#125;内容&#123;&#123;/F&#125;&#125;</code> 的形式输出，一个字段一段。</strong></p>
+<p>后端一边接收流式响应（SSE），一边把标记渲染成人类可读的预览，同时把字段名和内容解析成一张 <code>values</code> 表；用户点保存时，拿这张表去填模板。这样「预览里看到的」和「存下来的」走的是同一份数据，不会出现预览一个样、保存另一个样。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/02-%E6%8C%89%E6%A0%BC%E5%A1%AB%E5%80%BC.webp" srcset="/img/loading.gif" lazyload alt="按格填值"></p>
+<p>代价是模型必须严格守规矩，于是一整套容错就得自己写：字段名归一化（全角半角、有没有「：」、叫「施工部位」还是「施工位置」）、同义词补位、日期拆分（年&#x2F;月&#x2F;日三格）、复合栏合并……这些工作没有任何一行是「AI 味」的，全是老老实实的字符串处理。</p>
+<p>但正是这些不起眼的解析逻辑，决定了这个工具能不能真的用。</p>
+<h2 id="四、上线之后，坑才是老师"><a href="#四、上线之后，坑才是老师" class="headerlink" title="四、上线之后，坑才是老师"></a>四、上线之后，坑才是老师</h2><p>功能能跑通只是开始。真正让人挠头的，是下面这四个问题——它们共同的特点是：<strong>现象看着像 AI 笨，实际是工程没做好。</strong></p>
+<p><strong>①「其他记事」跑进了「进度控制」</strong></p>
+<p>现场记录里，「其他记事」底下常常写成 <code>1. 天气状况… 2. 扬尘检查…</code> 这样的列表。旧解析器有两个毛病：一是遇到序号后面的空文本段就丢掉，二是模板里「施工部位、施工进度、施工内容、施工形象」是四个字段共用一个占位位置，解析时从「施工部位」一路并到了文末，把后面的「其他记事」整段吞了进去。</p>
+<p>改法不复杂但很琐碎：序号后面如果不是模板字段名，就按列表正文处理；复合栏的合并起点要同时认整栏名；整栏段落拼回去时不要重复加栏名前缀；已知字段集合里保留「年&#x2F;月&#x2F;日」这种单字字段。最后拿用户真实的几条历史记录复跑，确认三份日志都归位了，才敢发版。</p>
+<p><strong>教训：提示词能降低出错率，但兜住错误的永远是解析器和回归用例。</strong></p>
+<p><strong>② 保存时报了一串英文</strong></p>
+<p>现象是点保存弹出一句 <code>An attempt was made to modify an object where modifications are not allowed.</code> 用户看不懂，我也得查。</p>
+<p>根因是浏览器 <code>createWritable()</code> 抛的 <code>NoModificationAllowedError</code>——目标文件正被 Word&#x2F;WPS 打开，或者文件是只读的。原代码只给 <code>write</code> 和 <code>close</code> 包了错误处理，唯独漏了创建写入流这一步。</p>
+<p>改法是按 <code>DOMException.name</code> 翻译成人话：「文件正被其他程序占用，请关闭后重试」这类提示。现场用户不是开发者，报错不翻译，等于没报错。</p>
+<p><strong>③「打开文件夹」点了没反应</strong></p>
+<p><code>openPath</code> 调 <code>explorer.exe</code> 时顺手传了 <code>windowsHide: true</code>——本意是不弹黑框，结果 explorer 建出来的窗口全是隐藏的。现场枚举了一下，同一个导出目录上挂着 6 个不可见窗口，看起来就是「点了没反应」。</p>
+<p>去掉这个参数，同时把前端「静默吞错」的习惯改掉：失败就明说失败。</p>
+<p><strong>④ 天气城市定到了别的省</strong></p>
+<p>监理日志要填当天天气，最早的做法是拿浏览器定位或公网 IP 猜城市。问题出在家用宽带：运营商常给你分配其他省份的 IPv6 地址段，只按 IP 定位，人坐在天津，天气填成了外省。</p>
+<p>最后的规则被压缩成三条，按顺序取：</p>
+<ol>
+<li>输入里写了「地点：XX市」，就按这个城市查；</li>
+<li>没写，用「系统设置」里选定的天气城市；</li>
+<li>都没有，才用公网 IP 兜底，并且强制先走 IPv4。</li>
+</ol>
+<p>浏览器定位整条链路直接下线——授权弹窗慢、常被拒，坐标也不比城市名更准。顺手把首次配置里的城市改成了<strong>必填下拉</strong>，不选城市进不了系统，因为这一项一旦缺省，错的就是正式文书上的天气。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/03-%E5%86%85%E5%AE%B9%E4%B8%B2%E6%A0%8F.webp" srcset="/img/loading.gif" lazyload alt="内容串栏"></p>
+<h2 id="五、打包这件事，比功能更磨人"><a href="#五、打包这件事，比功能更磨人" class="headerlink" title="五、打包这件事，比功能更磨人"></a>五、打包这件事，比功能更磨人</h2><p>写代码的快乐在于改完就能看到效果，打包的枯燥在于<strong>每次都要从头再来一遍</strong>，而且任何一步出错，用户拿到的就是一个装不上的安装包。</p>
+<p>现在的流程是一条脚本，五步：</p>
+<ol>
+<li>按 lockfile 执行 <code>npm ci</code>，装不上就中止；</li>
+<li>构建前端到 <code>dist</code>；</li>
+<li>用系统自带的 <code>csc.exe</code> 编译启动器（C# WinForms + WebView2）；</li>
+<li>用 Inno Setup 编译安装包；</li>
+<li>生成 <code>.sha256.txt</code>。</li>
+</ol>
+<p>在此基础上加了两条纪律：</p>
+<p><strong>版本号只有一个来源。</strong> <code>package.json</code> 的 <code>version</code> 是唯一真相，侧栏显示的版本、后端 <code>/api/health</code> 返回的版本、安装包文件名、说明文档里的文件名，全部由打包脚本同步改写。内测版按 <code>1.1.2-beta.N</code> 递增，正式版永远高于同号的 beta。</p>
+<p><strong>失败要能回滚。</strong> 构建或编译挂了，脚本会把这一轮改过的版本号和文档恢复原状，不让版本号被白白加掉一版。</p>
+<p>所以从 <code>beta.1</code> 到 <code>beta.12</code>，每一版都是带着校验值私发的。安装包大约 48 MB，因为里面塞了 Node 22 运行时和 WebView2 的运行库——用户机器上什么都不用装，双击就能用。代价是安装包没做数字签名，首次运行会弹 SmartScreen 提示，这一点暂时没有好办法绕开。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/04-%E8%B5%B0%E5%90%91%E5%8F%91%E5%B8%83.webp" srcset="/img/loading.gif" lazyload alt="走向发布"></p>
+<h2 id="六、它现在能做什么"><a href="#六、它现在能做什么" class="headerlink" title="六、它现在能做什么"></a>六、它现在能做什么</h2><p>撇开技术，从使用者的角度看，它目前覆盖的是这几件事：</p>
+<ul>
+<li><strong>文书生成</strong>：7 套内置模板（监理日志、旁站记录、通知单、联系单、月报、暂停令、工作总结），也可以用自己的 <code>.docx</code> 模板；填现场信息 → AI 按字段整理 → 确认 → 选保存位置，得到填好字段的 Word。</li>
+<li><strong>方案审核</strong>：上传施工方案、专项方案，输出总体评价、逐条问题与整改要求、审核结论，可在线改完再导出。</li>
+<li><strong>文本问答</strong>：上传 PDF&#x2F;DOCX&#x2F;PPTX，左边看原文右边提问，回答带引用编号，点编号跳到对应段落。</li>
+<li><strong>隐患识别</strong>：传现场照片，视觉模型给出隐患描述和整改建议，可编辑、可留档。</li>
+<li><strong>提示词管理</strong>：四类提示词都能改，保留 20 个历史版本，随时回滚。</li>
+<li><strong>系统设置</strong>：语言模型、视觉模型、文档解析三段独立配置，API Key 本机加密保存，界面只显示掩码。</li>
+</ul>
+<p>所有这些调用的都是<strong>使用者自己填的 API Key</strong>，业务数据和密钥都留在本机，调用模型时只发当前任务需要的那段文字或那张图。</p>
+<h2 id="七、我踩出来的五条经验"><a href="#七、我踩出来的五条经验" class="headerlink" title="七、我踩出来的五条经验"></a>七、我踩出来的五条经验</h2><p>如果你也在给某个很具体的行业做小工具，这几条可能有点用：</p>
+<ol>
+<li><strong>先把「不做什么」写清楚。</strong> 不签字、不判责任、不替代现场检查、不把资料传到自己的服务器——边界定了，功能才好砍。</li>
+<li><strong>让模型的输出结构化，比让它自由发挥可靠得多。</strong> 一段带字段名的标记，胜过三段漂亮的散文。</li>
+<li><strong>报错必须翻译。</strong> 用户看到的应该是一句能照做的话，而不是一个异常类名。</li>
+<li><strong>打包脚本值得先写。</strong> 一天出三版的时候，手工改版本号一定会漏。</li>
+<li><strong>回归用真实记录，别用造的数据。</strong> 我最后是拿用户自己的三份历史日志当用例的，假数据永远测不出「其他记事被吞掉」这种问题。</li>
+</ol>
+<h2 id="八、最后：减轻负担，不是少写，是少抄"><a href="#八、最后：减轻负担，不是少写，是少抄" class="headerlink" title="八、最后：减轻负担，不是少写，是少抄"></a>八、最后：减轻负担，不是少写，是少抄</h2><p>这个工具做到现在，我的判断反而更保守了：AI 不该替监理做判断，它连「这段该不该写」都不该决定。它该做的，是把那些<strong>确定无疑、每天重复、只需要搬运</strong>的部分接过去。</p>
+<p>机器整理完，文件递到人手上，最后那一下还是人自己落笔——签字、责任、现场判断，一样都不能外包。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/AI%E7%9B%91%E7%90%86/05-%E8%8D%89%E7%A8%BF%E4%B8%8E%E7%AD%BE%E5%AD%97.webp" srcset="/img/loading.gif" lazyload alt="草稿与签字"></p>
+<p>如果一句话总结这十二个版本学到的东西：<strong>别指望 AI 帮你写得更好，先让它帮你少抄一遍。</strong></p>
+<p>（当前版本 <code>1.1.2-beta.12</code>，Windows 10&#x2F;11 64 位，内测私发，安装包与 SHA256 校验值同目录提供。）</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/%E9%9A%8F%E7%AC%94/" class="category-chain-item">随笔</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/AI/" class="print-no-link">#AI</a>
+      
+        <a href="/tags/%E7%9B%91%E7%90%86/" class="print-no-link">#监理</a>
+      
+        <a href="/tags/AI%E7%9B%91%E7%90%86/" class="print-no-link">#AI监理</a>
+      
+        <a href="/tags/%E8%BD%AF%E4%BB%B6/" class="print-no-link">#软件</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>AI监理</div>
+      <div>https://blog.073877.xyz/2026/12/14/AI监理/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>拾光</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月14日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/11/%E6%8B%BE%E5%85%89%E5%B0%8F%E8%AE%B0-%C2%B7-%E5%8D%9A%E5%AE%A2%E4%BD%BF%E7%94%A8%E6%95%99%E7%A8%8B/" title="拾光小记 · 博客使用教程">
+                        <span class="hidden-mobile">拾光小记 · 博客使用教程</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      // subtitle 是「一言 API」地址时，文案要等 fetch 回来才知道，
+      // 这里不处理，交给 banner.ejs 里的脚本取回后调用 Fluid.plugins.typing
+      if (subtitle.getAttribute('data-yiyan-url')) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/footer-runtime.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
