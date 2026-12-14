@@ -1,11 +1,16 @@
-﻿# 修复 GitHub 连接：自动挑一个能通的 IP 写进 hosts，解决 github.com 连不上/超时
-# 候选来源：GitHub 官方 api.github.com/meta（每次运行实时拉取）+ 一份历史可用 IP
-# 写进 hosts 后会复测；复测不通会自动换下一个候选，全都试完还不行可以手动挑
+﻿# 修复 GitHub 连接：自动挑一个能通的 IP 写进 hosts，解决 github.com 连不上 / 超时
+# 候选来源：GitHub 官方 api.github.com/meta（每次实时拉取）+ 一份历史可用 IP
 #
-#   .\修复GitHub连接.ps1              自动探测 + 自动切换 + 复测
-#   .\修复GitHub连接.ps1 -DryRun      只探测，不改 hosts
-#   .\修复GitHub连接.ps1 -Ip 140.82.112.3   指定 IP，先验证再写入
-#   .\修复GitHub连接.ps1 -Manual      探测完让我自己选
+# 流程：探测候选 → 写入 hosts → 复测。复测不通自动换下一个候选；
+#       全都不行时弹出菜单，可以「重新检测」或「手动指定 IP」反复试，不用关窗口重开。
+#
+#   .\修复GitHub连接.ps1                   自动探测 + 写入 + 复测（失败可循环重试）
+#   .\修复GitHub连接.ps1 -DryRun           只探测，不改 hosts
+#   .\修复GitHub连接.ps1 -Ip 140.82.112.3  指定 IP，先验证再写入
+#   .\修复GitHub连接.ps1 -Manual           只做手动挑选
+#
+# 备份：只有一个固定文件 hosts.bak（和 hosts 同目录），每次运行直接覆盖，
+#       不再生成 hosts.bak-20251214-101500 这种带时间戳的一堆快照。
 
 param(
     [string]$Ip,
@@ -102,15 +107,17 @@ function Test-GitIp {
 
     if (-not $ok) { return "端口不通" }
 
-    $code = & curl.exe -sS -o NUL -w "%{http_code}" --max-time 6 --resolve "github.com:443:$Address" $probe 2>$null
-    if ("$code" -eq "200") { return "OK" }
+    $code = "$(& curl.exe -sS -o NUL -w "%{http_code}" --max-time 6 --resolve "github.com:443:$Address" $probe 2>$null)"
+    if ($code -eq "200") { return "OK" }
+    if ($code -eq "000" -or $code -eq "") { return "握手失败(000，完全连不上)" }
     return ("握手失败(" + $code + ")")
 }
 
 # 用系统解析（也就是走 hosts）测一次，和刚才的 --resolve 不是一回事
 function Test-GitDirect {
-    $code = & curl.exe -sS -o NUL -w "%{http_code}" --max-time 10 $probe 2>$null
-    return "$code"
+    $code = "$(& curl.exe -sS -o NUL -w "%{http_code}" --max-time 10 $probe 2>$null)"
+    if ($code -eq "") { $code = "000" }
+    return $code
 }
 
 function Set-HostsIp {
@@ -122,116 +129,186 @@ function Set-HostsIp {
     ipconfig /flushdns | Out-Null
 }
 
-# ---------- 收集候选 ----------
-Write-Host "正在收集候选项……"
-if ($Ip) {
-    $all = @($Ip.Trim())
-}
-else {
-    $official = Get-OfficialIPs
-    $all = @($static + $official) | Where-Object { $_ } | Select-Object -Unique | Select-Object -First 60
-}
-Write-Host ("共 " + $all.Count + " 个候选地址，开始逐个实测")
-Write-Host ""
-
-# ---------- 探测：收集握手能通过的地址 ----------
-$verified = @()
-$index = 0
-foreach ($addr in $all) {
-    $index++
-    $result = Test-GitIp $addr
-    if ($result -eq "OK") {
-        Write-Host ("[{0}/{1}] {2}  可用（{3}/3）" -f $index, $all.Count, $addr, ($verified.Count + 1)) -ForegroundColor Green
-        $verified += $addr
-        if ($verified.Count -ge 3) { break }
-    }
-    else {
-        Write-Host ("[{0}/{1}] {2}  {3}" -f $index, $all.Count, $addr, $result)
-    }
-}
-
-Write-Host ""
-if ($verified.Count -eq 0) {
-    Write-Host "一个可用地址都没探到。当前网络对 GitHub 限制较严，建议开代理后再试。"
-    if ($NoPause) { exit 1 }
-    if ($Host.Name -eq 'ConsoleHost') { Read-Host "按回车关闭窗口" | Out-Null }
-    exit 1
-}
-
-if ($DryRun) {
-    Write-Host "可用地址（没有改 hosts）："
-    $verified | ForEach-Object { Write-Host ("  " + $_) }
-    Write-Host ""
-    Write-Host "想用其中某个就跑： .\修复GitHub连接.ps1 -Ip 地址"
-    exit 0
-}
-
-# ---------- 写入 + 复测，不通就换下一个 ----------
 $hostsPath = Join-Path $env:SystemRoot "System32\drivers\etc\hosts"
-$backup = $hostsPath + ".bak-" + (Get-Date -Format "yyyyMMdd-HHmmss")
-Copy-Item -LiteralPath $hostsPath -Destination $backup -Force
-Write-Host ("原 hosts 已备份：" + $backup)
-Write-Host ""
+$backup = $hostsPath + ".bak"
+
+# 备份只有一个固定文件，每次运行直接覆盖；备份内容永远去掉脚本自己写的 github.com 行
+function Backup-Hosts {
+    $lines = @(Get-Content -LiteralPath $hostsPath | Where-Object { $_ -notmatch "github\.com" -and $_ -notmatch "GitHub" })
+    [System.IO.File]::WriteAllText($backup, (($lines -join "`r`n") + "`r`n"), (New-Object System.Text.UTF8Encoding($false)))
+    Write-Host ("原 hosts 已备份（直接覆盖旧备份）：" + $backup)
+}
+
+function Restore-Hosts {
+    if (-not (Test-Path -LiteralPath $backup)) {
+        Write-Host "没找到备份文件，没法还原。"
+        return
+    }
+    Copy-Item -LiteralPath $backup -Destination $hostsPath -Force
+    ipconfig /flushdns | Out-Null
+    Write-Host "hosts 已还原成备份内容。"
+}
+
+function Get-Candidates {
+    param([string]$FixedIp)
+    if ($FixedIp) { return @($FixedIp.Trim()) }
+    $official = Get-OfficialIPs
+    $list = @(@($static + $official) | Where-Object { $_ } | Select-Object -Unique)
+    return @($list | Select-Object -First 60)
+}
+
+# 收集握手能通过的地址，够 $Want 个就提前结束
+function Find-GoodIps {
+    param([string[]]$Candidates, [int]$Want = 3)
+    $found = New-Object System.Collections.ArrayList
+    $index = 0
+    foreach ($addr in $Candidates) {
+        $index++
+        $result = Test-GitIp $addr
+        if ($result -eq "OK") {
+            [void]$found.Add($addr)
+            Write-Host ("[{0}/{1}] {2}  可用（已找到 {3} 个）" -f $index, $Candidates.Count, $addr, $found.Count) -ForegroundColor Green
+            if ($found.Count -ge $Want) { break }
+        }
+        else {
+            Write-Host ("[{0}/{1}] {2}  {3}" -f $index, $Candidates.Count, $addr, $result)
+        }
+    }
+    return @($found.ToArray())
+}
 
 $good = $null
-if (-not $Manual) {
-    foreach ($cand in $verified) {
-        Write-Host ("把 github.com 指向 " + $cand + "，复测中……")
-        Set-HostsIp $cand $hostsPath
-        $code = Test-GitDirect
-        if ($code -eq "200") {
-            $good = $cand
-            Write-Host "连接正常，现在可以发布文章了。" -ForegroundColor Green
-            break
-        }
-        Write-Host ("  复测没通过（状态码 " + $code + "），换下一个候选")
-    }
-}
+$backedUp = $false
+$round = 0
+$fixedIp = $Ip
 
-# ---------- 手动挑选 ----------
-if (-not $good) {
+while (-not $good) {
+    $round++
     Write-Host ""
-    Write-Host "自动尝试的地址写进 hosts 后复测都没过。握手能通过的地址是："
-    for ($i = 0; $i -lt $verified.Count; $i++) { Write-Host ("  {0}. {1}" -f ($i + 1), $verified[$i]) }
+    if ($round -gt 1) { Write-Host ("—— 第 " + $round + " 轮检测 ——") -ForegroundColor Cyan }
+    Write-Host "正在收集候选项……"
+    $candidates = @(Get-Candidates -FixedIp $fixedIp)
+    $fixedIp = $null
+    Write-Host ("共 " + $candidates.Count + " 个候选地址，开始逐个实测")
+    Write-Host ""
 
-    $pick = $null
-    if ((-not $NoPause) -or $Manual) {
-        $ans = Read-Host "输入序号或直接粘一个 IP 再试（回车退出）"
-        if ("$ans".Trim()) {
-            $t = "$ans".Trim()
-            if ($t -match '^\d+$' -and [int]$t -ge 1 -and [int]$t -le $verified.Count) {
-                $pick = $verified[[int]$t - 1]
+    $verified = @(Find-GoodIps -Candidates $candidates)
+
+    if ($DryRun) {
+        Write-Host ""
+        if ($verified.Count -eq 0) {
+            Write-Host "没探到可用地址。"
+            exit 1
+        }
+        Write-Host "可用地址（没有改 hosts）："
+        $verified | ForEach-Object { Write-Host ("  " + $_) }
+        Write-Host ""
+        Write-Host "想用其中某个就跑： .\修复GitHub连接.ps1 -Ip 地址"
+        exit 0
+    }
+
+    if ($verified.Count -eq 0) {
+        Write-Host ""
+        Write-Host "这一轮一个可用地址都没探到（TCP/TLS 握手就没通）。" -ForegroundColor Yellow
+        Write-Host "多半是当前网络对 GitHub 限制较严，或者需要走代理。"
+    }
+    else {
+        if (-not $backedUp) { Backup-Hosts; $backedUp = $true }
+        if (-not $Manual) {
+            foreach ($cand in $verified) {
+                Write-Host ("把 github.com 指向 " + $cand + "，复测中……")
+                Set-HostsIp $cand $hostsPath
+                $code = Test-GitDirect
+                if ($code -eq "200") { $good = $cand; break }
+                if ($code -eq "000") {
+                    Write-Host "  复测没通过（状态码 000，完全连不上），换下一个候选"
+                }
+                else {
+                    Write-Host ("  复测没通过（状态码 " + $code + "），换下一个候选")
+                }
             }
-            else { $pick = $t }
         }
     }
 
-    if ($pick) {
-        Write-Host ("把手动选的 " + $pick + " 写进去，复测中……")
+    if ($good) { break }
+
+    # ---------- 失败后的菜单：不再直接关窗口 ----------
+    if ($NoPause -or $Host.Name -ne 'ConsoleHost') {
+        Write-Host ""
+        Write-Host "非交互模式，直接退出。"
+        exit 1
+    }
+
+    Write-Host ""
+    Write-Host "接下来怎么办？" -ForegroundColor Cyan
+    Write-Host "  1. 重新检测（重新拉候选，再来一轮）"
+    Write-Host "  2. 手动指定一个 IP 再试"
+    Write-Host "  3. 还原 hosts 并退出"
+    Write-Host "  4. 保持现状退出"
+    $ans = "$(Read-Host "输入序号（直接回车 = 1）")".Trim()
+    if (-not $ans) { $ans = "1" }
+
+    if ($ans -eq "1") {
+        continue
+    }
+    elseif ($ans -eq "2") {
+        if ($verified.Count -gt 0) {
+            Write-Host "握手能通过的地址："
+            for ($i = 0; $i -lt $verified.Count; $i++) { Write-Host ("  {0}. {1}" -f ($i + 1), $verified[$i]) }
+            $pick = "$(Read-Host "输入序号，或直接粘一个 IP")".Trim()
+        }
+        else {
+            $pick = "$(Read-Host "粘一个你想试的 IP")".Trim()
+        }
+
+        if (-not $pick) {
+            Write-Host "没输入，回到菜单。"
+            continue
+        }
+        if ($pick -match '^\d+$' -and $verified.Count -gt 0 -and [int]$pick -ge 1 -and [int]$pick -le $verified.Count) {
+            $pick = $verified[[int]$pick - 1]
+        }
+        if ($pick -notmatch '^\d{1,3}(\.\d{1,3}){3}$') {
+            Write-Host ($pick + " 不像 IPv4 地址，回到菜单。")
+            continue
+        }
+
+        if (-not $backedUp) { Backup-Hosts; $backedUp = $true }
+        Write-Host ("先验证 " + $pick + " 能不能握手……")
+        $r = Test-GitIp $pick
+        if ($r -ne "OK") {
+            Write-Host ("  这个地址不行：" + $r + "，回到菜单。")
+            continue
+        }
+        Write-Host ("把 github.com 指向 " + $pick + "，复测中……")
         Set-HostsIp $pick $hostsPath
         $code = Test-GitDirect
         if ($code -eq "200") {
             $good = $pick
-            Write-Host "连接正常，现在可以发布文章了。" -ForegroundColor Green
         }
         else {
-            Write-Host ("还是不通（状态码 " + $code + "）。")
+            Write-Host ("  还是不通（状态码 " + $code + "），回到菜单。")
         }
+    }
+    elseif ($ans -eq "3") {
+        Restore-Hosts
+        Write-Host ""
+        Write-Host "已退出。想再试一次就重跑本脚本。"
+        Read-Host "按回车关闭窗口" | Out-Null
+        exit 1
+    }
+    elseif ($ans -eq "4") {
+        Write-Host ""
+        Write-Host "保持现状退出。hosts 里可能还留着刚才写进去的地址，连不上时记得跑一遍本脚本。"
+        Read-Host "按回车关闭窗口" | Out-Null
+        exit 1
+    }
+    else {
+        Write-Host "没看懂这个选项，回到菜单。"
     }
 }
 
-# ---------- 全失败就还原 ----------
-if (-not $good) {
-    Copy-Item -LiteralPath $backup -Destination $hostsPath -Force
-    ipconfig /flushdns | Out-Null
-    Write-Host ""
-    Write-Host "所有候选都不行，已把 hosts 还原成原样。"
-    Write-Host "这种情况多半是整个网络对 GitHub 有限制，开代理（或者换手机热点）后再跑一次。"
-    if (-not $NoPause -and $Host.Name -eq 'ConsoleHost') { Read-Host "按回车关闭窗口" | Out-Null }
-    exit 1
-}
-
 Write-Host ""
-Write-Host ("github.com → " + $good + "，hosts 已更新。")
-Write-Host "以后又连不上，重跑本脚本即可；发布脚本里也有自己的兜底，不必每次都跑。"
+Write-Host ("github.com → " + $good + "，hosts 已更新。") -ForegroundColor Green
+Write-Host "连接正常，现在可以发布文章了。以后又连不上，重跑本脚本即可。"
 if (-not $NoPause -and $Host.Name -eq 'ConsoleHost') { Read-Host "`n按回车关闭窗口" | Out-Null }
