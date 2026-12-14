@@ -26,16 +26,16 @@
 <meta property="og:site_name" content="拾光小记">
 <meta property="og:description" content="一直想有个自己的地方放文章，试过各种平台，最后发现最省心的方案其实很朴素：本地用 Hexo 写 Markdown，推到 GitHub，再让 GitHub Pages 和 Cloudflare Pages 各挂一份。整个过程不需要服务器、不需要备案（用默认域名的话）、不花一分钱。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/05-mailbox.png">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/05-mailbox.webp">
 <meta property="article:published_time" content="2026-12-10T08:06:06.000Z">
-<meta property="article:modified_time" content="2026-12-11T03:30:17.208Z">
+<meta property="article:modified_time" content="2026-12-14T02:18:44.787Z">
 <meta property="article:author" content="拾光">
 <meta property="article:tag" content="Hexo">
 <meta property="article:tag" content="建站">
 <meta property="article:tag" content="GitHub Pages">
 <meta property="article:tag" content="Cloudflare Pages">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/05-mailbox.png">
+<meta name="twitter:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/05-mailbox.webp">
   
   
   
@@ -530,7 +530,7 @@
 </ul>
 <p>代价也很实在：要装两个软件、配一次密钥、记四条命令。仅此而已。</p>
 <h2 id="二、先把整条路看清楚"><a href="#二、先把整条路看清楚" class="headerlink" title="二、先把整条路看清楚"></a>二、先把整条路看清楚</h2><p>一句话概括：<strong>三个账号 → 两个软件 → 一次握手 → 一个仓库 → 两个上线地址。</strong></p>
-<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/01-route.png" srcset="/img/loading.gif" lazyload alt="从零到上线的整条路线"></p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/01-route.webp" srcset="/img/loading.gif" lazyload alt="从零到上线的整条路线"></p>
 <p>路上只有四个节点：准备账号、装工具、把本地和 GitHub 连上、开门上线。下面按顺序走。</p>
 <h2 id="三、搭建准备"><a href="#三、搭建准备" class="headerlink" title="三、搭建准备"></a>三、搭建准备</h2><p>三样东西，前两样是必须的，第三样建议有。</p>
 <ol>
@@ -541,7 +541,7 @@
 <li><p><strong>一个域名</strong><br>不必须，但强烈建议。默认地址是 <code>用户名.github.io</code>，能用、够用，只是不太像”自己的”。域名买完先放着，等站点跑通了再接，别一上来就折腾 DNS。</p>
 </li>
 </ol>
-<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/02-keys.png" srcset="/img/loading.gif" lazyload alt="三把钥匙"></p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/02-keys.webp" srcset="/img/loading.gif" lazyload alt="三把钥匙"></p>
 <p>一个现实提醒：域名如果要指向国内服务器或走国内 CDN，需要备案；指向 GitHub Pages &#x2F; Cloudflare Pages 这类境外节点不需要备案，但国内访问速度取决于线路，别期待秒开。</p>
 <h2 id="四、软件下载与安装"><a href="#四、软件下载与安装" class="headerlink" title="四、软件下载与安装"></a>四、软件下载与安装</h2><table>
 <thead>
@@ -570,7 +570,7 @@
 <li><strong>Git GUI</strong>：图形界面，点点鼠标那种。</li>
 <li><strong>Git Bash</strong>：Linux 风格的命令行，<strong>后面所有命令都在这里敲</strong>，教程里也都是这个。</li>
 </ul>
-<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/03-machine.png" srcset="/img/loading.gif" lazyload alt="两个桶倒进一台机器"></p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/03-machine.webp" srcset="/img/loading.gif" lazyload alt="两个桶倒进一台机器"></p>
 <p>打个比方：Git 和 Node 是两种原料，倒进同一台机器，出来的才是能跑的博客。少任何一个都不行——只有 Git 生成不了页面，只有 Node 推不上 GitHub。</p>
 <h2 id="五、Git-安装验证"><a href="#五、Git-安装验证" class="headerlink" title="五、Git 安装验证"></a>五、Git 安装验证</h2><p>在 Git Bash 里敲：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">git --version<br></code></pre></td></tr></table></figure>
@@ -606,7 +606,7 @@
 
 <p>这行命令会把公钥直接写进剪贴板。</p>
 <p>接着去 GitHub：右上角头像 → <strong>Settings</strong> → 左侧 <strong>SSH and GPG keys</strong> → <strong>New SSH key</strong>。Title 随便写，比如 <code>我的笔记本</code>；Key 里粘贴刚才的公钥内容，注意是 <code>ssh-rsa AAAA...</code> 开头、邮箱结尾的一整行。保存。</p>
-<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/04-ssh.png" srcset="/img/loading.gif" lazyload alt="把公钥递进锁孔"></p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/04-ssh.webp" srcset="/img/loading.gif" lazyload alt="把公钥递进锁孔"></p>
 <p>测试连接：</p>
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">ssh -T git@github.com<br></code></pre></td></tr></table></figure>
 
@@ -666,7 +666,7 @@
 <li>保存并部署，等它跑完。</li>
 </ol>
 <p>为什么构建命令要留空？因为 <code>hexo d</code> 推上去的是已经渲染好的 <code>public/</code> 内容，仓库根目录本身就是成品网页，不需要 Cloudflare 再帮你编译一遍。如果你在这里填了 <code>hexo generate</code>，它会找不到源码而构建失败。</p>
-<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/05-mailbox.png" srcset="/img/loading.gif" lazyload alt="同一份内容投进两个邮筒"></p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/05-mailbox.webp" srcset="/img/loading.gif" lazyload alt="同一份内容投进两个邮筒"></p>
 <p>部署完会给你一个 <code>xxx.pages.dev</code> 的地址，两个地址都能打开，内容完全一致。</p>
 <p><strong>可选：把域名接上</strong><br>在 Pages 项目里进 <strong>自定义域</strong>，填你的域名；Cloudflare 托管的域名会自动加好 CNAME 记录，不是 Cloudflare 托管的，按提示去域名商那边加一条指向 <code>xxx.pages.dev</code> 的 CNAME 就行。DNS 生效要几分钟到几小时。</p>
 <h2 id="十二、把仓库设为私有"><a href="#十二、把仓库设为私有" class="headerlink" title="十二、把仓库设为私有"></a>十二、把仓库设为私有</h2><p>站点跑通之后，如果你不想让源码（包括所有草稿和历史提交）公开，可以转私有：</p>
@@ -687,7 +687,7 @@
 <figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">hexo cl; hexo g; hexo d<br></code></pre></td></tr></table></figure>
 
 <p><code>hexo d</code> 推完，GitHub Pages 一两分钟内自动更新；Cloudflare Pages 会检测到仓库有新提交，也会自动重新部署。</p>
-<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/06-loop.png" srcset="/img/loading.gif" lazyload alt="写作是一个小循环"></p>
+<p><img src="/./%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/hexo%E5%8D%9A%E5%AE%A2%E6%90%AD%E5%BB%BA%E6%8C%87%E5%8D%97/06-loop.webp" srcset="/img/loading.gif" lazyload alt="写作是一个小循环"></p>
 <p>所以日常就三个动作：新建、预览、推送。循环起来之后，一篇博客的全部成本就是写那几百字。</p>
 <p>几个好用的补充：</p>
 <ul>
