@@ -75,6 +75,13 @@ page:
 
 page404:
   banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
+  # 横幅压矮一些，让下面的 404 卡片一进页面就能看到
+  banner_img_height: 45
+  # 主题默认 5 秒后自动跳回首页（5000）。设成 0 关掉，
+  # 否则用户还没看清就被弹走，看着像「没有 404 页」
+  redirect_delay: 0
+  title: "404"
+  subtitle: "这个地址没有内容"
 
 links:
   banner_img: "https://api.073877.xyz:88/api/pc_wallpaper"
@@ -107,7 +114,7 @@ apple_touch_icon: /favicon.png
 # 浏览器才会重新拉取（否则可能一直用旧 CSS，看着像样式没生效）
 custom_css:
 custom_head: |
-  <link rel="stylesheet" href="/css/custom.css?v=20261211b">
+  <link rel="stylesheet" href="/css/custom.css?v=20261214a">
 
 # 自定义脚本：页脚站点运行信息栏（建站时长 / 当前时辰 / 载入耗时）
 # 逻辑见 source/js/footer-runtime.js，样式见 source/css/custom.css
