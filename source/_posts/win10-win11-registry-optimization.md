@@ -2,7 +2,7 @@
 title: Win10/Win11 系统全能优化注册表合集：13 个模块挨个拆一遍
 date: 2026-12-09 21:40:00
 updated: 2026-12-09 21:40:00
-index_img: /文章配图/win10-win11-registry-optimization/01-module-risk.png
+index_img: /文章配图/win10-win11-registry-optimization/01-module-risk.webp
 tags:
   - Windows
   - 注册表
@@ -42,7 +42,7 @@ description: 一份可以分模块导入的 Windows 注册表优化合集，覆�
 
 分界线大概是这样：**左边的闸刀随便推，右边那几个贴着红封条的不动。**
 
-![十几个模块里，前半段随便推，最后三个碰不得](./文章配图/win10-win11-registry-optimization/01-module-risk.png)
+![十几个模块里，前半段随便推，最后三个碰不得](./文章配图/win10-win11-registry-optimization/01-module-risk.webp)
 
 ## 使用方法
 
@@ -61,7 +61,7 @@ reg export HKLM "%USERPROFILE%\Desktop\backup_hklm.reg" /y
 
 备份这件事，说到底就是把整棵注册表拓到一张纸上收进抽屉——改坏了，你能做的只有把那张纸盖回去。
 
-![先拓一份，收进抽屉，出事才有一张纸能盖回去](./文章配图/win10-win11-registry-optimization/02-backup-rubbing.png)
+![先拓一份，收进抽屉，出事才有一张纸能盖回去](./文章配图/win10-win11-registry-optimization/02-backup-rubbing.webp)
 
 **第四步：让它生效。** 大部分改完要重启资源管理器（任务管理器 → Windows 资源管理器 → 重新启动），配色和 UAC 那几项要注销或重启。
 
@@ -289,7 +289,7 @@ Windows Registry Editor Version 5.00
 
 删项和前面所有改动最大的区别是：它没有"改回默认"这个选项。撕下来那一张，装不回去。
 
-![撕得下去，装不回来](./文章配图/win10-win11-registry-optimization/03-delete-irreversible.png)
+![撕得下去，装不回来](./文章配图/win10-win11-registry-optimization/03-delete-irreversible.webp)
 
 ## 五、新建菜单精简
 
@@ -489,7 +489,7 @@ Windows Registry Editor Version 5.00
 
 "少弹一次窗"和"把门拆掉"之间差着一整扇门板——门板后面那排应用，是跟着门一起倒的。
 
-![弹窗没了，门后那排应用跟着一起倒](./文章配图/win10-win11-registry-optimization/04-uac-door.png)
+![弹窗没了，门后那排应用跟着一起倒](./文章配图/win10-win11-registry-optimization/04-uac-door.webp)
 
 ## 九、关闭系统还原与自动维护
 
@@ -707,6 +707,6 @@ Windows Registry Editor Version 5.00
 
 如果只让我留五条，我会留：任务栏显示秒、右键复制路径、关闭自动播放、开始菜单关推荐、精简"新建"菜单。剩下的要么收益看运气，要么代价是一个下午的重装。
 
-![只挑五条装进口袋，其余留在原地](./文章配图/win10-win11-registry-optimization/05-five-kept.png)
+![只挑五条装进口袋，其余留在原地](./文章配图/win10-win11-registry-optimization/05-five-kept.webp)
 
 改注册表这件事，成本从来不在"改"，而在"改错了怎么回去"。

@@ -6,7 +6,7 @@ date: 2026-12-11 12:32:55
 # 更新时间：留空就等于 date
 updated:
 # 列表封面图：首页卡片和文章页顶部的图，图片放在配图目录里
-index_img: /文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/01-自动替换.png
+index_img: /文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/01-自动替换.webp
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
   - "Docker"
@@ -26,7 +26,7 @@ NAS 上跑的容器一旦多起来，"更新"就变成一件很琐碎的事：�
 
 Watchtower 解决的就是这件事——它常驻在后台，定时去镜像仓库问一遍"有没有新版本"，有就自己拉、自己重启容器，不需要你在旁边看着。
 
-![小黑挨个打开容器的小门换镜像](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/01-自动替换.png)
+![小黑挨个打开容器的小门换镜像](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/01-自动替换.webp)
 
 ## 先说个坏消息：被贴烂的那个镜像已经归档了
 
@@ -36,7 +36,7 @@ Watchtower 解决的就是这件事——它常驻在后台，定时去镜像仓
 
 现在的活跃分支是 `nickfedor/watchtower`（源码在 `nicholas-fedor/watchtower`），好消息是它做到了完全兼容：所有 `WATCHTOWER_*` 环境变量、标签、挂载方式一字不改，**只需要换一行镜像名**。
 
-![把旧项目的门牌换掉，配置原样搬过来](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/02-换镜像.png)
+![把旧项目的门牌换掉，配置原样搬过来](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/02-换镜像.webp)
 
 所以下面所有配置都基于这个分支。如果你之前照老教程装过，第一件事就是把 `image:` 那行改掉。
 
@@ -91,7 +91,7 @@ docker run --rm \
 
 之后日常用 `docker logs -f watchtower` 观察即可，每次检查都会留一行记录。
 
-![小黑拿放大镜核对箱子上的指纹，指纹变了才动手](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/03-核对摘要.png)
+![小黑拿放大镜核对箱子上的指纹，指纹变了才动手](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/03-核对摘要.webp)
 
 Watchtower 判断"有没有新版本"不是看版本号，而是比对镜像 tag 背后的 digest（可以理解成指纹）。tag 没变、内容变了，它也能发现；tag 换了但内容一样，它不会白折腾。
 
@@ -108,7 +108,7 @@ labels:
 
 反过来更稳的做法是白名单：全局设置 `WATCHTOWER_LABEL_ENABLE=true`，只有显式标了 `com.centurylinklabs.watchtower.enable=true` 的容器才会被更新，新装的服务默认不受影响。
 
-![小黑给贴着“数据库”的罐子换盖子，里面的东西洒了出来](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/04-数据库.png)
+![小黑给贴着“数据库”的罐子换盖子，里面的东西洒了出来](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/04-数据库.webp)
 
 **2. 改了 compose 文件，Watchtower 不会帮你应用。**
 
@@ -123,7 +123,7 @@ labels:
   - com.centurylinklabs.watchtower.monitor-only=true
 ```
 
-![小黑拉开抽屉想找旧镜像，里面只剩一层灰](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/05-清理旧镜像.png)
+![小黑拉开抽屉想找旧镜像，里面只剩一层灰](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/05-清理旧镜像.webp)
 
 **4. 它更新不了自己。**
 
@@ -162,7 +162,7 @@ labels:
 
 `WATCHTOWER_NOTIFICATION_URL` 用的是 Shoutrrr 格式，Telegram、Discord、ntfy、Gotify、邮件都支持，填一个你手机上能收到的地方就行。自动更新最怕的不是更新失败，而是更新失败了没人知道，服务挂了三天你才发现。
 
-![左边手动一个个更新，右边交给小机器，自己只看记录](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/06-手动对比.png)
+![左边手动一个个更新，右边交给小机器，自己只看记录](/文章配图/让-Docker-自己更新自己：Watchtower-在飞牛-NAS-上的正确打开方式/06-手动对比.webp)
 
 ## 最后
 

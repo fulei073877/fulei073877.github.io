@@ -202,7 +202,7 @@ description: $(Format-Scalar $Description)
 
 配图放在 source\文章配图\$slug\ 下，正文里这样引用：
 
-![](/文章配图/$slug/图片名.png)
+![](/文章配图/$slug/图片名.webp)
 "@
 
 # 空列表时去掉多余的空行，保持表头干净

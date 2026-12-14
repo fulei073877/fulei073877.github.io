@@ -6,3 +6,4 @@ db.json
 _backup/
 _blog_backup/
 .disk-manager/
+.tools/

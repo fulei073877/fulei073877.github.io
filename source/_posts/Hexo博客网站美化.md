@@ -6,7 +6,7 @@ date: 2026-12-10 16:33:35
 # 更新时间：留空就等于 date
 updated:
 # 列表封面图：首页卡片和文章页顶部的图，图片放在配图目录里
-index_img: /文章配图/Hexo博客网站美化/01-pick.png
+index_img: /文章配图/Hexo博客网站美化/01-pick.webp
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
   - Hexo
@@ -34,7 +34,7 @@ Hexo 默认主题叫 `landscape`，设计还停留在好几年前：单栏、无
 
 而换主题几乎不花成本：不改代码、不重装环境、不动部署配置，就是把一个文件夹放进 `themes/`，再改一行 `theme:`。
 
-![挑一件合身的外衣](/文章配图/Hexo博客网站美化/01-pick.png)
+![挑一件合身的外衣](/文章配图/Hexo博客网站美化/01-pick.webp)
 
 ## 二、先去主题市场挑
 
@@ -88,7 +88,7 @@ git clone -b dev https://github.com/jerryc127/hexo-theme-butterfly.git themes/bu
 2. 解压，把得到的文件夹**重命名为 `butterfly`**（原始名字通常带 `-dev` 或 `-master` 后缀，必须改）。
 3. 整个文件夹放进博客根目录的 `themes/` 下。
 
-![两条路，一条堵了就走另一条](/文章配图/Hexo博客网站美化/02-two-roads.png)
+![两条路，一条堵了就走另一条](/文章配图/Hexo博客网站美化/02-two-roads.webp)
 
 **这里有个特别常见的错**：解压出来是 `hexo-theme-butterfly-dev` 这样的文件夹，很多人直接把它扔进 `themes/` 就完事，结果主题不生效。正确的结构是：
 
@@ -115,7 +115,7 @@ theme: butterfly
 
 如果原来的值是 `landscape`，直接替换掉，不要留两行。改完保存。
 
-![一行配置，整台机器换壳](/文章配图/Hexo博客网站美化/03-swap-shell.png)
+![一行配置，整台机器换壳](/文章配图/Hexo博客网站美化/03-swap-shell.webp)
 
 三个细节别踩：
 
@@ -135,7 +135,7 @@ npm install hexo-renderer-pug hexo-renderer-stylus --save
 
 命令要在**博客根目录**执行，不要在 `themes/butterfly` 里执行——装错位置会出现 `Cannot find module 'hexo-renderer-pug'`。
 
-![装上关节，它才站得起来](/文章配图/Hexo博客网站美化/04-joints.png)
+![装上关节，它才站得起来](/文章配图/Hexo博客网站美化/04-joints.webp)
 
 ## 七、建立自己的配置文件（这步最重要）
 
@@ -147,7 +147,7 @@ Butterfly 的所有设置都在 `themes/butterfly/_config.yml` 里。但它有�
 2. 打开 `themes/butterfly/_config.yml`，把里面的**全部内容**复制过去。
 3. 以后所有修改，都改根目录这份 `_config.butterfly.yml`。
 
-![原配置会被覆盖，自己的那份才留得住](/文章配图/Hexo博客网站美化/05-two-drawers.png)
+![原配置会被覆盖，自己的那份才留得住](/文章配图/Hexo博客网站美化/05-two-drawers.webp)
 
 为什么要绕这一圈？因为主题升级时会覆盖整个 `themes/butterfly` 目录，你直接改的配置会跟着一起被冲掉。而根目录这份是独立文件，优先级比主题里那份高，升级多少次都不动它。
 
