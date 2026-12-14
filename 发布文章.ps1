@@ -112,10 +112,15 @@ if (-not $ok) {
 }
 
 # 源码同步到 src 分支
+# 先把工作区改动落成一个提交（如果已经手动提交过就跳过），
+# 再看本地有没有 src 上还没有的提交 —— 有就推，别只看暂存区。
 git add -A
 git diff --cached --quiet
 if ($LASTEXITCODE -ne 0) {
     git commit -q -m ("post: " + (Get-Date -Format "yyyy-MM-dd HH:mm:ss")) 2>$null | Out-Null
+}
+$pendingSrc = (git log origin/src..HEAD --oneline 2>$null | Measure-Object).Count
+if (-not $pendingSrc -or $pendingSrc -gt 0) {
     $srcOk = $false
     $srcOut = ""
     for ($i = 1; $i -le $maxTry; $i++) {
