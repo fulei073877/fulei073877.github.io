@@ -113,8 +113,11 @@ apple_touch_icon: /favicon.png
 # 所以改成在 custom_head 里手写 link；改了 custom.css 就把下面的 v 改一下，
 # 浏览器才会重新拉取（否则可能一直用旧 CSS，看着像样式没生效）
 custom_css:
+# pan-copy.js 负责下载卡片里的「复制提取码 / 复制文案」，必须在页面里加载一次；
+# 它把点击事件挂在 document 上，所以加密文章解密后按钮也能用（innerHTML 回填的脚本不执行）
 custom_head: |
-  <link rel="stylesheet" href="/css/custom.css?v=20261214a">
+  <link rel="stylesheet" href="/css/custom.css?v=20261214b">
+  <script src="/js/pan-copy.js" defer></script>
 
 # 自定义脚本：页脚站点运行信息栏（建站时长 / 当前时辰 / 载入耗时）
 # 逻辑见 source/js/footer-runtime.js，样式见 source/css/custom.css

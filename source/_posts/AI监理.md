@@ -2,17 +2,15 @@
 # 标题：显示在文章页顶部、列表卡片和浏览器标签上
 title: "AI监理"
 # 发布时间：决定网址里的 /年/月/日/，发布后别随便改
-date: 2026-12-14 12:03:51
+date: 2026-12-14 12:38:58
 # 更新时间：留空就等于 date
 updated:
 # 列表封面图：首页卡片和文章页顶部的图，图片放在配图目录里
-index_img: /文章配图/AI监理/01-表格压住了人.webp
+index_img: 
 # 标签：每行一个，写法  - "标签名"，可以写多个
 tags:
-  - "AI"
-  - "监理"
   - "AI监理"
-  - "软件"
+  - "工作辅助软件"
 # 分类：直接写分类名，只写一个，例如 - 随笔
 categories:
     - 随笔
@@ -21,7 +19,7 @@ keywords:
    - AI监理
    - 我把监理日志做成了一个本地小软件
 # 描述：列表摘要和搜索结果里显示的那句话（必须写成一整行，断行会导致整站生成失败）
-description: 我把监理日志做成了一个本地小软件
+description: 这不是一篇 AI 万能论。它记录的是一件事：怎么把「每天重复抄同一套表格」这件事，从人手上挪给机器，同时不让机器碰它不该碰的地方。文中的功能、报错、版本号都来自一个真实在跑的 Windows 程序--AI监理辅助程序
 ---
 
 > 这不是一篇 AI 万能论。它记录的是一件事：怎么把「每天重复抄同一套表格」这件事，从人手上挪给机器，同时不让机器碰它不该碰的地方。文中的功能、报错、版本号都来自一个真实在跑的 Windows 程序——AI监理，目前内测到 `1.1.2-beta.12`。
@@ -170,3 +168,19 @@ description: 我把监理日志做成了一个本地小软件
 如果一句话总结这十二个版本学到的东西：**别指望 AI 帮你写得更好，先让它帮你少抄一遍。**
 
 （当前版本 `1.1.2-beta.12`，Windows 10/11 64 位，内测私发，安装包与 SHA256 校验值同目录提供。）
+
+<div class="dl-card">
+  <div class="dl-card__row">
+    <span class="dl-card__ico">☁️</span>
+    <div class="dl-card__txt">
+      <div class="dl-card__name">AI监理-Setup-1.1.2-beta.12.exe</div>
+      <div class="dl-card__sub">48.2 MB · 更新于2026年12月10日</div>
+    </div>
+    <a class="dl-card__btn" href="https://cloud.189.cn/web/share?code=iqyUJv22Uv2q" target="_blank" rel="noopener nofollow">打开网盘</a>
+  </div>
+  <div class="dl-card__foot">
+    <span>提取码 <code class="dl-card__code">e4mo</code></span>
+    <button class="dl-card__copy" type="button" data-copy="e4mo">复制提取码</button>
+    <button class="dl-card__copy" type="button" data-copy="https://cloud.189.cn/web/share?code=iqyUJv22Uv2q 提取码：e4mo">复制文案</button>
+  </div>
+</div>

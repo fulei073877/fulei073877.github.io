@@ -1,10 +1,11 @@
 ﻿# 新建文章：在 source\_posts 生成 md，并顺手建好配图文件夹
-# 交互式填表头：标题 → 标签 → 分类 → 关键词 → 描述 → 封面图 → 是否加密
+# 交互式填表头：标题 → 标签 → 分类 → 关键词 → 描述 → 封面图 → 是否加密 → 是否放下载入口
 #
 #   .\新建文章.ps1                          一项一项问
 #   .\新建文章.ps1 -Title "文章标题"        标题先给，其余继续问
 #   .\新建文章.ps1 -Title "标题" -Quiet     全部走默认值，不提问（批量用）
 #   .\新建文章.ps1 -Title "标题" -Password "口令"   直接生成加密文章
+#   .\新建文章.ps1 -NoDownload              不问下载入口（批量时省一步）
 
 param(
     [string]$Title,
@@ -15,6 +16,7 @@ param(
     [string]$Cover,
     [string]$Password,  # 给了就加密这篇（写入表头 password 字段）
     [switch]$Quiet,     # 不提问，按默认值直接生成
+    [switch]$NoDownload,# 不问他放不放下载入口（批量时用）
     [switch]$NoOpen     # 只生成文件，不自动打开编辑器
 )
 
@@ -209,6 +211,195 @@ description: $(Format-Scalar $Description)
 $content = $content -replace "(?m)^tags:\r?\n\r?\n", "tags:`r`n"
 $content = $content -replace "(?m)^keywords:\r?\n\r?\n", "keywords:`r`n"
 
+# ---------- 下载入口 ----------
+# 问一句这篇要不要放下载卡片：网盘链接（带提取码）或本站 files 目录直链
+# 生成的 .dl-card 结构依赖两处全局资源，缺了也不报错，只是样式/复制按钮退化：
+#   source\css\custom.css 的 .dl-card 段   样式
+#   source\js\pan-copy.js                  复制按钮（在 _config.fluid.yml 的 custom_head 引入）
+$dlBlocks = New-Object System.Collections.ArrayList
+
+# 只转义真正会破坏 HTML 的五个字符，中文标点（· 「」之类）保持原样
+function Escape-Html {
+    param([string]$Text)
+    if ($null -eq $Text) { return "" }
+    return $Text.Replace('&', '&amp;').Replace('<', '&lt;').Replace('>', '&gt;').Replace('"', '&quot;')
+}
+
+function New-PanCardHtml {
+    param([string]$Url, [string]$Code, [string]$Name, [string]$Note, [string]$Icon)
+    $u = Escape-Html $Url
+    $n = Escape-Html $Name
+    $t = Escape-Html $Note
+    $rows = @(
+        '<div class="dl-card">'
+        '  <div class="dl-card__row">'
+        ('    <span class="dl-card__ico">' + $Icon + '</span>')
+        '    <div class="dl-card__txt">'
+        ('      <div class="dl-card__name">' + $n + '</div>')
+        ('      <div class="dl-card__sub">' + $t + '</div>')
+        '    </div>'
+        ('    <a class="dl-card__btn" href="' + $u + '" target="_blank" rel="noopener nofollow">打开网盘</a>')
+        '  </div>'
+        '  <div class="dl-card__foot">'
+    )
+    if ($Code) {
+        $c = Escape-Html $Code
+        $share = Escape-Html ($Url + " 提取码：" + $Code)
+        $rows += ('    <span>提取码 <code class="dl-card__code">' + $c + '</code></span>')
+        $rows += ('    <button class="dl-card__copy" type="button" data-copy="' + $c + '">复制提取码</button>')
+        $rows += ('    <button class="dl-card__copy" type="button" data-copy="' + $share + '">复制文案</button>')
+    }
+    else {
+        $rows += '    <span class="dl-card__tip">这个链接没有提取码，打开后保存到自己的网盘即可</span>'
+        $rows += ('    <button class="dl-card__copy" type="button" data-copy="' + $u + '">复制链接</button>')
+    }
+    $rows += '  </div>'
+    $rows += '</div>'
+    # 卡片内部不能有空行，否则 Markdown 渲染器会把 HTML 块截断成好几段
+    return ($rows -join "`r`n")
+}
+
+function New-FileCardHtml {
+    param([string]$Url, [string]$Name, [string]$Note)
+    $u = Escape-Html $Url
+    $n = Escape-Html $Name
+    $t = Escape-Html $Note
+    $d = Escape-Html $Name
+    $rows = @(
+        '<div class="dl-card">'
+        '  <div class="dl-card__row">'
+        '    <span class="dl-card__ico">📄</span>'
+        '    <div class="dl-card__txt">'
+        ('      <div class="dl-card__name">' + $n + '</div>')
+        ('      <div class="dl-card__sub">' + $t + '</div>')
+        '    </div>'
+        ('    <a class="dl-card__btn" href="' + $u + '" download="' + $d + '">直接下载</a>')
+        '  </div>'
+        '</div>'
+    )
+    return ($rows -join "`r`n")
+}
+
+function Get-PanInfo {
+    param([string]$Url)
+    if ($Url -match 'pan\.baidu\.com') { return @{ Icon = '☁️'; Name = '百度网盘' } }
+    if ($Url -match '(aliyundrive|alipan)\.com') { return @{ Icon = '🗂️'; Name = '阿里云盘' } }
+    if ($Url -match 'lanzou[a-z]*\.(com|cn)') { return @{ Icon = '📦'; Name = '蓝奏云' } }
+    if ($Url -match '123pan\.com') { return @{ Icon = '📁'; Name = '123 云盘' } }
+    if ($Url -match 'pan\.quark\.cn') { return @{ Icon = '🌐'; Name = '夸克网盘' } }
+    if ($Url -match 'drive\.google\.com') { return @{ Icon = '📀'; Name = 'Google Drive' } }
+    return @{ Icon = '☁️'; Name = '网盘' }
+}
+
+if (-not $Quiet -and -not $NoDownload) {
+    Write-Host ""
+    Write-Host "这篇要放下载入口吗？" -ForegroundColor Cyan
+    Write-Host "  1. 网盘链接（百度 / 阿里 / 蓝奏…，带提取码）"
+    Write-Host "  2. 本站文件（复制到 source\files\，页面里直链下载）"
+    Write-Host "  3. 不放"
+    $dlKind = "$(Read-Host "选 1 / 2 / 3（直接回车 = 3）")".Trim()
+    if (-not $dlKind) { $dlKind = "3" }
+
+    while ($dlKind -eq "1" -or $dlKind -eq "2") {
+        if ($dlKind -eq "1") {
+            $panUrl = ""
+            while ($true) {
+                $panUrl = "$(Read-Host "网盘分享链接（例：https://pan.baidu.com/s/1AbCdEf?pwd=k9x2）")".Trim().Trim('"')
+                if (-not $panUrl) { break }
+                if ($panUrl -notmatch '^https?://') { $panUrl = "https://" + $panUrl }
+                if ($panUrl -match '^https?://[^\s/]+\.[^\s/]+') { break }
+                Write-Host "  看着不像网址，重输一次。" -ForegroundColor Yellow
+            }
+
+            if (-not $panUrl) {
+                Write-Host "  没填链接，这一项跳过。" -ForegroundColor Yellow
+            }
+            else {
+                # 百度网盘这类链接带 ?pwd=xxxx 时，打开发链会自动填好提取码
+                $code = ""
+                if ($panUrl -match '[?&]pwd=([0-9A-Za-z]+)') { $code = $Matches[1] }
+
+                if ($code) { $codeTip = "提取码（回车 = 用链接里的 " + $code + "）" }
+                else { $codeTip = "提取码（没有就直接回车）" }
+                $inCode = "$(Read-Host $codeTip)".Trim()
+                if ($inCode) { $code = $inCode }
+
+                $info = Get-PanInfo $panUrl
+
+                $dlName = "$(Read-Host "文件显示成什么名字（例：工具箱.zip，回车 = 下载文件）")".Trim()
+                if (-not $dlName) { $dlName = "下载文件" }
+
+                $dlNote = "$(Read-Host ("副标题（例：2.3 MB · 更新于 2026-12，回车 = " + $info.Name + "）"))".Trim()
+                if (-not $dlNote) { $dlNote = $info.Name }
+
+                [void]$dlBlocks.Add((New-PanCardHtml -Url $panUrl -Code $code -Name $dlName -Note $dlNote -Icon $info.Icon))
+                Write-Host ("  已加网盘卡片：" + $info.Name + " · " + $dlName) -ForegroundColor Green
+            }
+        }
+        else {
+            $filePath = ""
+            while ($true) {
+                $filePath = "$(Read-Host "文件完整路径（可以把文件直接拖进这个窗口）")".Trim().Trim('"')
+                if (-not $filePath) { break }
+                if (Test-Path -LiteralPath $filePath -PathType Leaf) { break }
+                Write-Host "  找不到这个文件，重输一次。" -ForegroundColor Yellow
+            }
+
+            if (-not $filePath) {
+                Write-Host "  没给文件，这一项跳过。" -ForegroundColor Yellow
+            }
+            else {
+                $filesDir = Join-Path $root "source\files"
+                if (-not (Test-Path -LiteralPath $filesDir)) { New-Item -ItemType Directory -Path $filesDir -Force | Out-Null }
+
+                $fileName = Split-Path -Leaf $filePath
+                if ($fileName -notmatch '^[0-9A-Za-z][0-9A-Za-z._\-]*$') {
+                    Write-Host "  文件名里有中文或空格，线上容易被 URL 编码搞乱（GitHub Pages 跑在 Linux 上，还区分大小写）。" -ForegroundColor Yellow
+                    $newName = "$(Read-Host ("  存到站内叫什么（回车保持 " + $fileName + "）"))".Trim()
+                    if ($newName) { $fileName = $newName }
+                }
+
+                $dest = Join-Path $filesDir $fileName
+                $srcLen = (Get-Item -LiteralPath $filePath).Length
+                if ((Test-Path -LiteralPath $dest) -and ((Get-Item -LiteralPath $dest).Length -eq $srcLen)) {
+                    Write-Host ("  source\files\" + $fileName + " 已有同名同大小文件，直接引用。")
+                }
+                else {
+                    Copy-Item -LiteralPath $filePath -Destination $dest -Force
+                    Write-Host ("  已复制到 source\files\" + $fileName)
+                }
+
+                if ($srcLen -lt 1MB) { $sizeText = [string]([math]::Round($srcLen / 1KB)) + " KB" }
+                else { $sizeText = [string]([math]::Round($srcLen / 1MB, 2)) + " MB" }
+                if ($srcLen -ge 100MB) {
+                    Write-Host "  注意：超过 GitHub 单文件 100 MB 的硬限制，推不上去，换网盘或对象存储。" -ForegroundColor Red
+                }
+                elseif ($srcLen -ge 20MB) {
+                    Write-Host "  提醒：超过 20 MB，仓库会明显变大（GitHub 建议整体压在 1 GB 内）。" -ForegroundColor Yellow
+                }
+
+                # 中文名会被 EscapeDataString 编码成 %E5…，链接照样能用
+                $urlPath = "/files/" + [uri]::EscapeDataString($fileName)
+                [void]$dlBlocks.Add((New-FileCardHtml -Url $urlPath -Name $fileName -Note ("本站下载 · " + $sizeText)))
+                Write-Host ("  已加下载卡片：" + $fileName + "（" + $sizeText + "）") -ForegroundColor Green
+            }
+        }
+
+        $more = "$(Read-Host "还要再加一个下载项吗？(y/N)")".Trim()
+        if ("$more" -match '^(y|Y)') {
+            Write-Host "  这次放哪种？ 1. 网盘  2. 本站文件"
+            $dlKind = "$(Read-Host "选 1 / 2")".Trim()
+            if ($dlKind -ne "1" -and $dlKind -ne "2") { break }
+        }
+        else { break }
+    }
+}
+
+# 卡片插在正文占位内容后面，位置自己挪；卡片之间留空行，卡片内部不留
+if ($dlBlocks.Count -gt 0) {
+    $content = $content.TrimEnd() + "`r`n`r`n" + '<!-- 下载卡片：位置随便挪，不需要就整块删掉 -->' + "`r`n" + (@($dlBlocks) -join "`r`n`r`n") + "`r`n"
+}
+
 # ---------- 生成前确认 ----------
 if (-not $Quiet) {
     Write-Host ""
@@ -248,6 +439,7 @@ if ($Password) {
 else {
     Write-Host "加密：       未加密（公开文章）"
 }
+Write-Host "下载入口：   $(if ($dlBlocks.Count -gt 0) { '已插入 ' + $dlBlocks.Count + ' 张卡片（样式 /css/custom.css，复制脚本 /js/pan-copy.js）' } else { '没有' })"
 Write-Host "写完后运行「发布文章.ps1」就能上线。"
 if (-not $NoOpen) { Start-Process $postPath }
 

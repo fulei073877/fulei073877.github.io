@@ -69,7 +69,7 @@ npm install
 ## 写一篇，然后上线
 
 ```powershell
-.\新建文章.ps1        # 依次问：标题 / 标签 / 分类 / 关键词 / 描述 / 封面 / 是否加密
+.\新建文章.ps1        # 依次问：标题 / 标签 / 分类 / 关键词 / 描述 / 封面 / 是否加密 / 是否放下载入口
 .\发布文章.ps1        # 生成 → 推 GitHub Pages → 源码同步到 src
 ```
 
@@ -86,7 +86,7 @@ npm install
 
 | 脚本 | 作用 | 常用参数 |
 | --- | --- | --- |
-| `新建文章.ps1` | 建 md、写好表头、建配图目录 | `-Title` `-Password` `-Quiet` `-NoOpen` |
+| `新建文章.ps1` | 建 md、写好表头、建配图目录，可顺手插下载卡片 | `-Title` `-Password` `-Quiet` `-NoOpen` `-NoDownload` |
 | `本地预览.ps1` | 生成站点并打开 `127.0.0.1:4000` | 无 |
 | `发布文章.ps1` | 生成 → 推线上 → 同步源码 | `-NoPause` |
 | `修复GitHub连接.ps1` | 挑一个能通的 GitHub IP 写进 hosts | `-DryRun` `-Ip` `-Manual` |
