@@ -391,3 +391,123 @@
 [data-user-color-scheme="dark"] #board .hbe-input--filled .hbe-input-label {
   color: #cfd6dd !important;
 }
+
+/* ============================================================
+   404 页卡片（内容由 scripts\404-content.js 注入）
+   主题自带的 404 页正文是空的、还会 5 秒后跳首页，
+   这里补一块居中的说明卡片，和站点整体风格保持一致
+   ============================================================ */
+.nf-wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 5rem;
+}
+
+.nf-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.nf-code {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--fluid-theme-color, #1abc9c);
+}
+
+.nf-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1rem 0 0.6rem;
+  color: #202a34;
+}
+
+.nf-desc {
+  color: #6b7785;
+  line-height: 1.9;
+  margin-bottom: 1.75rem;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+
+.nf-btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: #39434e !important;
+  text-decoration: none !important;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nf-btn:hover {
+  border-color: var(--fluid-theme-color, #1abc9c);
+  color: var(--fluid-theme-color, #1abc9c) !important;
+}
+
+.nf-btn-primary {
+  background: var(--fluid-theme-color, #1abc9c);
+  border-color: transparent;
+  color: #fff !important;
+}
+
+.nf-btn-primary:hover {
+  color: #fff !important;
+  filter: brightness(1.06);
+}
+
+.nf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  justify-content: center;
+  padding-top: 1.25rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  font-size: 0.92rem;
+}
+
+.nf-links a {
+  color: #7b8794;
+  text-decoration: none;
+}
+
+.nf-links a:hover {
+  color: var(--fluid-theme-color, #1abc9c);
+}
+
+[data-user-color-scheme="dark"] .nf-card {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+}
+
+[data-user-color-scheme="dark"] .nf-title {
+  color: #e6edf3;
+}
+
+[data-user-color-scheme="dark"] .nf-desc,
+[data-user-color-scheme="dark"] .nf-links a {
+  color: #9aa7b4;
+}
+
+[data-user-color-scheme="dark"] .nf-btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #cfd6dd !important;
+}
+
+[data-user-color-scheme="dark"] .nf-btn-primary {
+  background: var(--fluid-theme-color, #1abc9c);
+  border-color: transparent;
+  color: #fff !important;
+}
