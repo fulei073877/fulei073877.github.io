@@ -9,7 +9,7 @@
 (function () {
   'use strict';
 
-  var SITE_BIRTH = new Date('2026-12-09T00:00:00+08:00').getTime();
+  var SITE_BIRTH = new Date('2026-12-12T00:00:00+08:00').getTime();
   // 显示开关：由「博客工作台 → 设置 → 页脚设置」写回，false 时整条信息栏都不渲染
   var RUN_ENABLED = true;
   var SHICHEN = ['子', '丑', '寅', '卯', '辰', '巳', '午', '未', '申', '酉', '戌', '亥'];
