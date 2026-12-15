@@ -14,20 +14,33 @@ var linkSrc = (site.pages && site.pages.data)
 var linkItems = (linkSrc && Array.isArray(linkSrc.items) && linkSrc.items.length)
   ? linkSrc.items
   : (theme.links.items || [])
+// md 里 items 是头像友链，text_items 是文字链接；旧文件只有 items 时，
+// 没头像的条目自动归到文字区，不用改数据也能兼容
+var linkTexts = (linkSrc && Array.isArray(linkSrc.text_items)) ? linkSrc.text_items : null
+var iconItems = [], textItems = []
+for (var i = 0; i < linkItems.length; i++) {
+  var each = linkItems[i]
+  if (!each || !each.title || !each.link) continue
+  if (each.avatar || each.image) iconItems.push(each)
+  else if (linkTexts === null) textItems.push(each)
+}
+for (var j = 0; j < (linkTexts || []).length; j++) {
+  var t = linkTexts[j]
+  if (!t || !t.title || !t.link) continue
+  textItems.push(t)
+}
 %>
 
+<% if (iconItems.length) { %>
 <div class="row links">
-  <% for(const each of linkItems) { %>
-    <% if (!each.title || !each.link) continue %>
+  <% for(const each of iconItems) { %>
     <div class="card col-lg-4 col-md-6 col-sm-12">
       <a href="<%= url_for(each.link) %>" class="card-body hover-with-bg" target="_blank" rel="noopener">
         <div class="card-content">
-          <% if (each.avatar || each.image) { %>
-            <div class="link-avatar my-auto">
-              <img src="<%= url_for(each.avatar || each.image) %>" alt="<%= each.title %>"
-                   onerror="this.onerror=null; this.src=this.srcset='<%= url_for(theme.links.onerror_avatar) %>'"/>
-            </div>
-          <% } %>
+          <div class="link-avatar my-auto">
+            <img src="<%= url_for(each.avatar || each.image) %>" alt="<%= each.title %>"
+                 onerror="this.onerror=null; this.src=this.srcset='<%= url_for(theme.links.onerror_avatar) %>'"/>
+          </div>
           <div class="link-text">
             <div class="link-title"><%- each.title %></div>
             <div class="link-intro"><%- each.intro || '' %></div>
@@ -37,6 +50,21 @@ var linkItems = (linkSrc && Array.isArray(linkSrc.items) && linkSrc.items.length
     </div>
   <% } %>
 </div>
+<% } %>
+
+<% if (textItems.length) { %>
+<div class="links-text">
+  <div class="links-text-title">文字友链</div>
+  <div class="links-text-list">
+    <% for(const each of textItems) { %>
+      <a class="links-text-item" href="<%= url_for(each.link) %>" target="_blank" rel="noopener">
+        <span class="links-text-name"><%- each.title %></span>
+        <% if (each.intro) { %><span class="links-text-intro"><%- each.intro %></span><% } %>
+      </a>
+    <% } %>
+  </div>
+</div>
+<% } %>
 
 <% if(theme.links.custom && theme.links.custom.enable && theme.links.custom.content) { %>
   <!-- Custom -->

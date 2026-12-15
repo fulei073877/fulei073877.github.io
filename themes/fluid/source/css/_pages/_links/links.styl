@@ -63,6 +63,49 @@
   text-overflow ellipsis
   overflow hidden
 
+// 没头像的文字链接单独成区，排在图标卡片下面，不占卡片网格
+.links-text
+  margin 1.5rem 0 0
+  padding 1rem 1.25rem
+  border-radius .5rem
+  background-color var(--board-bg-color)
+  border 1px solid var(--line-color)
+
+  .links-text-title
+    margin-bottom .65rem
+    font-size .9rem
+    font-weight bold
+    color var(--text-color)
+
+  .links-text-list
+    display flex
+    flex-wrap wrap
+    gap .45rem 1.4rem
+
+  .links-text-item
+    display inline-flex
+    align-items baseline
+    gap .4rem
+    max-width 100%
+    text-decoration none
+
+    &:hover
+      .links-text-name
+        color var(--link-hover-color)
+
+  .links-text-name
+    font-weight bold
+    color var(--text-color)
+    transition-duration .2s
+    transition-timing-function ease-in-out
+
+  .links-text-intro
+    font-size .85rem
+    color var(--sec-text-color)
+    overflow hidden
+    text-overflow ellipsis
+    white-space nowrap
+
 @media (max-width 767px)
   .links
     display flex
