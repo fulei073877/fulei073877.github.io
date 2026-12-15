@@ -640,3 +640,86 @@
     text-align: center;
   }
 }
+
+/* ------------------------------------------------------------------
+ * 长代码块自动折叠：20 行 / 320px 以上默认收起
+ * 由 source/js/code-fold.js 在外层包一个 .code-fold，这里只写外壳样式，
+ * 代码块本身（行号列、右上角「复制」、横向滚动）不受影响；
+ * 颜色全部走主题变量，深浅模式自动跟随。
+ * ------------------------------------------------------------------ */
+.code-fold {
+  margin: 1rem 0;
+}
+
+.code-fold > .code-fold__body > figure.highlight {
+  margin: 0;
+}
+
+.code-fold__body {
+  position: relative;
+  overflow: hidden;
+}
+
+.code-fold.collapsed .code-fold__body {
+  max-height: 320px;
+}
+
+/* 收起时底部压一层渐隐，暗示下面还有内容，同时不挡点击 */
+.code-fold.collapsed .code-fold__body::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), var(--highlight-bg-color));
+  pointer-events: none;
+}
+
+.code-fold__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 1rem 0.55rem;
+  border: 0;
+  border-top: 1px solid var(--line-color);
+  border-radius: 0 0 4px 4px;
+  background: rgba(128, 128, 128, 0.04);
+  color: var(--text-color);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.code-fold__btn:hover,
+.code-fold__btn:focus-visible {
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.code-fold__count {
+  font-size: 0.76rem;
+  font-style: normal;
+  opacity: 0.55;
+}
+
+.code-fold__btn i {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+.code-fold:not(.collapsed) .code-fold__btn i {
+  transform: rotate(180deg);
+}
+
+@media print {
+  .code-fold.collapsed .code-fold__body {
+    max-height: none;
+  }
+
+  .code-fold__btn {
+    display: none;
+  }
+}
