@@ -2388,6 +2388,47 @@ input[type=checkbox] {
   text-overflow: ellipsis;
   overflow: hidden;
 }
+.links-text {
+  margin: 1.5rem 0 0;
+  padding: 1rem 1.25rem;
+  border-radius: 0.5rem;
+  background-color: var(--board-bg-color);
+  border: 1px solid var(--line-color);
+}
+.links-text .links-text-title {
+  margin-bottom: 0.65rem;
+  font-size: 0.9rem;
+  font-weight: bold;
+  color: var(--text-color);
+}
+.links-text .links-text-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem 1.4rem;
+}
+.links-text .links-text-item {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 0.4rem;
+  max-width: 100%;
+  text-decoration: none;
+}
+.links-text .links-text-item:hover .links-text-name {
+  color: var(--link-hover-color);
+}
+.links-text .links-text-name {
+  font-weight: bold;
+  color: var(--text-color);
+  transition-duration: 0.2s;
+  transition-timing-function: ease-in-out;
+}
+.links-text .links-text-intro {
+  font-size: 0.85rem;
+  color: var(--sec-text-color);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
 @media (max-width: 767px) {
   .links {
     display: flex;

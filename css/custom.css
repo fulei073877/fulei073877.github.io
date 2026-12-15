@@ -558,20 +558,35 @@
   opacity: 0.62;
 }
 
+/* 注意：github-markdown-css 里有一条「.markdown-body a { background-color: transparent }」，
+ * 权重比单个类名高，会把这里的背景刷成透明，只剩下一行白字（看着像没渲染）。
+ * 所以选择器必须带 .markdown-body 提权，并显式写 background-color + background-image。 */
+.dl-card .dl-card__btn,
+.markdown-body .dl-card__btn,
 .dl-card__btn {
   flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
   padding: 0.45rem 1.05rem;
+  border: 1px solid transparent;
   border-radius: 8px;
-  background: var(--fluid-theme-color, #1abc9c);
+  background-color: var(--fluid-theme-color, #1abc9c);
+  background-image: none;
   color: #fff !important;
   font-size: 0.85rem;
+  line-height: 1.4;
   text-decoration: none;
   white-space: nowrap;
 }
 
+.dl-card .dl-card__btn:hover,
+.markdown-body .dl-card__btn:hover,
 .dl-card__btn:hover {
+  background-color: var(--fluid-theme-color, #1abc9c);
   filter: brightness(1.08);
   color: #fff !important;
+  text-decoration: none;
 }
 
 .dl-card__foot {
