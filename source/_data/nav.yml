@@ -11,6 +11,7 @@ menu:
   - { key: "hardware", link: "/categories/win系统/", icon: "iconfont icon-category-fill", name: "Windows系统" }
   - { key: "ai", link: "/categories/人工智能/", icon: "iconfont icon-light", name: "人工智能" }
   - { key: "media", link: "/categories/随笔/", icon: "iconfont icon-articles", name: "随笔" }
+  - { key: "ai2", link: "/ailijian/", icon: "iconfont icon-author", name: "AI监理" }
   - { key: "archive", link: "/archives/", icon: "iconfont icon-clock-fill", name: "时间轴" }
   - { key: "tag", link: "/tags/", icon: "iconfont icon-tags-fill", name: "标签" }
   - { key: "about", link: "/about/", icon: "iconfont icon-user-fill", name: "关于" }

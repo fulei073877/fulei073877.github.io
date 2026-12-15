@@ -167,20 +167,15 @@ description: 这不是一篇 AI 万能论。它记录的是一件事：怎么把
 
 如果一句话总结这十二个版本学到的东西：**别指望 AI 帮你写得更好，先让它帮你少抄一遍。**
 
-（当前版本 `1.1.2-beta.12`，Windows 10/11 64 位，内测私发，安装包与 SHA256 校验值同目录提供。）
+（当前版本 `1.1.2-beta.12`，Windows 10/11 64 位，内测分发。）
 
 <div class="dl-card">
   <div class="dl-card__row">
-    <span class="dl-card__ico">☁️</span>
+    <span class="dl-card__ico">🖥️</span>
     <div class="dl-card__txt">
-      <div class="dl-card__name">AI监理-Setup-1.1.2-beta.12.exe</div>
-      <div class="dl-card__sub">48.2 MB · 更新于2026年12月10日</div>
+      <div class="dl-card__name">AI监理 · 项目主页</div>
+      <div class="dl-card__sub">功能介绍、使用说明、安装包与 SHA256 校验值，都在这一页</div>
     </div>
-    <a class="dl-card__btn" href="https://cloud.189.cn/web/share?code=iqyUJv22Uv2q" target="_blank" rel="noopener nofollow">打开网盘</a>
-  </div>
-  <div class="dl-card__foot">
-    <span>提取码 <code class="dl-card__code">e4mo</code></span>
-    <button class="dl-card__copy" type="button" data-copy="e4mo">复制提取码</button>
-    <button class="dl-card__copy" type="button" data-copy="https://cloud.189.cn/web/share?code=iqyUJv22Uv2q 提取码：e4mo">复制文案</button>
+    <a class="dl-card__btn" href="/ailijian/">打开项目页</a>
   </div>
 </div>
