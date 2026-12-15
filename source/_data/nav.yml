@@ -1,8 +1,10 @@
-# 全站导航链接：改下面任意一行的 name / link，保存后重新生成即可。
-# 新增菜单就复制一行；带 submenu 的项不要写 link（父项链接由模板固定为 javascript:;）。
-# 这个文件不会被当成网页发布；_config.fluid.yml 的 navbar.menu 保留作兜底。
-# 图标来自主题外链的 iconfont（at.alicdn.com 的 font_1749284），名字必须和字体里完全一致，
-# 写错（如 icon-computer-fill）不会报错，只会显示成空白。
+##### 全站导航链接：改下面任意一行的 name / link，保存后重新生成即可。
+
+##### 新增菜单就复制一行；带 submenu 的项不要写 link（父项链接由模板固定为 javascript:;）。
+
+##### 这个文件不会被当成网页发布；_config.fluid.yml 的 navbar.menu 保留作兜底。
+##### 图标来自主题外链的 iconfont（at.alicdn.com 的 font_1749284），名字必须和字体里完全一致，
+##### 写错（如 icon-computer-fill）不会报错，只会显示成空白。
 menu:
   - { key: "home", link: "/", icon: "iconfont icon-home-fill", name: "主页" }
   - { key: "web", link: "/categories/NAS运维/", icon: "iconfont icon-chart", name: "NAS运维" }

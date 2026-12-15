@@ -74,3 +74,4 @@ encrypt:
   autoSave: false
   # 解密后是否重新执行页面脚本
   silent: false
+keywords: Hexo博客搭建, 飞牛NAS, Docker自托管, WebDAV, 图床, Windows优化, AI办公
