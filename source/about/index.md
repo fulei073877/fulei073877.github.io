@@ -2,7 +2,7 @@
 title: 关于我
 # 副标题是一言接口地址时，页面加载后会取回一句随机文案填入（banner.ejs 的约定）
 # 想换回固定文字，把这行改成普通中文即可，例如：subtitle: 别人技术靠天赋，我靠折腾慢慢悟
-subtitle: "https://api.073877.xyz:88/api/yan"
+subtitle: "https://api.073877.xyz/api/humor"
 layout: page
 permalink: /about/
 ---

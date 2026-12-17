@@ -1,6 +1,6 @@
 ---
 title: 友链
-subtitle: "https://api.073877.xyz:88/api/yan"
+subtitle: "https://api.073877.xyz/api/humor"
 layout: links
 permalink: /links/
 # 友链在此编辑，保存后预览自动刷新。

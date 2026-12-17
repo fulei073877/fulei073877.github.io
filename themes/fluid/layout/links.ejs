@@ -1,7 +1,15 @@
 <%
 page.layout = "links"
 page.title = page.title || theme.links.title || __('links.title')
-page.subtitle = page.subtitle || theme.links.subtitle || __('links.subtitle')
+// 友链页的一言副标题：与分类页同一套约定——
+// _config.fluid.yml 里 links.subtitle_yiyan.enable 为 true 时，把 subtitle 写成接口地址，
+// banner.ejs 认「http(s) 地址即一言 API」，由前端取回纯文本填进 #subtitle。
+var yiyanConf = (theme.links && theme.links.subtitle_yiyan) || {}
+if (yiyanConf.enable && yiyanConf.url) {
+  page.subtitle = yiyanConf.url
+} else {
+  page.subtitle = page.subtitle || theme.links.subtitle || __('links.subtitle')
+}
 page.banner_img = page.banner_img || theme.links.banner_img
 page.banner_img_height = page.banner_img_height || theme.links.banner_img_height
 page.banner_mask_alpha = page.banner_mask_alpha || theme.links.banner_mask_alpha
