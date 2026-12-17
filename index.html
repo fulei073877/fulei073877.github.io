@@ -446,7 +446,7 @@
   
 
 <div id="banner" class="banner" parallax=true
-     style="background: url('https://api.073877.xyz:88/api/pc_wallpaper') no-repeat center center; background-size: cover;">
+     style="background: url('https://api.073877.xyz/api/wallpaper') no-repeat center center; background-size: cover;">
   <div class="full-bg-img">
     <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
       <div class="banner-text text-center fade-in-up">
@@ -1286,7 +1286,7 @@
       
         jQuery.ajax({
           type: 'GET',
-          url: 'https://api.073877.xyz:88/api/yan',
+          url: 'https://api.073877.xyz/api/quote',
           headers: {},
           dataType: 'text',
           success: function(result) {
@@ -1313,7 +1313,7 @@
           },
           error: function(xhr, status, error) {
             if (error) {
-              console.error('Failed to request https://api.073877.xyz:88/api/yan:', error);
+              console.error('Failed to request https://api.073877.xyz/api/quote:', error);
             }
             typing(text);
           }
