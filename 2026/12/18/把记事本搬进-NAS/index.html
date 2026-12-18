@@ -1,0 +1,1107 @@
+
+
+<!DOCTYPE html>
+<html lang="zh-CN" data-default-color-scheme=auto>
+
+
+
+<head>
+  <meta charset="UTF-8">
+
+  <link rel="apple-touch-icon" sizes="76x76" href="/favicon.png">
+  <link rel="icon" href="/favicon.webp">
+  
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, shrink-to-fit=no">
+  <meta http-equiv="x-ua-compatible" content="ie=edge">
+  
+  <meta name="theme-color" content="#2f4154">
+  <meta name="author" content="拾光">
+  <meta name="keywords" content="用fnOS的Docker部署一个云记事本-随手记">
+  
+    <meta name="description" content="看到一句好话、抄一段网上的内容、突然想起明天要办的事，第一反应是打开记事本，或者建个 Word。可这些家伙都绑在电脑上：人一离开工位，手机想看一眼那条笔记，得先想起存在哪个文件里、有没有同步到网盘、上次改的是哪一版。折腾两分钟，灵感早没了。">
+<meta property="og:type" content="article">
+<meta property="og:title" content="把记事本搬进 NAS">
+<meta property="og:url" content="https://blog.073877.xyz/2026/12/18/%E6%8A%8A%E8%AE%B0%E4%BA%8B%E6%9C%AC%E6%90%AC%E8%BF%9B-NAS/index.html">
+<meta property="og:site_name" content="拾光小记">
+<meta property="og:description" content="看到一句好话、抄一段网上的内容、突然想起明天要办的事，第一反应是打开记事本，或者建个 Word。可这些家伙都绑在电脑上：人一离开工位，手机想看一眼那条笔记，得先想起存在哪个文件里、有没有同步到网盘、上次改的是哪一版。折腾两分钟，灵感早没了。">
+<meta property="og:locale" content="zh_CN">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%8A%8A%E8%AE%B0%E4%BA%8B%E6%9C%AC%E6%90%AC%E8%BF%9B-NAS/%E9%9D%A2%E6%9D%BF-%E6%94%BE%E5%A4%A7.png">
+<meta property="article:published_time" content="2026-12-18T08:35:43.000Z">
+<meta property="article:modified_time" content="2026-12-18T08:49:14.607Z">
+<meta property="article:author" content="拾光">
+<meta property="article:tag" content="Docker">
+<meta property="article:tag" content="记事本">
+<meta property="article:tag" content="NAS">
+<meta property="article:tag" content="随手记">
+<meta property="article:tag" content="云笔记">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%8A%8A%E8%AE%B0%E4%BA%8B%E6%9C%AC%E6%90%AC%E8%BF%9B-NAS/%E9%9D%A2%E6%9D%BF-%E6%94%BE%E5%A4%A7.png">
+  
+  
+  
+    <link rel="stylesheet" href="/css/custom.css?v=20261215b">
+<script src="/js/pan-copy.js" defer></script>
+<script src="/js/code-fold.js?v=20261215b" defer></script>
+
+  
+  <title>把记事本搬进 NAS - 拾光小记</title>
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
+
+
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/github-markdown-css/4.0.0/github-markdown.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/hint.css/2.7.0/hint.min.css" />
+
+  <link  rel="stylesheet" href="https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.css" />
+
+
+
+<!-- 主题依赖的图标库，不要自行修改 -->
+<!-- Do not modify the link that theme dependent icons -->
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1749284_5i9bdhy70f8.css">
+
+
+
+<link rel="stylesheet" href="//at.alicdn.com/t/c/font_1736178_k526ubmyhba.css">
+
+
+<link  rel="stylesheet" href="/css/main.css" />
+
+
+  <link id="highlight-css" rel="stylesheet" href="/css/highlight.css" />
+  
+    <link id="highlight-css-dark" rel="stylesheet" href="/css/highlight-dark.css" />
+  
+
+
+
+
+  <script id="fluid-configs">
+    var Fluid = window.Fluid || {};
+    Fluid.ctx = Object.assign({}, Fluid.ctx)
+    var CONFIG = {"hostname":"blog.073877.xyz","root":"/","version":"1.9.9","typing":{"enable":true,"typeSpeed":70,"cursorChar":"_","loop":false,"scope":[]},"anchorjs":{"enable":true,"element":"h1,h2,h3,h4,h5,h6","placement":"left","visible":"hover","icon":""},"progressbar":{"enable":true,"height_px":3,"color":"#29d","options":{"showSpinner":false,"trickleSpeed":100}},"code_language":{"enable":true,"default":"TEXT"},"copy_btn":true,"image_caption":{"enable":true},"image_zoom":{"enable":true,"img_url_replace":["",""]},"toc":{"enable":true,"expand_all":true,"placement":"right","headingSelector":"h1,h2,h3,h4,h5,h6","collapseDepth":0},"lazyload":{"enable":true,"loading_img":"/img/loading.gif","onlypost":false,"offset_factor":2},"web_analytics":{"enable":false,"follow_dnt":true,"baidu":null,"google":{"measurement_id":null},"tencent":{"sid":null,"cid":null},"leancloud":{"app_id":null,"app_key":null,"server_url":null,"path":"window.location.pathname","ignore_local":false},"openkounter":{"server_url":"https://open-kounter.mintimate.cn","path":"window.location.pathname","ignore_local":false},"umami":{"src":null,"website_id":null,"domains":null,"start_time":"2024-01-01T00:00:00.000Z","token":null,"api_server":null}},"search_path":"/local-search.xml","include_content_in_search":true};
+
+    if (CONFIG.web_analytics.follow_dnt) {
+      var dntVal = navigator.doNotTrack || window.doNotTrack || navigator.msDoNotTrack;
+      Fluid.ctx.dnt = dntVal && (dntVal.startsWith('1') || dntVal.startsWith('yes') || dntVal.startsWith('on'));
+    }
+  </script>
+  <script  src="/js/utils.js" ></script>
+  <script  src="/js/color-schema.js" ></script>
+  
+
+
+  
+<meta name="generator" content="Hexo 7.3.0"></head>
+
+
+<body>
+  
+
+  <header>
+    
+
+<div class="header-inner" style="height: 70vh;">
+  <nav id="navbar" class="navbar fixed-top  navbar-expand-lg navbar-dark scrolling-navbar">
+  <div class="container">
+    <a class="navbar-brand" href="/">
+      <strong>拾光小记</strong>
+    </a>
+
+    <button id="navbar-toggler-btn" class="navbar-toggler" type="button" data-toggle="collapse"
+            data-target="#navbarSupportedContent"
+            aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+      <div class="animated-icon"><span></span><span></span><span></span></div>
+    </button>
+
+    <!-- Collapsible content (desktop) -->
+    <div class="collapse navbar-collapse" id="navbarSupportedContent">
+      <ul class="navbar-nav ml-auto text-center">
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/" target="_self">
+                <i class="iconfont icon-home-fill"></i>
+                <span>主页</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <i class="iconfont icon-list"></i>
+                <span>NAS运维</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <i class="iconfont icon-category-fill"></i>
+                <span>Windows系统</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <i class="iconfont icon-light"></i>
+                <span>人工智能</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <i class="iconfont icon-articles"></i>
+                <span>随笔</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/ailijian/" target="_self">
+                <i class="iconfont icon-author"></i>
+                <span>AI监理</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/archives/" target="_self">
+                <i class="iconfont icon-clock-fill"></i>
+                <span>时间轴</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/tags/" target="_self">
+                <i class="iconfont icon-tags-fill"></i>
+                <span>标签</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item">
+              <a class="nav-link" href="/about/" target="_self">
+                <i class="iconfont icon-user-fill"></i>
+                <span>关于</span>
+              </a>
+            </li>
+          
+        
+          
+          
+          
+          
+            <li class="nav-item dropdown">
+              <a class="nav-link dropdown-toggle" target="_self" href="javascript:;" role="button"
+                 data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                <i class="iconfont icon-list"></i>
+                <span>更多</span>
+              </a>
+              <div class="dropdown-menu" aria-labelledby="navbarDropdown">
+                
+                  
+                  
+                  
+                  <a class="dropdown-item" href="/links/" target="_self">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </a>
+                
+              </div>
+            </li>
+          
+        
+        
+          <li class="nav-item" id="search-btn">
+            <a class="nav-link" target="_self" href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <i class="iconfont icon-search"></i>
+            </a>
+          </li>
+          
+        
+        
+          <li class="nav-item" id="color-toggle-btn">
+            <a class="nav-link" target="_self" href="javascript:;" aria-label="Color Toggle">
+              <i class="iconfont icon-dark" id="color-toggle-icon"></i>
+            </a>
+          </li>
+        
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<!-- Mobile grid menu overlay -->
+<div id="mobile-grid-menu" class="d-lg-none">
+  <div class="mobile-grid-menu-inner">
+    <div class="container">
+      <div class="row">
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-home-fill"></i>
+                  <span>主页</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/NAS%E8%BF%90%E7%BB%B4/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-list"></i>
+                  <span>NAS运维</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/win%E7%B3%BB%E7%BB%9F/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-category-fill"></i>
+                  <span>Windows系统</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E4%BA%BA%E5%B7%A5%E6%99%BA%E8%83%BD/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-light"></i>
+                  <span>人工智能</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/categories/%E9%9A%8F%E7%AC%94/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-articles"></i>
+                  <span>随笔</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/ailijian/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-author"></i>
+                  <span>AI监理</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/archives/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-clock-fill"></i>
+                  <span>时间轴</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/tags/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-tags-fill"></i>
+                  <span>标签</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            <div class="col-4 mobile-grid-cell">
+              <a href="/about/" target="_self">
+                <div class="mobile-grid-item">
+                  <i class="iconfont icon-user-fill"></i>
+                  <span>关于</span>
+                </div>
+              </a>
+            </div>
+          
+        
+          
+          
+          
+          
+            
+            <div class="col-12 mobile-grid-group-header">
+              <i class="iconfont icon-list"></i>
+              <span>更多</span>
+            </div>
+            
+              
+              
+              
+              <div class="col-4 mobile-grid-cell">
+                <a href="/links/" target="_self">
+                  <div class="mobile-grid-item">
+                    <i class="iconfont icon-link-fill"></i>
+                    <span>友链</span>
+                  </div>
+                </a>
+              </div>
+            
+          
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-search-btn">
+            <a href="javascript:;" data-toggle="modal" data-target="#modalSearch" aria-label="Search">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-search"></i>
+                <span>搜索</span>
+              </div>
+            </a>
+          </div>
+        
+        
+          <div class="col-4 mobile-grid-cell" id="mobile-color-toggle-btn"
+               data-label-light="开灯"
+               data-label-dark="关灯">
+            <a href="javascript:;" aria-label="Color Toggle">
+              <div class="mobile-grid-item">
+                <i class="iconfont icon-dark" id="mobile-color-toggle-icon"></i>
+                <span id="mobile-color-toggle-label">关灯</span>
+              </div>
+            </a>
+          </div>
+        
+      </div>
+    </div>
+  </div>
+</div>
+
+  
+
+<div id="banner" class="banner" parallax=true
+     style="background: url('https://api.073877.xyz/api/wallpaper') no-repeat center center; background-size: cover;">
+  <div class="full-bg-img">
+    <div class="mask flex-center" style="background-color: rgba(0, 0, 0, 0.3)">
+      <div class="banner-text text-center fade-in-up">
+        <div class="h2">
+          
+            <span id="subtitle" data-typed-text="把记事本搬进 NAS"></span>
+          
+        </div>
+
+        
+          
+  <div class="mt-3">
+    
+    
+      <span class="post-meta">
+        <i class="iconfont icon-date-fill" aria-hidden="true"></i>
+        <time datetime="2026-12-18 16:35" pubdate>
+          2026年12月18日 下午
+        </time>
+      </span>
+    
+  </div>
+
+  <div class="mt-1">
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-chart"></i>
+        
+          4.8k 字
+        
+      </span>
+    
+
+    
+      <span class="post-meta mr-2">
+        <i class="iconfont icon-clock-fill"></i>
+        
+        
+        
+          41 分钟
+        
+      </span>
+    
+
+    
+    
+  </div>
+
+
+        
+      </div>
+
+      
+    </div>
+  </div>
+</div>
+
+
+
+
+
+</div>
+
+  </header>
+
+  <main>
+    
+      
+
+<div class="container-fluid nopadding-x">
+  <div class="row nomargin-x">
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+
+    </div>
+
+    <div class="col-lg-8 nopadding-x-md">
+      <div class="container nopadding-x-md" id="board-ctn">
+        <div id="board">
+          <article class="post-content mx-auto">
+            <h1 id="seo-header">把记事本搬进 NAS</h1>
+            
+            
+              <div class="markdown-body">
+                
+                <p>先说清楚：<strong>我本人一行代码也不会写。</strong></p>
+<p>不是谦虚，是真的——变量、函数、循环，我看得懂几个词，写不出来。这个随手记从服务端到前端、从 Dockerfile 到自动构建，全部是 AI 帮我写的；我负责的部分是提需求、点部署、看报错、把界面截图发回去说「还是不行」。</p>
+<p>所以我这篇文章不讲架构，也不假装自己懂原理。我只讲两件事：一个不会写代码的人，是怎么把这么个东西弄上线的；以及这一路上，我替自己踩了多少坑。</p>
+<h2 id="起因：记事本和-Word，绑在电脑上"><a href="#起因：记事本和-Word，绑在电脑上" class="headerlink" title="起因：记事本和 Word，绑在电脑上"></a>起因：记事本和 Word，绑在电脑上</h2><p>平时记点东西，其实挺别扭的。</p>
+<p>看到一句好话、抄一段网上的内容、突然想起明天要办的事，第一反应是打开记事本，或者建个 Word。可这些家伙都绑在电脑上：人一离开工位，手机想看一眼那条笔记，得先想起存在哪个文件里、有没有同步到网盘、上次改的是哪一版。折腾两分钟，灵感早没了。</p>
+<p>在线笔记也试过，账号、会员、同步、隐私，总要妥协点什么。家里那台 NAS 倒是 24 小时开着，硬盘空着——为什么不自己搞一个？</p>
+<h2 id="我想要的其实就四件事"><a href="#我想要的其实就四件事" class="headerlink" title="我想要的其实就四件事"></a>我想要的其实就四件事</h2><ul>
+<li><strong>打开就能写</strong>：点一下出面板，写完自动存，不折腾登录流程。</li>
+<li><strong>跟着人走</strong>：手机、公司电脑、平板，看到的是同一份数据。</li>
+<li><strong>数据在我手里</strong>：文件躺自己硬盘上，备份就是拷一个文件夹。</li>
+<li><strong>不改变现有习惯</strong>：我每天都会开导航面板，那就让它挂在那儿。</li>
+</ul>
+<p>需求就这四行字，剩下的全是 AI 干的。</p>
+<h2 id="中间那个「黑箱」，以及它带来的代价"><a href="#中间那个「黑箱」，以及它带来的代价" class="headerlink" title="中间那个「黑箱」，以及它带来的代价"></a>中间那个「黑箱」，以及它带来的代价</h2><p>整个流程大概是这样的：我把想要的效果描述一遍——「面板从右边滑出来」「登录只填密码」「工具栏要有插入链接和图片」——AI 写出代码；我把它拷到 NAS 上跑；跑不通，我把报错原文或者截图贴回去；它改；我刷新再看。</p>
+<p>好处很直接：我这种零基础的人，也能做出一个自己天天在用的东西。代码写得比我工整，注释比我清楚，连这份 README 都是它按我的实际部署过程整理的。</p>
+<p>代价也很直接：<strong>出问题时我不知道该看哪儿。</strong> 报错是英文的，日志刷得飞快，界面上只是「没反应」。这时候唯一的办法是照着流程一条条排除——服务起来没有、脚本地址能不能打开、浏览器控制台第一条红字是什么。这套排查方法我最后整理成了一张表，也就是下面「八个坑」的来源。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%8A%8A%E8%AE%B0%E4%BA%8B%E6%9C%AC%E6%90%AC%E8%BF%9B-NAS/%E9%9D%A2%E6%9D%BF-%E6%94%BE%E5%A4%A7.png" srcset="/img/loading.gif" lazyload alt="面板"></p>
+<h2 id="它长什么样"><a href="#它长什么样" class="headerlink" title="它长什么样"></a>它长什么样</h2><p>右侧滑出的面板，上面是笔记列表，下面是编辑区，Markdown 实时预览，工具栏十八个按钮，不想记语法就点按钮。登录只要一串密码，没有用户名那一栏；第一次进去设一个访问密码，之后所有设备用同一串进。深浅色跟随系统，写完自动保存。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%8A%8A%E8%AE%B0%E4%BA%8B%E6%9C%AC%E6%90%AC%E8%BF%9B-NAS/%E7%99%BB%E5%BD%95%E5%BC%B9%E7%AA%97-%E4%BB%85%E5%AF%86%E7%A0%81.png" srcset="/img/loading.gif" lazyload alt="登录"></p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%8A%8A%E8%AE%B0%E4%BA%8B%E6%9C%AC%E6%90%AC%E8%BF%9B-NAS/%E7%99%BB%E5%BD%95%E5%90%8E-%E6%B7%B1%E8%89%B2.png" srcset="/img/loading.gif" lazyload alt="深色"></p>
+<p>两种用法，<strong>同一份数据</strong>：</p>
+<ul>
+<li><strong>独立整页</strong>：<code>http://你的地址:8099/</code>，完整的笔记站，手机上可以加到主屏当 App。</li>
+<li><strong>导航面板挂件</strong>：注入一小段脚本到 Sun-Panel，导航页右下角多一个圆按钮，点开是同一个面板。</li>
+</ul>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/%E6%8A%8A%E8%AE%B0%E4%BA%8B%E6%9C%AC%E6%90%AC%E8%BF%9B-NAS/%E5%B7%B2%E4%B8%8A%E7%BA%BF-%E9%9A%8F%E6%89%8B%E8%AE%B0%E6%8C%89%E9%92%AE%E5%87%BA%E7%8E%B0%E5%9C%A8%E5%AF%BC%E8%88%AA%E9%A1%B5.png" srcset="/img/loading.gif" lazyload alt="导航页"></p>
+<h2 id="部署：飞牛-NAS-上六步"><a href="#部署：飞牛-NAS-上六步" class="headerlink" title="部署：飞牛 NAS 上六步"></a>部署：飞牛 NAS 上六步</h2><p>我自己的环境是飞牛 fnOS，全程图形界面，不碰命令行。</p>
+<p><strong>第一步</strong>：文件管理里建目录，比如 <code>/vol1/1000/Docker/Sun-Panel/suishouji</code>，把仓库里的 <code>server/</code> 放进去。</p>
+<p><strong>第二步</strong>：飞牛桌面 → Docker → Compose → 新增项目，路径选这个目录。</p>
+<p><strong>第三步</strong>：目录里已有 <code>docker-compose.yml</code> 时会提示「已包含配置文件」，点确定。</p>
+<p><strong>第四步</strong>：镜像已经推到 GHCR，多架构，amd64 和 arm64 都能拉，不用在 NAS 上编译：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br><span class="line">14</span><br><span class="line">15</span><br><span class="line">16</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">services:</span><br>  <span class="hljs-attr">suishouji:</span><br>    <span class="hljs-attr">image:</span> <span class="hljs-string">&quot;ghcr.io/fulei073877/suishouji:latest&quot;</span><br>    <span class="hljs-attr">container_name:</span> <span class="hljs-string">suishouji</span><br>    <span class="hljs-attr">network_mode:</span> <span class="hljs-string">&quot;host&quot;</span><br>    <span class="hljs-attr">environment:</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">PORT=8099</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">TZ=Asia/Shanghai</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">DEFAULT_USER=admin</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">SINGLE_USER=admin</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">ALLOW_ORIGINS=*</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">TOKEN_TTL=604800</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">DATA_DIR=/data</span><br>    <span class="hljs-attr">volumes:</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">./data:/data</span><br>    <span class="hljs-attr">restart:</span> <span class="hljs-string">always</span><br></code></pre></td></tr></table></figure>
+
+<p>用 host 网络是为了和 Sun-Panel 保持一致，端口由 <code>PORT</code> 决定，所以不写 <code>ports</code>。桥接网络就把它删掉、改成 <code>ports: [&quot;8099:8099&quot;]</code>。</p>
+<p><strong>第五步</strong>：勾「创建项目后立即启动」，确定。</p>
+<p><strong>第六步</strong>：开 <code>http://NAS地址:8099/api/health</code>，返回 <code>&#123;&quot;ok&quot;:true,&quot;name&quot;:&quot;suishouji&quot;,&quot;version&quot;:&quot;1.1.0&quot;&#125;</code> 就活了；<code>http://NAS地址:8099/</code> 是整页版。</p>
+<p>升级在 Docker 里点「重新拉取镜像」再重启，数据在 <code>./data</code>，不动。</p>
+<h2 id="挂到-Sun-Panel-上"><a href="#挂到-Sun-Panel-上" class="headerlink" title="挂到 Sun-Panel 上"></a>挂到 Sun-Panel 上</h2><p>这一段是我踩最久的地方，后面「八个坑」里有四个都出在这儿。</p>
+<p>Sun-Panel 的自定义脚本入口对应容器里一个文件：<code>/app/conf/custom/index.js</code>，宿主机是 <code>./Sun-Panel/conf/custom/index.js</code>。<strong>它是 .js 文件，不是 HTML 页面。</strong></p>
+<p>网上抄到的注入代码通常是两行 <code>&lt;script&gt;</code>：</p>
+<figure class="highlight html"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs html"><span class="hljs-tag">&lt;<span class="hljs-name">script</span>&gt;</span><span class="language-javascript"><span class="hljs-variable language_">window</span>.<span class="hljs-property">SunNoteConfig</span> = &#123; <span class="hljs-attr">apiBase</span>: <span class="hljs-string">&#x27;http://192.168.1.10:8099/api&#x27;</span>, <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;拾光随手记&#x27;</span> &#125;;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br><span class="hljs-tag">&lt;<span class="hljs-name">script</span> <span class="hljs-attr">src</span>=<span class="hljs-string">&quot;http://192.168.1.10:8099/notepad.js&quot;</span>&gt;</span><span class="hljs-tag">&lt;/<span class="hljs-name">script</span>&gt;</span><br></code></pre></td></tr></table></figure>
+
+<p>这两行贴进 <code>.js</code> 文件，浏览器立刻抛 <code>Uncaught SyntaxError: Unexpected token &#39;&lt;&#39;</code>——<code>&lt;</code> 在 JS 里不是标签，是运算符。整份文件从此不再执行，页面上「什么都没发生」，控制台里红字一直挂着。</p>
+<p>正确的写法是等价的纯 JS：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-variable language_">window</span>.<span class="hljs-property">SunNoteConfig</span> = &#123;<br>    <span class="hljs-attr">apiBase</span>: <span class="hljs-string">&#x27;http://192.168.1.10:8099/api&#x27;</span>,<br>    <span class="hljs-attr">title</span>: <span class="hljs-string">&#x27;拾光随手记&#x27;</span><br>&#125;;<br><br>(<span class="hljs-keyword">function</span> (<span class="hljs-params"></span>) &#123;<br>    <span class="hljs-keyword">if</span> (<span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;sj-note-script&#x27;</span>)) <span class="hljs-keyword">return</span>;<br>    <span class="hljs-keyword">var</span> s = <span class="hljs-variable language_">document</span>.<span class="hljs-title function_">createElement</span>(<span class="hljs-string">&#x27;script&#x27;</span>);<br>    s.<span class="hljs-property">id</span> = <span class="hljs-string">&#x27;sj-note-script&#x27;</span>;<br>    s.<span class="hljs-property">src</span> = <span class="hljs-string">&#x27;http://192.168.1.10:8099/notepad.js&#x27;</span>;<br>    (<span class="hljs-variable language_">document</span>.<span class="hljs-property">head</span> || <span class="hljs-variable language_">document</span>.<span class="hljs-property">documentElement</span>).<span class="hljs-title function_">appendChild</span>(s);<br>&#125;)();<br></code></pre></td></tr></table></figure>
+
+<p>两处地址都要换成你自己的。填哪个有个简单判断：<strong>注入的脚本是在访客浏览器里跑的</strong>，所以必须是访客自己能打开的地址。内网用 <code>http://192.168.x.x:8099</code>；给外网用就得域名加端口或反代路径；<code>127.0.0.1</code> 永远不行，那是访客自己的电脑。</p>
+<p>我最后用的办法是飞牛文件管理进到 <code>conf/custom/</code>，把写好的 <code>index.js</code> 上传覆盖，遇提示选「上传并覆盖」，回来 Ctrl+F5。文件方式没有任何格式校验，也不会因为「粘贴位置不对」失败。改之前把原文件改名成 <code>index.js.bak</code> 留底。</p>
+<p>确认成功的办法，F12 敲两行：</p>
+<figure class="highlight js"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br></pre></td><td class="code"><pre><code class="hljs js"><span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;sj-note-script&#x27;</span>)   <span class="hljs-comment">// 有元素 = 注入脚本已插入</span><br><span class="hljs-variable language_">document</span>.<span class="hljs-title function_">getElementById</span>(<span class="hljs-string">&#x27;sj-note-fab&#x27;</span>)       <span class="hljs-comment">// 有元素 = notepad.js 已加载</span><br></code></pre></td></tr></table></figure>
+
+<p>第一个有、第二个没有，说明注入对了但脚本取不到，去查 8099 通不通、有没有被 https 页面按混合内容拦掉。</p>
+<h2 id="八个坑：一个不会写代码的人的排查记录"><a href="#八个坑：一个不会写代码的人的排查记录" class="headerlink" title="八个坑：一个不会写代码的人的排查记录"></a>八个坑：一个不会写代码的人的排查记录</h2><p>全都真实踩过，按我遇到的顺序。</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>现象</th>
+<th>真实原因</th>
+<th>怎么出来</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>compose 顶部一条 warning，说 <code>version</code> 已过时</td>
+<td>新版 Compose 不认这个字段了</td>
+<td>直接删掉 <code>version: &quot;3.2&quot;</code> 那行</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>pull access denied</code>，明明镜像是本地构建的</td>
+<td><code>image: suishouji:1.1.0</code> 被当成「去 Docker Hub 拉一个叫这名儿的镜像」</td>
+<td>删掉 image 行，或加 <code>pull_policy: build</code></td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>additional properties &#39;suishouji&#39; not allowed</code></td>
+<td>YAML 缩进错了，我那段掉到了根层级</td>
+<td>整份文件重写，服务名和 <code>Sun-Panel</code> 两空格对齐</td>
+</tr>
+<tr>
+<td>4</td>
+<td>双击本地 html 一直「正在载入」</td>
+<td>脚本用了绝对路径 <code>/notepad.js</code>，<code>file://</code> 下变成 <code>file:///notepad.js</code>，必然 404</td>
+<td>改成相对路径，file 模式切 <code>127.0.0.1</code></td>
+</tr>
+<tr>
+<td>5</td>
+<td>注入贴进去，页面没反应</td>
+<td><code>.js</code> 文件里混进 <code>&lt;script&gt;</code>，整份文件不执行</td>
+<td>换成纯 JS 写法（见上一节）</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Helper 里保存，报「代码不完整，请检查开始&#x2F;结束标识或括号、标签是否闭合」</td>
+<td>我贴的是「自由组件 → 添加自定义组件」的「组件URL」框，那个框要的是<strong>地址</strong>，不是代码</td>
+<td>别在那儿贴代码，直接改文件</td>
+</tr>
+<tr>
+<td>7</td>
+<td>手改的内容过一会儿就没了，文件从 54.9 KB 掉回 35.9 KB</td>
+<td>Helper 按自己的模块清单重新生成整份 <code>index.js</code>，我手写的段落不在清单里</td>
+<td>美化稳定后停掉 Helper 容器，或者别在它那儿点保存</td>
+</tr>
+<tr>
+<td>8</td>
+<td>拉镜像 <code>read tcp ...:443: connection reset by peer</code></td>
+<td>国内到 GHCR blob 存储的连接被重置，多半走了 IPv6</td>
+<td><code>--platform=linux/amd64</code> 只拉本机架构；不行就 <code>gai.conf</code> 里优先 IPv4</td>
+</tr>
+</tbody></table>
+<p>回头看，八个坑里有六个跟「我不懂它在干什么」直接相关：我不知道 <code>.js</code> 文件不能有标签，不知道 <code>image:</code> 写本地名会被当远程拉，不知道那个输入框要的是网址。这些对写过代码的人是一眼的事，对我就是两小时。</p>
+<p>所以如果你也一行代码不会写，只想把东西跑起来，我的建议是：<strong>少在界面上反复粘代码，多在文件层面替换。</strong> 界面上的校验规则五花八门，你永远不知道它在挑什么；文件替换是确定性的，成功就是成功。</p>
+<h2 id="数据、备份和一点安全"><a href="#数据、备份和一点安全" class="headerlink" title="数据、备份和一点安全"></a>数据、备份和一点安全</h2><p>所有东西都在 <code>./data</code> 一个目录里：<code>notes.json</code>（笔记）、<code>auth.json</code>（账号）、<code>secret.key</code>（token 签名密钥，首次启动自动生成）、<code>images/</code>（插图）。</p>
+<p>备份就是拷这个文件夹，恢复就是放回去重启；换机器整目录搬走，密码和笔记一起跟过去。<code>secret.key</code> 丢了不影响数据，但所有已登录设备会被踢下线，得重新输密码。</p>
+<p>安全上三件事：别把 8099 裸奔到公网（要么反代加证书，要么只在内网&#x2F;VPN 里用）；<code>ALLOW_ORIGINS</code> 调试时写 <code>*</code>，正式用写上导航站的确切来源；密码长度不设限，但别太敷衍，它是你全部笔记的钥匙。</p>
+<h2 id="最后"><a href="#最后" class="headerlink" title="最后"></a>最后</h2><p>代码在这儿：<code>https://github.com/fulei073877/suishouji</code></p>
+<p>里面有服务端和前端、四份 compose（只跑随手记 &#x2F; 和 Sun-Panel 合并 &#x2F; 纯镜像 &#x2F; 本地构建）、一份飞牛部署教程，还有那张按现象查原因的排错表——那张表基本就是上面八个坑的整理版，写给我自己下次看的。</p>
+<p>它不是什么大项目。一个不会写代码的人，靠 AI 帮忙，把「打开就能写」和「数据在自己硬盘上」这两件事凑齐了。如果你也有台常年开着的 NAS，也有一堆记在记事本里、出了门就想不起在哪的东西，拿去改改就能用。</p>
+
+                
+              </div>
+            
+            <hr/>
+            <div>
+              <div class="post-metas my-3">
+  
+    <div class="post-meta mr-3 d-flex align-items-center">
+      <i class="iconfont icon-category"></i>
+      
+
+<span class="category-chains">
+  
+  
+    
+      <span class="category-chain">
+        
+  <a href="/categories/NAS%E8%BF%90%E7%BB%B4/" class="category-chain-item">NAS运维</a>
+  
+  
+
+      </span>
+    
+  
+</span>
+
+    </div>
+  
+  
+    <div class="post-meta">
+      <i class="iconfont icon-tags"></i>
+      
+        <a href="/tags/Docker/" class="print-no-link">#Docker</a>
+      
+        <a href="/tags/%E8%AE%B0%E4%BA%8B%E6%9C%AC/" class="print-no-link">#记事本</a>
+      
+        <a href="/tags/NAS/" class="print-no-link">#NAS</a>
+      
+        <a href="/tags/%E9%9A%8F%E6%89%8B%E8%AE%B0/" class="print-no-link">#随手记</a>
+      
+        <a href="/tags/%E4%BA%91%E7%AC%94%E8%AE%B0/" class="print-no-link">#云笔记</a>
+      
+    </div>
+  
+</div>
+
+
+              
+  
+
+  <div class="license-box my-3">
+    <div class="license-title">
+      <div>把记事本搬进 NAS</div>
+      <div>https://blog.073877.xyz/2026/12/18/把记事本搬进-NAS/</div>
+    </div>
+    <div class="license-meta">
+      
+        <div class="license-meta-item">
+          <div>作者</div>
+          <div>拾光</div>
+        </div>
+      
+      
+        <div class="license-meta-item license-meta-date">
+          <div>发布于</div>
+          <div>2026年12月18日</div>
+        </div>
+      
+      
+      
+        <div class="license-meta-item">
+          <div>许可协议</div>
+          <div>
+            
+              
+              
+                <a class="print-no-link" target="_blank" href="https://creativecommons.org/licenses/by/4.0/">
+                  <span class="hint--top hint--rounded" aria-label="BY - 署名">
+                    <i class="iconfont icon-cc-by"></i>
+                  </span>
+                </a>
+              
+            
+          </div>
+        </div>
+      
+    </div>
+    <div class="license-icon iconfont"></div>
+  </div>
+
+
+
+              
+                <div class="post-prevnext my-3">
+                  <article class="post-prev col-6">
+                    
+                    
+                  </article>
+                  <article class="post-next col-6">
+                    
+                    
+                      <a href="/2026/12/15/%E6%8A%8A%E5%8F%91%E5%8D%9A%E5%AE%A2%E5%81%9A%E6%88%90%E4%B8%80%E4%B8%AA%E7%A8%8B%E5%BA%8F/" title="把发博客做成一个程序">
+                        <span class="hidden-mobile">把发博客做成一个程序</span>
+                        <span class="visible-mobile">下一篇</span>
+                        <i class="iconfont icon-arrowright"></i>
+                      </a>
+                    
+                  </article>
+                </div>
+              
+            </div>
+
+            
+          </article>
+        </div>
+      </div>
+    </div>
+
+    <div class="side-col d-none d-lg-block col-lg-2">
+      
+  <aside class="sidebar" style="margin-left: -1rem">
+    <div id="toc">
+  <p class="toc-header">
+    <i class="iconfont icon-list"></i>
+    <span>目录</span>
+  </p>
+  <div class="toc-body" id="toc-body"></div>
+</div>
+
+
+
+  </aside>
+
+
+    </div>
+  </div>
+</div>
+
+
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+  
+
+
+
+
+
+
+
+    
+
+    
+      <a id="scroll-top-button" aria-label="TOP" href="#" role="button">
+        <i class="iconfont icon-arrowup" aria-hidden="true"></i>
+      </a>
+    
+
+    
+      <div class="modal fade" id="modalSearch" tabindex="-1" role="dialog" aria-labelledby="ModalLabel"
+     aria-hidden="true">
+  <div class="modal-dialog modal-dialog-scrollable modal-lg" role="document">
+    <div class="modal-content">
+      <div class="modal-header text-center">
+        <h4 class="modal-title w-100 font-weight-bold">搜索</h4>
+        <button type="button" id="local-search-close" class="close" data-dismiss="modal" aria-label="Close">
+          <span aria-hidden="true">&times;</span>
+        </button>
+      </div>
+      <div class="modal-body mx-3">
+        <div class="md-form mb-5">
+          <input type="text" id="local-search-input" class="form-control validate">
+          <label data-error="x" data-success="v" for="local-search-input">关键词</label>
+        </div>
+        <div class="list-group" id="local-search-result"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+    
+
+    
+  </main>
+
+  <footer>
+    <div class="footer-inner">
+  
+  
+  
+</div>
+
+  </footer>
+
+  <!-- Scripts -->
+  
+  <script  src="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.js" ></script>
+  <link  rel="stylesheet" href="https://lib.baomitu.com/nprogress/0.2.0/nprogress.min.css" />
+
+  <script>
+    NProgress.configure({"showSpinner":false,"trickleSpeed":100})
+    NProgress.start()
+    window.addEventListener('load', function() {
+      NProgress.done();
+    })
+  </script>
+
+
+<script  src="https://lib.baomitu.com/jquery/3.6.4/jquery.min.js" ></script>
+<script  src="https://lib.baomitu.com/twitter-bootstrap/4.6.1/js/bootstrap.min.js" ></script>
+<script  src="/js/events.js" ></script>
+<script  src="/js/plugins.js" ></script>
+
+
+  <script  src="https://lib.baomitu.com/typed.js/2.0.12/typed.min.js" ></script>
+  <script>
+    (function (window, document) {
+      var typing = Fluid.plugins.typing;
+      var subtitle = document.getElementById('subtitle');
+      if (!subtitle || !typing) {
+        return;
+      }
+      // subtitle 是「一言 API」地址时，文案要等 fetch 回来才知道，
+      // 这里不处理，交给 banner.ejs 里的脚本取回后调用 Fluid.plugins.typing
+      if (subtitle.getAttribute('data-yiyan-url')) {
+        return;
+      }
+      var text = subtitle.getAttribute('data-typed-text');
+      
+        typing(text);
+      
+    })(window, document);
+  </script>
+
+
+
+
+  
+    <script  src="/js/img-lazyload.js" ></script>
+  
+
+
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/tocbot/4.20.1/tocbot.min.js', function() {
+    var toc = jQuery('#toc');
+    if (toc.length === 0 || !window.tocbot) { return; }
+    var boardCtn = jQuery('#board-ctn');
+    var boardTop = boardCtn.offset().top;
+
+    function isExpandAllEnabled() {
+      return CONFIG.toc && CONFIG.toc.expand_all === true;
+    }
+    function expandAllToc() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .tocbot-is-collapsed').removeClass('tocbot-is-collapsed');
+    }
+    function updateTocToggle($li, $childList) {
+      var $toggle = $li.children('.toc-toggle');
+      if ($toggle.length === 0) { return; }
+      var collapsed = $childList.hasClass('tocbot-is-collapsed');
+      $toggle
+        .toggleClass('toc-toggle-collapsed', collapsed)
+        .toggleClass('toc-toggle-expanded', !collapsed);
+    }
+    function bindTocToggle() {
+      if (!isExpandAllEnabled()) { return; }
+      jQuery('#toc-body .toc-list-item').each(function() {
+        var $li = jQuery(this);
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) {
+          if ($li.children('.toc-toggle').length === 0) {
+            $li.prepend('<span class="toc-toggle toc-toggle-placeholder" aria-hidden="true">›</span>');
+          }
+          return;
+        }
+
+        if ($li.children('.toc-toggle').length === 0) {
+          $li.prepend('<span class="toc-toggle toc-toggle-expanded" aria-hidden="true">›</span>');
+        }
+        updateTocToggle($li, $childList);
+      });
+      jQuery('#toc-body').off('click.tocToggle').on('click.tocToggle', '.toc-toggle', function(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        var $li = jQuery(this).parent('.toc-list-item');
+        var $childList = $li.children('ol');
+        if ($childList.length === 0) { return; }
+        $childList.toggleClass('tocbot-is-collapsed');
+        updateTocToggle($li, $childList);
+      });
+      if (!window.__tocToggleObserver) {
+        window.__tocToggleObserver = new MutationObserver(function(mutations) {
+          mutations.forEach(function(mutation) {
+            if (mutation.type !== 'attributes' || mutation.attributeName !== 'class') { return; }
+            var $list = jQuery(mutation.target);
+            var $li = $list.parent('.toc-list-item');
+            if ($li.length === 0) { return; }
+            updateTocToggle($li, $list);
+          });
+        });
+        jQuery('#toc-body ol').each(function() {
+          window.__tocToggleObserver.observe(this, { attributes: true });
+        });
+      }
+    }
+    var tocConfig = Object.assign({
+      tocSelector     : '#toc-body',
+      contentSelector : '.markdown-body',
+      linkClass       : 'tocbot-link',
+      activeLinkClass : 'tocbot-active-link',
+      listClass       : 'tocbot-list',
+      isCollapsedClass: 'tocbot-is-collapsed',
+      collapsibleClass: 'tocbot-is-collapsible',
+      scrollSmooth    : true,
+      includeTitleTags: true,
+      headingsOffset  : -boardTop,
+    }, CONFIG.toc);
+    if (isExpandAllEnabled()) {
+      tocConfig.collapseDepth = 6;
+    }
+    window.tocbot.init(tocConfig);
+    if (toc.find('.toc-list-item').length > 0) {
+      toc.css('visibility', 'visible');
+    }
+    expandAllToc();
+    bindTocToggle();
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('tocbot' in window) {
+        tocbot.refresh();
+        var toc = jQuery('#toc');
+        if (toc.length === 0 || !tocbot) {
+          return;
+        }
+        if (toc.find('.toc-list-item').length > 0) {
+          toc.css('visibility', 'visible');
+        }
+        expandAllToc();
+        bindTocToggle();
+      }
+    });
+  });
+</script>
+
+
+  <script src=https://lib.baomitu.com/clipboard.js/2.0.11/clipboard.min.js></script>
+
+  <script>Fluid.plugins.codeWidget();</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/anchor-js/5.0.0/anchor.min.js', function() {
+    window.anchors.options = {
+      placement: CONFIG.anchorjs.placement,
+      visible  : CONFIG.anchorjs.visible
+    };
+    if (CONFIG.anchorjs.icon) {
+      window.anchors.options.icon = CONFIG.anchorjs.icon;
+    }
+    var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+    var res = [];
+    for (var item of el) {
+      res.push('.markdown-body > ' + item.trim());
+    }
+    if (CONFIG.anchorjs.placement === 'left') {
+      window.anchors.options.class = 'anchorjs-link-left';
+    }
+    window.anchors.add(res.join(', '));
+
+    Fluid.events.registerRefreshCallback(function() {
+      if ('anchors' in window) {
+        anchors.removeAll();
+        var el = (CONFIG.anchorjs.element || 'h1,h2,h3,h4,h5,h6').split(',');
+        var res = [];
+        for (var item of el) {
+          res.push('.markdown-body > ' + item.trim());
+        }
+        if (CONFIG.anchorjs.placement === 'left') {
+          anchors.options.class = 'anchorjs-link-left';
+        }
+        anchors.add(res.join(', '));
+      }
+    });
+  });
+</script>
+
+
+  
+<script>
+  Fluid.utils.createScript('https://lib.baomitu.com/fancybox/3.5.7/jquery.fancybox.min.js', function() {
+    Fluid.plugins.fancyBox();
+  });
+</script>
+
+
+  <script>Fluid.plugins.imageCaption();</script>
+
+  <script  src="/js/local-search.js" ></script>
+
+
+
+
+  
+<script src="/js/footer-runtime.js"></script>
+
+
+
+<!-- 主题的启动项，将它保持在最底部 -->
+<!-- the boot of the theme, keep it at the bottom -->
+<script  src="/js/boot.js" ></script>
+
+
+  
+
+  <noscript>
+    <div class="noscript-warning">博客在允许 JavaScript 运行的环境下浏览效果更佳</div>
+  </noscript>
+</body>
+</html>
