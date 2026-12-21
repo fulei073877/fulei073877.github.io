@@ -17,26 +17,26 @@
   
   <meta name="theme-color" content="#2f4154">
   <meta name="author" content="拾光">
-  <meta name="keywords" content="PicX,Docker 图床,GitHub 图床,jsDelivr,PicX 自建">
+  <meta name="keywords" content="拾光图床,Docker 图床,GitHub 图床,jsDelivr,PicX 二次开发,自建图床">
   
-    <meta name="description" content="一行 docker run 把 PicX 跑起来，图片存进自己的 GitHub 仓库，顺手说清自建版为什么只能用 Token 登录、以及这件事到底值不值得做。">
+    <meta name="description" content="把 PicX 改成自己的「拾光图床」之后，登录方式、功能和部署都换了样：一条 docker compose 起站点，图片照旧进自己的 GitHub 仓库，工具链和入口这回都是自己的。">
 <meta property="og:type" content="article">
-<meta property="og:title" content="用 Docker 搭一个 PicX 图床">
+<meta property="og:title" content="用 Docker 搭一个拾光图床">
 <meta property="og:url" content="https://blog.073877.xyz/2026/12/10/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/index.html">
 <meta property="og:site_name" content="拾光小记">
-<meta property="og:description" content="一行 docker run 把 PicX 跑起来，图片存进自己的 GitHub 仓库，顺手说清自建版为什么只能用 Token 登录、以及这件事到底值不值得做。">
+<meta property="og:description" content="把 PicX 改成自己的「拾光图床」之后，登录方式、功能和部署都换了样：一条 docker compose 起站点，图片照旧进自己的 GitHub 仓库，工具链和入口这回都是自己的。">
 <meta property="og:locale" content="zh_CN">
-<meta property="og:image" content="https://fulei073877.github.io/picx-images-hosting/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/ScreenShot_2026-05-29_150824_112.13mf1gvrel.jpg">
+<meta property="og:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/02-%E4%B8%8A%E4%BC%A0%E9%A1%B5.png">
 <meta property="article:published_time" content="2026-12-10T05:00:00.000Z">
-<meta property="article:modified_time" content="2026-12-10T05:00:00.000Z">
+<meta property="article:modified_time" content="2026-12-21T02:00:00.000Z">
 <meta property="article:author" content="拾光">
+<meta property="article:tag" content="Hexo">
 <meta property="article:tag" content="Docker">
 <meta property="article:tag" content="图床">
-<meta property="article:tag" content="PicX">
+<meta property="article:tag" content="拾光图床">
 <meta property="article:tag" content="GitHub">
-<meta property="article:tag" content="Hexo">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:image" content="https://fulei073877.github.io/picx-images-hosting/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/ScreenShot_2026-05-29_150824_112.13mf1gvrel.jpg">
+<meta name="twitter:image" content="https://blog.073877.xyz/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/02-%E4%B8%8A%E4%BC%A0%E9%A1%B5.png">
   
   
   
@@ -45,7 +45,7 @@
 <script src="/js/code-fold.js?v=20261215b" defer></script>
 
   
-  <title>用 Docker 搭一个 PicX 图床 - 拾光小记</title>
+  <title>用 Docker 搭一个拾光图床 - 拾光小记</title>
 
   <link  rel="stylesheet" href="https://lib.baomitu.com/twitter-bootstrap/4.6.1/css/bootstrap.min.css" />
 
@@ -466,7 +466,7 @@
       <div class="banner-text text-center fade-in-up">
         <div class="h2">
           
-            <span id="subtitle" data-typed-text="用 Docker 搭一个 PicX 图床"></span>
+            <span id="subtitle" data-typed-text="用 Docker 搭一个拾光图床"></span>
           
         </div>
 
@@ -489,7 +489,7 @@
       <span class="post-meta mr-2">
         <i class="iconfont icon-chart"></i>
         
-          3.4k 字
+          5.8k 字
         
       </span>
     
@@ -500,7 +500,7 @@
         
         
         
-          29 分钟
+          49 分钟
         
       </span>
     
@@ -541,79 +541,163 @@
       <div class="container nopadding-x-md" id="board-ctn">
         <div id="board">
           <article class="post-content mx-auto">
-            <h1 id="seo-header">用 Docker 搭一个 PicX 图床</h1>
+            <h1 id="seo-header">用 Docker 搭一个拾光图床</h1>
             
             
               <div class="markdown-body">
                 
-                <h2 id="先说结论"><a href="#先说结论" class="headerlink" title="先说结论"></a>先说结论</h2><p>PicX 是基于 GitHub API 的图床工具：你上传的图片不会落在你的服务器上，而是被提交进你自己的 GitHub 仓库，再通过 jsDelivr 之类的 CDN 对外提供访问。</p>
-<p>所以”用 Docker 自建 PicX”这件事，自建的其实只是一个<strong>纯前端静态页面</strong>——一个负责把图片推给 GitHub API 的界面。真正存图的地方从头到尾都是 GitHub。这一点想明白了，后面很多”要不要自建”的纠结就没了。</p>
-<p>我搭完之后的感觉是：<strong>能用，但自建的必要性不大。</strong> 官方在线版 <code>picx.xpoet.cn</code> 打开就能用，数据和你的服务器没有半点关系。自建的主要收益是”入口归自己”和”能改 UI”，代价是要自己维护、要处理 HTTPS、还得忍受 OAuth 登录跳回官方。下面先把流程走完，再聊这件事。</p>
-<h2 id="它是怎么跑起来的"><a href="#它是怎么跑起来的" class="headerlink" title="它是怎么跑起来的"></a>它是怎么跑起来的</h2><p>一次上传的完整链路大概是这样：</p>
+                <h2 id="先说结论"><a href="#先说结论" class="headerlink" title="先说结论"></a>先说结论</h2><p>这篇最早写的是原版 PicX。现在跑在网上的是我二次开发过的版本——「拾光图床」，仓库、登录方式、功能都换了一轮，所以整篇按现在的程序重写了一遍，协议上仍归在 AGPL-3.0 那条线上（基于 PicX 改的，仓库里保留了许可证）。</p>
+<p>不管哪个版本，底层逻辑没变：图片不落在你的服务器上，而是通过 GitHub API 提交进你自己的仓库，再由 CDN 对外出图。</p>
+<p>所以”用 Docker 自建图床”这件事，自建的其实只是一个<strong>纯前端静态页面</strong>——一个负责把图片推给 GitHub API 的界面。真正存图的地方从头到尾都是 GitHub。想明白这一点，后面很多纠结就都没了。</p>
+<p>我的结论比上一版稍微变了点：<strong>如果只是要个图床，不用自建</strong>，官方在线版或者我这边现成的 <code>img.073877.xyz</code> 打开就能用，数据和你的服务器没有半点关系。自建真正值钱的是”入口归自己”——能改界面、能塞自己的工具、能绑自己的域名和 CDN、还能顺手给别的项目当图源。下面先把流程走完，再说这件事。</p>
+<h2 id="它是怎么跑起来的"><a href="#它是怎么跑起来的" class="headerlink" title="它是怎么跑起来的"></a>它是怎么跑起来的</h2><p>一次上传的完整链路大概是：</p>
 <ol>
-<li>浏览器里打开 PicX 页面，填入 GitHub Token；</li>
-<li>你把截图粘贴进去，点上传；</li>
-<li>前端拿 Token 直接调 <code>api.github.com</code>，把图片以 base64 形式写进仓库的某个路径；</li>
-<li>返回一个 jsDelivr 链接，自动复制到剪贴板；</li>
+<li>浏览器打开站点，填入自己的 GitHub Token；</li>
+<li>把截图拖进去，或 <code>Ctrl+V</code> 粘贴，<code>Ctrl+S</code> 上传；</li>
+<li>前端拿 Token 直接调 <code>api.github.com</code>，把图片以 base64 写进仓库的某个路径；</li>
+<li>按你选的链接规则拼出一个地址，自动复制到剪贴板；</li>
 <li>你把链接粘进 Markdown，读者访问时由 CDN 出图。</li>
 </ol>
-<p>注意第 3 步：<strong>请求是从你的浏览器直接发往 GitHub 的，不经过你的服务器。</strong> 所以服务器只需要能返回一个 HTML，配置再低也够用，1 核 512M 的小机器都算浪费。</p>
-<p>这也是它和传统图床（七牛、又拍、自建兰空）最大的区别：那些是真在存文件，PicX 只是帮你调 API。</p>
-<h2 id="Docker-部署"><a href="#Docker-部署" class="headerlink" title="Docker 部署"></a>Docker 部署</h2><p>一行就够：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -d --name picx -p 80:80 hausen1012/picx<br></code></pre></td></tr></table></figure>
-
-<p>我实际用的是这个版本，把端口让出来、加上自动重启，稳一点：</p>
-<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br></pre></td><td class="code"><pre><code class="hljs bash">docker run -d \<br>  --name picx \<br>  --restart=always \<br>  -p 8080:80 \<br>  hausen1012/picx<br></code></pre></td></tr></table></figure>
-
-<p>习惯 compose 的话：</p>
-<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">services:</span><br>  <span class="hljs-attr">picx:</span><br>    <span class="hljs-attr">image:</span> <span class="hljs-string">hausen1012/picx</span><br>    <span class="hljs-attr">container_name:</span> <span class="hljs-string">picx</span><br>    <span class="hljs-attr">ports:</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">&quot;8080:80&quot;</span><br>    <span class="hljs-attr">restart:</span> <span class="hljs-string">always</span><br></code></pre></td></tr></table></figure>
-
-<p>跑完访问 <code>http://服务器IP:8080</code>，看到登录页就成了。</p>
-<p>两点说明。这个镜像不是官方发布的，官方主推的是 Cloudflare Pages &#x2F; Vercel 这类静态托管，<code>hausen1012/picx</code> 是社区把构建产物塞进 Nginx 打的包，能用，但升级取决于作者跟不跟。另外 80 端口经常被别的站点占着，除非这台机器只跑它，否则别用 80。</p>
-<h3 id="一定要套-HTTPS"><a href="#一定要套-HTTPS" class="headerlink" title="一定要套 HTTPS"></a>一定要套 HTTPS</h3><p>不只是”看起来正规”的问题，有两个硬原因：</p>
+<p>注意第 3 步：<strong>请求是从浏览器直接发往 GitHub 的，不经过你的服务器。</strong> 所以服务器只要能把静态文件吐出来就行，1 核 512M 都算浪费。</p>
+<p>这也是它和兰空、七牛那种传统图床最大的区别：那些是真在存文件，这个只是帮你调 API。</p>
+<h2 id="和原版的差别"><a href="#和原版的差别" class="headerlink" title="和原版的差别"></a>和原版的差别</h2><p>如果以前装过原版 PicX，这几处会明显不一样：</p>
 <ul>
-<li>你的 GitHub Token 会存在浏览器的本地存储里，纯 HTTP 传输等于明文过网；</li>
-<li>浏览器的剪贴板读写 API 只在安全上下文（HTTPS &#x2F; localhost）下可用，没 HTTPS 的话”上传后自动复制链接”会失效。</li>
+<li><strong>登录只剩 Token</strong>：OAuth 相关代码、配置、文档全部删掉了，页面上不再有会跳到官方站的按钮；</li>
+<li>**仓库名换成 <code>shiguang-images-hosting</code>**：一键配置自动建库建分支，不再开放自选；</li>
+<li><strong>多了八个本地工具</strong>：压缩、转换、裁剪、九宫格、打码、水印、Base64、Markdown 转图片；</li>
+<li><strong>链接规则多一条「拾光 CDN」</strong>：<code>cdn.073877.xyz</code> 自建加速，规则可以自己改；</li>
+<li><strong>上传能扛批量</strong>：前端分批提交，选几百张也不会把页面卡死，上传页还能直接新建 &#x2F; 删除目录。</li>
+</ul>
+<h2 id="Docker-部署"><a href="#Docker-部署" class="headerlink" title="Docker 部署"></a>Docker 部署</h2><p>仓库里带了 <code>Dockerfile</code> 和 <code>docker-compose.yml</code>，不用自己写：</p>
+<figure class="highlight bash"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br></pre></td><td class="code"><pre><code class="hljs bash">git <span class="hljs-built_in">clone</span> https://github.com/fulei073877/fulei-image-hosting.git<br><span class="hljs-built_in">cd</span> fulei-image-hosting<br>docker compose up -d --build<br></code></pre></td></tr></table></figure>
+
+<p>跑完访问 <code>http://服务器IP:8080</code>，看到登录页就成了。compose 文件本身很短：</p>
+<figure class="highlight yaml"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br></pre></td><td class="code"><pre><code class="hljs yaml"><span class="hljs-attr">services:</span><br>  <span class="hljs-attr">fulei-web:</span><br>    <span class="hljs-attr">build:</span><br>      <span class="hljs-attr">context:</span> <span class="hljs-string">.</span><br>      <span class="hljs-attr">dockerfile:</span> <span class="hljs-string">Dockerfile</span><br>    <span class="hljs-attr">image:</span> <span class="hljs-string">fulei-image-hosting:latest</span><br>    <span class="hljs-attr">container_name:</span> <span class="hljs-string">fulei-web</span><br>    <span class="hljs-attr">ports:</span><br>      <span class="hljs-bullet">-</span> <span class="hljs-string">&quot;8080:80&quot;</span><br>    <span class="hljs-attr">restart:</span> <span class="hljs-string">unless-stopped</span><br></code></pre></td></tr></table></figure>
+
+<p>镜像分两段构建：先在 <code>node:22-alpine</code> 里 <code>pnpm install</code> + <code>pnpm build</code>，再把 <code>dist/</code> 整个拷进 <code>nginx:1.27-alpine</code>。所以最终镜像里没有 Node，只有 Nginx 和一堆静态文件，几十 MB 的量级。</p>
+<p>两个常改的地方：</p>
+<ul>
+<li><strong>换端口</strong>：改 compose 里的 <code>8080:80</code>；</li>
+<li><strong>换仓库 &#x2F; 图片域名</strong>：改 <code>.env.production</code> 再重新 <code>up -d --build</code>，因为前端变量是构建时打进去的，改文件不重建不会生效。</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>变量</th>
+<th>作用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>VITE_PROJECT_REPO</code></td>
+<td>站点里「给项目点 Star」指向的仓库，填自己的 fork</td>
+</tr>
+<tr>
+<td><code>VITE_PAGES_DOMAIN</code></td>
+<td>图片链接用的 Pages 域名，留空就用 <code>&#123;&#123;owner&#125;&#125;.github.io</code>，绑了自定义域就填这里</td>
+</tr>
+<tr>
+<td><code>VITE_USE_PWA</code></td>
+<td>是否生成并注册 Service Worker，生产环境默认开</td>
+</tr>
+</tbody></table>
+<p>路由是 hash 模式（<code>/#/upload</code>），Nginx 的 <code>try_files</code> 只是兜底，部署在任何静态托管上都不需要额外配重写规则。</p>
+<h3 id="不想用-Docker-也行"><a href="#不想用-Docker-也行" class="headerlink" title="不想用 Docker 也行"></a>不想用 Docker 也行</h3><p>产物就是 <code>dist/</code> 一个目录，扔哪都能跑。仓库里已经给几条常见路线备好了配置：</p>
+<ul>
+<li><strong>腾讯云 EdgeOne</strong>：仓库自带 <code>edgeone.json</code>，走 Makers 导入 Git 仓库时构建参数会被它覆盖（<code>HUSKY=0 pnpm install</code>、<code>pnpm build</code>、输出 <code>dist</code>、Node 22.11.0），push 自动部署；也可以像我这样，Actions 构建完发布到 Pages &#x2F; 对象存储，再在前面挂一层 EdgeOne 加速——产物都是同一份 <code>dist/</code>。</li>
+<li><strong>Cloudflare Pages</strong>：<code>wrangler.toml</code> + <code>public/_headers</code>（入口页和 <code>sw.js</code> 不缓存、<code>/assets/*</code> 长缓存）。</li>
+<li><strong>阿里云 OSS 静态托管</strong>：<code>scripts/deploy-oss.sh</code> 走 ossutil 增量上传，顺手给 <code>index.html</code>、<code>sw.js</code> 打 <code>no-cache</code>。</li>
+<li><strong>GitHub Actions → gh-pages</strong>：仓库自带的 <code>deploy.yml</code>，push 即构建发布。</li>
+</ul>
+<h3 id="一定要套-HTTPS"><a href="#一定要套-HTTPS" class="headerlink" title="一定要套 HTTPS"></a>一定要套 HTTPS</h3><p>不只是”看起来正规”。两个硬原因：</p>
+<ul>
+<li>你的 GitHub Token 存在浏览器本地存储里，纯 HTTP 传输等于明文过网；</li>
+<li>浏览器的剪贴板读写 API 只在安全上下文（HTTPS &#x2F; localhost）下可用，没有 HTTPS，”上传后自动复制链接”这条会直接失效。</li>
 </ul>
 <p>Nginx 反代加一段就行，证书用 certbot 签：</p>
 <figure class="highlight nginx"><table><tr><td class="gutter"><pre><span class="line">1</span><br><span class="line">2</span><br><span class="line">3</span><br><span class="line">4</span><br><span class="line">5</span><br><span class="line">6</span><br><span class="line">7</span><br><span class="line">8</span><br><span class="line">9</span><br><span class="line">10</span><br><span class="line">11</span><br><span class="line">12</span><br><span class="line">13</span><br></pre></td><td class="code"><pre><code class="hljs nginx"><span class="hljs-section">server</span> &#123;<br>    <span class="hljs-attribute">listen</span> <span class="hljs-number">443</span> ssl http2;<br>    <span class="hljs-attribute">server_name</span> pic.example.com;<br><br>    <span class="hljs-attribute">ssl_certificate</span>     /etc/letsencrypt/live/pic.example.com/fullchain.pem;<br>    <span class="hljs-attribute">ssl_certificate_key</span> /etc/letsencrypt/live/pic.example.com/privkey.pem;<br><br>    <span class="hljs-section">location</span> / &#123;<br>        <span class="hljs-attribute">proxy_pass</span> http://127.0.0.1:8080;<br>        <span class="hljs-attribute">proxy_set_header</span> Host <span class="hljs-variable">$host</span>;<br>        <span class="hljs-attribute">proxy_set_header</span> X-Real-IP <span class="hljs-variable">$remote_addr</span>;<br>    &#125;<br>&#125;<br></code></pre></td></tr></table></figure>
 
-<p><img src="https://fulei073877.github.io/picx-images-hosting/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/ScreenShot_2026-05-29_150824_112.13mf1gvrel.jpg" srcset="/img/loading.gif" lazyload></p>
-<h2 id="第一次使用"><a href="#第一次使用" class="headerlink" title="第一次使用"></a>第一次使用</h2><p>到这一步，页面上的”GitHub OAuth 授权登录”对你来说是废的——点下去会跳到官方站点，登录完回来的仍然是 <code>picx.xpoet.cn</code>，跟你的自建站没关系。原因很简单：OAuth 那套 GitHub APP 是项目作者注册的，<code>client_id</code> 写死在前端构建产物里，想换成自己的就得改源码重新构建。为一个图床工具做到这一步，不值。</p>
-<p><strong>自建版只有一条路：填 Token。</strong></p>
-<h3 id="生成一个最小权限的-Token"><a href="#生成一个最小权限的-Token" class="headerlink" title="生成一个最小权限的 Token"></a>生成一个最小权限的 Token</h3><p>打开 <a target="_blank" rel="noopener" href="https://github.com/settings/tokens/new">https://github.com/settings/tokens/new</a>，只勾 <code>repo</code>，其余一律不勾。PicX 需要它来创建仓库、写文件，<code>repo</code> 是够用的最小权限。</p>
-<p>生成后那串 token 只显示一次，复制下来，丢了只能重新生成。更讲究的做法是用 Fine-grained token，把权限限定在单个仓库的 Contents 读写上，不过 PicX 的仓库是登录后才创建的，第一次用经典 token 更省事。</p>
-<h3 id="一键配置"><a href="#一键配置" class="headerlink" title="一键配置"></a>一键配置</h3><p>回到你的 PicX 页面，把 Token 粘进去，点”一键配置”。它会自动做三件事：</p>
+<h2 id="第一次使用"><a href="#第一次使用" class="headerlink" title="第一次使用"></a>第一次使用</h2><h3 id="只剩-Token-一条路"><a href="#只剩-Token-一条路" class="headerlink" title="只剩 Token 一条路"></a>只剩 Token 一条路</h3><p>原版 PicX 页面上那个”GitHub OAuth 授权登录”对自建站来说是废的——点下去会跳到官方站点，登录完回来的还是 <code>picx.xpoet.cn</code>，跟你这台机器没关系。因为 OAuth 那套 GitHub App 是原作者注册的，<code>client_id</code> 写死在构建产物里。</p>
+<p>我这版干脆把这套东西删干净了：相关代码、配置、部署脚本、文档说明全部移除，登录页上只有 Token 输入框。少一个会误导人的按钮，也省得每次都要解释”为什么点了没反应”。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/01-%E7%99%BB%E5%BD%95%E9%A1%B5%E5%8F%AA%E5%89%A9Token.png" srcset="/img/loading.gif" lazyload alt="登录页只剩一个 Token 输入框"></p>
+<h3 id="生成一个最小权限的-Token"><a href="#生成一个最小权限的-Token" class="headerlink" title="生成一个最小权限的 Token"></a>生成一个最小权限的 Token</h3><p>打开 <a target="_blank" rel="noopener" href="https://github.com/settings/tokens/new">https://github.com/settings/tokens/new</a>，classic token 只勾 <code>repo</code> 这一整块，<code>admin:org</code>、<code>delete_repo</code> 都不要勾。</p>
+<p>有效期建议 90 天，到期重新生成一次。那串 Token 只显示一次，关掉页面就再也看不到了。</p>
+<p>如果想更保守，用 Fine-grained token，权限收到单个仓库的 <strong>Contents 读写</strong>，另外建仓库还要 <strong>Administration 读写</strong>。</p>
+<h3 id="一键配置"><a href="#一键配置" class="headerlink" title="一键配置"></a>一键配置</h3><p>把 Token 粘进登录框回车，进入「图床配置」，点「一键配置」，它会替你做完三件事：</p>
 <ul>
-<li>在你的账号下创建仓库 <code>picx-images-hosting</code>；</li>
+<li>在你的账号下创建仓库 <code>shiguang-images-hosting</code>；</li>
 <li>建分支 <code>master</code>；</li>
-<li>把仓库、分支、目录写进图床配置。</li>
+<li>把仓库、分支、目录写进图床配置，然后直接进上传页。</li>
 </ul>
-<p>从 v3.0 起，PicX 不再允许自由选择仓库和分支，统一用内置的这套。想自定义仓库名，要么退回 v2.0，要么就在 PicX 里用图片迁移功能把内容搬到新仓库。</p>
-<p>配置完直接进上传页：拖拽、<code>Ctrl+V</code> 粘贴、或者点选文件都行，<code>Ctrl+S</code> 上传。传完链接自动进剪贴板，格式可以在设置里切成 Markdown、HTML 或 BBCode——写 Hexo 的用 Markdown 最省事。</p>
-<h3 id="几个值得开一下的设置"><a href="#几个值得开一下的设置" class="headerlink" title="几个值得开一下的设置"></a>几个值得开一下的设置</h3><ul>
-<li><strong>上传前自动压缩</strong>：默认就有，建议留着。GitHub 仓库每传一张图就是一次 commit，不压的话历史和体积都涨得很快。</li>
-<li><strong>图片名哈希化</strong>：避免中文名和重名，也能防止路径里出现空格。</li>
-<li><strong>多级目录</strong>：按年月分，比如 <code>2026/12/</code>，以后翻起来舒服。</li>
-<li><strong>链接规则</strong>：默认可用的是 GitHub raw、GitHub Pages、jsDelivr、Statically 几档，国内访问首推 jsDelivr 那条，速度差别肉眼可见。</li>
-</ul>
-<h2 id="自建的四个坑"><a href="#自建的四个坑" class="headerlink" title="自建的四个坑"></a>自建的四个坑</h2><p><strong>1. 私有仓库不能用。</strong> CDN 是匿名抓取的，仓库设成 private 之后链接全部 404。这个仓库必须 public。</p>
-<p><strong>2. 换域名等于重新配置。</strong> 配置（含 Token）存在浏览器本地存储里，按域名隔离。你从 <code>IP:8080</code> 换成 <code>pic.example.com</code>，得重新填一遍 Token。</p>
-<p><strong>3. 国内网络直接决定体验上限。</strong> 上传时浏览器要连 <code>api.github.com</code>，看图时读者要连 jsDelivr。这两条路任何一条不通，页面就会卡在上传中或者一片空白。这和”自建”没关系，是方案本身的天花板。</p>
-<p><strong>4. 仓库不是无限大。</strong> GitHub 对仓库体积和单文件大小都有上限，jsDelivr 对单文件也有大小限制，几 MB 的原图偶尔能过，十几张堆下来就会开始出现打不开的图。所以这玩意儿适合放博客插图、表情包、截图，不适合当相册。</p>
-<h2 id="所以要自建吗"><a href="#所以要自建吗" class="headerlink" title="所以要自建吗"></a>所以要自建吗</h2><p>我的答案偏向”不必”。理由很直接：<strong>数据不在你的服务器上，那”自建”提供不了任何数据层面的安全感。</strong> Token 在你手上，仓库在你账号下，官方站和你的站拿到的东西完全一样。</p>
-<p>真正值得自建的场景只有两个：</p>
+<p>不支持自由选择仓库和分支，统一用内置的这套——上一版允许自选，结果就是配置漂移、文档跟不上，干脆锁死。</p>
+<h3 id="上传"><a href="#上传" class="headerlink" title="上传"></a>上传</h3><p>拖拽、<code>Ctrl+V</code> 粘贴、或者点选文件都行，<code>Ctrl+S</code> 上传，每张图的进度和结果就显示在卡片上。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/02-%E4%B8%8A%E4%BC%A0%E9%A1%B5.png" srcset="/img/loading.gif" lazyload alt="上传页：左边一列是图床和八个图片工具"></p>
+<p>几个实用的开关：</p>
 <ul>
-<li>你想改界面、加个自己的图床规则，或者打包成一个内部工具给团队用；</li>
-<li>你有个闲置的小机器和一个已经配好 HTTPS 的域名，顺手挂上去，就当个入口。</li>
+<li><strong>上传前自动压缩</strong>：默认开，建议留着。每传一张图就是一次 commit，不压的话仓库历史和体积都涨得很快；</li>
+<li><strong>文件名哈希化</strong>：避开中文名、重名，也防止路径里出现空格；</li>
+<li><strong>多级目录</strong>：按年月分，比如 <code>2026/12/</code>，以后翻图舒服；</li>
+<li><strong>目录管理</strong>：上传页可以直接新建、删除目录，不用跑去 GitHub 网页点。</li>
 </ul>
-<p>如果只是想给博客找个图床，直接用 <a target="_blank" rel="noopener" href="https://picx.xpoet.cn/">https://picx.xpoet.cn</a> 就行，连部署都省了。</p>
+<p>批量也没问题。前端是分批提交的，一次选两三百张不会像早期那样把页面直接卡崩。</p>
+<h3 id="链接规则"><a href="#链接规则" class="headerlink" title="链接规则"></a>链接规则</h3><p>「图床设置」里可以换链接格式（Markdown &#x2F; HTML &#x2F; BBCode）和 CDN 线路，写 Hexo 用 Markdown 最省事。</p>
+<table>
+<thead>
+<tr>
+<th>线路</th>
+<th>形如</th>
+<th>说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>GitHub Pages</td>
+<td><code>https://&#123;&#123;owner&#125;&#125;.github.io/&#123;&#123;repo&#125;&#125;/&#123;&#123;path&#125;&#125;</code></td>
+<td>绑了自定义域就在 <code>.env</code> 里配 <code>VITE_PAGES_DOMAIN</code></td>
+</tr>
+<tr>
+<td>GitHub raw</td>
+<td><code>https://github.com/&#123;&#123;owner&#125;&#125;/&#123;&#123;repo&#125;&#125;/raw/&#123;&#123;branch&#125;&#125;/&#123;&#123;path&#125;&#125;</code></td>
+<td>最稳，但国内速度一般</td>
+</tr>
+<tr>
+<td>拾光 CDN</td>
+<td><code>https://cdn.073877.xyz/&#123;&#123;owner&#125;&#125;/&#123;&#123;repo&#125;&#125;/&#123;&#123;branch&#125;&#125;/&#123;&#123;path&#125;&#125;</code></td>
+<td>我自建的加速域，规则可以自己改</td>
+</tr>
+<tr>
+<td>jsDelivr</td>
+<td><code>https://cdn.jsdelivr.net/gh/&#123;&#123;owner&#125;&#125;/&#123;&#123;repo&#125;&#125;@&#123;&#123;branch&#125;&#125;/&#123;&#123;path&#125;&#125;</code></td>
+<td>国内访问首推</td>
+</tr>
+</tbody></table>
+<p>换规则只影响之后复制的链接，已经贴出去的旧链接不会跟着变。</p>
+<h2 id="顺手带的工具箱"><a href="#顺手带的工具箱" class="headerlink" title="顺手带的工具箱"></a>顺手带的工具箱</h2><p>这版比原版多出来的部分是八个图片工具，都在同一个站点里：</p>
+<p>图片压缩、格式转换、图片裁剪、九宫格切图、图片打码、图片水印、Base64 互转、Markdown 转图片。</p>
+<p>它们全部在浏览器本地用 Canvas 处理，图片不会发到任何服务器，也不写 GitHub 仓库、不占 CDN 流量。只有你主动去「上传图片」页，才会产生一次 commit。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/03-%E5%9B%BE%E7%89%87%E6%B0%B4%E5%8D%B0.png" srcset="/img/loading.gif" lazyload alt="图片水印：文字、字号、颜色、透明度都是拖一拖就调"></p>
+<p>另外还有：管理页可以按目录翻图、勾选多张批量删除或批量复制链接；整个站点是 PWA，能在手机上装成一个 App；简繁英三套文案；亮暗主题默认跟着系统走，也能手动切。</p>
+<p><img src="/%E6%96%87%E7%AB%A0%E9%85%8D%E5%9B%BE/Docker-%E6%90%AD%E5%BB%BA-picx-%E5%9B%BE%E5%BA%8A/04-%E6%89%8B%E6%9C%BA%E7%AB%AF%E5%8E%8B%E7%BC%A9.png" srcset="/img/loading.gif" lazyload alt="手机端：侧栏收成一列图标，压缩、转换这些照样能点"></p>
+<h2 id="自建的几个坑"><a href="#自建的几个坑" class="headerlink" title="自建的几个坑"></a>自建的几个坑</h2><p><strong>1. 私有仓库不能用。</strong> CDN 是匿名抓取的，仓库设成 private 之后链接全部 404。这个仓库必须 public。</p>
+<p><strong>2. 换域名等于重新配置。</strong> 配置（含 Token）存在浏览器本地存储里，按域名隔离。你从 <code>IP:8080</code> 换成 <code>pic.example.com</code>，得重新填一遍 Token。</p>
+<p><strong>3. 国内网络直接决定体验上限。</strong> 上传时浏览器要连 <code>api.github.com</code>，看图时读者要连 CDN。这两条路任何一条不通，页面就会卡在上传中或者一片空白。这和”自建”没关系，是方案本身的天花板。</p>
+<p><strong>4. 仓库不是无限大。</strong> GitHub 对仓库体积和单文件大小都有上限（单文件超过 100MB 会直接被拒），jsDelivr 对单文件也有限制。几 MB 的原图偶尔能过，十几张堆下来就会开始出现打不开的图。所以这玩意儿适合放博客插图、截图、表情包，不适合当相册。</p>
+<p><strong>5. 更新不生效，多半是缓存。</strong> 站点是 PWA，早期版本的 Service Worker 会把入口页一起缓存下来，手机端一直开着标签页、站内又是 hash 路由不触发跳转，就容易长时间停在旧版本上——表现是”样式怎么改都不对”。现在这版把入口页从预缓存里拿掉了，还会在打开页面和切回前台时主动查一次更新，拿到新版本自动刷新。真碰上顽固的，清一次站点数据就好。</p>
+<p><strong>6. 大图上传要有心理准备。</strong> 图片是以 base64 走 GitHub API 的，单张几十 MB 的原图传输和解码都慢，浏览器也会明显发烫。传之前先用工具箱压一遍，体验差别很大。</p>
+<h2 id="所以要自建吗"><a href="#所以要自建吗" class="headerlink" title="所以要自建吗"></a>所以要自建吗</h2><p>我的答案还是偏向”不必”——<strong>数据不在你的服务器上，自建提供不了任何数据层面的安全感。</strong> Token 在你手上、仓库在你账号下，官方站和你的站拿到的东西完全一样。</p>
+<p>值得自建的是这三种情况：</p>
+<ul>
+<li>你想改界面、加自己的工具（我加那八个工具就是因为每次修图都要开一堆网页）；</li>
+<li>你有个闲置的小机器和一个配好 HTTPS 的域名，顺手挂上去当入口；</li>
+<li>你想让这个图床顺便给别的项目供图——我的接口站就是从仓库的 <code>PC/</code>、<code>phone/</code> 两个目录里随机抽图当壁纸的，等于同一份素材两处用。</li>
+</ul>
+<p>如果只是想给博客找个图床，直接用现成的在线版就行，连部署都省了。</p>
 <h2 id="顺带说个更顺手的方案"><a href="#顺带说个更顺手的方案" class="headerlink" title="顺带说个更顺手的方案"></a>顺带说个更顺手的方案</h2><p>写完博客的人最后往往不是嫌图床不够，而是嫌”截图 → 打开网页 → 上传 → 复制链接 → 粘贴”这一串动作太碎。</p>
-<p>PicX 的网页版已经算短的了（粘贴 + <code>Ctrl+S</code>），但如果你的编辑器是 Typora 或 VS Code，配 <strong>PicGo + GitHub 图床</strong>插件，可以做到截图后直接 <code>Ctrl+V</code> 进正文，链接自动替换。代价是 PicGo 要装在本机、配置略繁琐。两套我都用过：临时传几张图用 PicX 网页，长文批量配图用 PicGo。</p>
+<p>网页版已经算短的了（粘贴 + <code>Ctrl+S</code>），但如果你的编辑器是 Typora 或 VS Code，配 <strong>PicGo + GitHub 图床</strong>插件，可以做到截图后直接 <code>Ctrl+V</code> 进正文，链接自动替换。代价是要装在本机、配置略繁琐。两套我都用：临时传几张图开网页，长文批量配图用 PicGo。</p>
 <p>至于这台 Docker 容器，就让它在那儿待着吧——反正它也没占什么资源。</p>
 <h2 id="参考"><a href="#参考" class="headerlink" title="参考"></a>参考</h2><ul>
-<li>PicX 使用手册：<a target="_blank" rel="noopener" href="https://picx-docs.xpoet.cn/">https://picx-docs.xpoet.cn</a></li>
-<li>项目仓库：<a target="_blank" rel="noopener" href="https://github.com/XPoet/picx">https://github.com/XPoet/picx</a>（AGPL-3.0）</li>
+<li>拾光图床（在线用）：<a target="_blank" rel="noopener" href="https://img.073877.xyz/">https://img.073877.xyz</a></li>
+<li>项目仓库：<a target="_blank" rel="noopener" href="https://github.com/fulei073877/fulei-image-hosting">https://github.com/fulei073877/fulei-image-hosting</a>（AGPL-3.0）</li>
+<li>上游 PicX 使用手册：<a target="_blank" rel="noopener" href="https://picx-docs.xpoet.cn/">https://picx-docs.xpoet.cn</a></li>
+<li>上游项目仓库：<a target="_blank" rel="noopener" href="https://github.com/XPoet/picx">https://github.com/XPoet/picx</a>（AGPL-3.0）</li>
 <li>GitHub Token 管理：<a target="_blank" rel="noopener" href="https://github.com/settings/tokens">https://github.com/settings/tokens</a></li>
 </ul>
 
@@ -649,15 +733,15 @@
     <div class="post-meta">
       <i class="iconfont icon-tags"></i>
       
+        <a href="/tags/Hexo/" class="print-no-link">#Hexo</a>
+      
         <a href="/tags/Docker/" class="print-no-link">#Docker</a>
       
         <a href="/tags/%E5%9B%BE%E5%BA%8A/" class="print-no-link">#图床</a>
       
-        <a href="/tags/PicX/" class="print-no-link">#PicX</a>
+        <a href="/tags/%E6%8B%BE%E5%85%89%E5%9B%BE%E5%BA%8A/" class="print-no-link">#拾光图床</a>
       
         <a href="/tags/GitHub/" class="print-no-link">#GitHub</a>
-      
-        <a href="/tags/Hexo/" class="print-no-link">#Hexo</a>
       
     </div>
   
@@ -669,7 +753,7 @@
 
   <div class="license-box my-3">
     <div class="license-title">
-      <div>用 Docker 搭一个 PicX 图床</div>
+      <div>用 Docker 搭一个拾光图床</div>
       <div>https://blog.073877.xyz/2026/12/10/Docker-搭建-picx-图床/</div>
     </div>
     <div class="license-meta">
