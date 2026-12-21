@@ -264,6 +264,45 @@
   }
 }
 
+/* ------------------------------------------------------------------
+ * 关于页免责声明卡片（内容写在 source/about/index.md 里）
+ * 灰阶半透明底色，明暗模式共用，主色不参与，避免抢正文注意力
+ * ------------------------------------------------------------------ */
+.md-disclaimer {
+  margin: 1.3rem 0 0.6rem;
+  padding: 1.05rem 1.15rem 0.95rem;
+  border: 1px solid rgba(128, 128, 128, 0.26);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.045);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.md-disclaimer > p {
+  margin: 0 0 0.55rem;
+}
+
+.md-disclaimer > ul {
+  margin: 0 0 0.6rem;
+  padding-left: 1.15rem;
+}
+
+.md-disclaimer > ul > li {
+  margin: 0.32rem 0;
+}
+
+.md-disclaimer strong {
+  font-weight: 600;
+}
+
+.md-disclaimer .md-disclaimer-foot {
+  margin: 0;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(128, 128, 128, 0.26);
+  font-size: 0.82rem;
+  opacity: 0.68;
+}
+
 /* ============================================================
    文章加密密码框（hexo-blog-encrypt）
    主题自带样式会被 Fluid 的 input 规则覆盖（白字透明底、只剩下边框），

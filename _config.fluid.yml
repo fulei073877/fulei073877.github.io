@@ -120,7 +120,7 @@ custom_css:
 # pan-copy.js 负责下载卡片里的「复制提取码 / 复制文案」，必须在页面里加载一次；
 # 它把点击事件挂在 document 上，所以加密文章解密后按钮也能用（innerHTML 回填的脚本不执行）
 custom_head: |
-  <link rel="stylesheet" href="/css/custom.css?v=20261221a">
+  <link rel="stylesheet" href="/css/custom.css?v=20261221b">
   <script src="/js/pan-copy.js" defer></script>
   <script src="/js/code-fold.js?v=20261215b" defer></script>
 
