@@ -1,20 +1,86 @@
-/* 代码块右上角：隐藏 Fluid 生成的英文语言名（TEXT / DART / NESTEDTEXT 等），
-   改显中文「复制」。复制按钮的图标与点击功能保持不变。 */
+/* 代码块右上角「复制」按钮：胶囊样式（线框复制图标 + 「复制」文字）
+   - Fluid 会在 .code-widget 里写入英文语言名，用 font-size:0 藏掉，文字交给 ::after
+   - 图标不用字体图标，改成用 mask 画内联 SVG（描边风格），颜色跟随按钮文字色，
+     这样明暗两套主题都不用各写一份；点击成功时主题会把 icon-copy 换成 icon-success，
+     这里同样给一个对勾图形
+   - 按钮整体常显（不再只在 hover 时才亮图标） */
 
 .markdown-body .code-widget {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05rem;
+  padding: 0.26rem 0.62rem 0.26rem 0.5rem;
+  border: 1px solid #dee0e5;
+  border-radius: 8px;
+  background-color: #f0f0f3;
+  color: #8a8f99;
   font-size: 0;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  right: 0.55rem;
+  top: 0.3rem;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
 }
 
 .markdown-body .code-widget::after {
   content: '复制';
-  font-size: 0.75rem;
-  margin-left: 0.3rem;
+  font-size: 0.72rem;
+  line-height: 1;
   vertical-align: middle;
 }
 
-.markdown-body .code-widget > i.iconfont {
-  font-size: 0.9rem;
-  vertical-align: middle;
+/* 图标：0 号字号藏掉字体字形，再用 mask 铺一层线框 SVG */
+.markdown-body .copy-btn > i {
+  display: inline-block;
+  width: 0.82rem;
+  height: 0.82rem;
+  margin: 0;
+  font-size: 0 !important;
+  line-height: 0;
+  opacity: 1 !important;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2.5'/%3E%3Cpath d='M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2.5'/%3E%3Cpath d='M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17'/%3E%3C/svg%3E") no-repeat center / contain;
+  transition: none;
+}
+
+.markdown-body .copy-btn > i.icon-success {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.markdown-body .code-widget.copy-btn:hover {
+  color: #5f6672;
+  background-color: #eaeaee;
+  border-color: #d2d4da;
+}
+
+/* 深色代码块（Fluid 会加 code-widget-dark） */
+.markdown-body .code-widget.code-widget-dark {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #c3c9d2;
+}
+
+.markdown-body .code-widget.code-widget-dark.copy-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #eef1f5;
+}
+
+/* 给胶囊按钮腾出顶部空间，避免压住第一行代码。
+   行号列（td.gutter）和代码列（td.code）必须加同样的上内边距，
+   并把行号单元格改成顶端对齐，否则单行代码块的行号会被垂直居中、和代码行错位。 */
+.markdown-body figure.highlight td.gutter {
+  vertical-align: top;
+}
+
+.markdown-body figure.highlight td.gutter > pre,
+.markdown-body figure.highlight td.code > pre,
+.markdown-body .code-wrapper > pre {
+  padding-top: 2.35rem;
 }
 
 /* ------------------------------------------------------------------
