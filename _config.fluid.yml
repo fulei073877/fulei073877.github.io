@@ -36,7 +36,7 @@ index:
     # 主题原生 API 分支按 JSON 解析，已在 typed.ejs 扩展支持 dataType: text
     api:
       enable: true
-      url: "https://api.073877.xyz/api/quote"
+      url: "https://api.073877.xyz/api/quote?plain=1"
       method: "GET"
       dataType: "text"
       headers: {}
@@ -54,7 +54,7 @@ category:
   # list 写分类名（与文章 categories 字段一致）；list 留空 [] 则所有分类都走一言。
   subtitle_yiyan:
     enable: true
-    url: "https://api.073877.xyz/api/quote"
+    url: "https://api.073877.xyz/api/quote?plain=1"
     list: ["NAS运维", "win系统", "随笔", "人工智能"]
 
 # 全站顶部大图统一：首页 / 分类 / 文章 / 归档 / 标签 / 关于 / 普通页 / 404 / 友链
@@ -88,7 +88,7 @@ links:
   # 友链页的 banner 副标题走一言 API（与分类页同一套约定：subtitle 是 http(s) 地址即视为一言接口）
   subtitle_yiyan:
     enable: true
-    url: "https://api.073877.xyz/api/quote"
+    url: "https://api.073877.xyz/api/quote?plain=1"
   items:
     - { title: "拾光导航", intro: "这是站长的个人导航", link: "https://dh.073877.xyz:88/", avatar: "/favicon.webp" }
 
