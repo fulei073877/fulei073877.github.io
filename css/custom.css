@@ -1,0 +1,830 @@
+/* 代码块右上角「复制」按钮：胶囊样式（线框复制图标 + 「复制」文字）
+   - Fluid 会在 .code-widget 里写入英文语言名，用 font-size:0 藏掉，文字交给 ::after
+   - 图标不用字体图标，改成用 mask 画内联 SVG（描边风格），颜色跟随按钮文字色，
+     这样明暗两套主题都不用各写一份；点击成功时主题会把 icon-copy 换成 icon-success，
+     这里同样给一个对勾图形
+   - 按钮整体常显（不再只在 hover 时才亮图标） */
+
+.markdown-body .code-widget {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.05rem;
+  padding: 0.26rem 0.62rem 0.26rem 0.5rem;
+  border: 1px solid #dee0e5;
+  border-radius: 8px;
+  background-color: #f0f0f3;
+  color: #8a8f99;
+  font-size: 0;
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.02em;
+  right: 0.55rem;
+  top: 0.3rem;
+  transition: color 0.2s ease, background-color 0.2s ease, border-color 0.2s ease;
+}
+
+.markdown-body .code-widget::after {
+  content: '复制';
+  font-size: 0.72rem;
+  line-height: 1;
+  vertical-align: middle;
+}
+
+/* 图标：0 号字号藏掉字体字形，再用 mask 铺一层线框 SVG */
+.markdown-body .copy-btn > i {
+  display: inline-block;
+  width: 0.82rem;
+  height: 0.82rem;
+  margin: 0;
+  font-size: 0 !important;
+  line-height: 0;
+  opacity: 1 !important;
+  background-color: currentColor;
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2.5'/%3E%3Cpath d='M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17'/%3E%3C/svg%3E") no-repeat center / contain;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='9' y='9' width='12' height='12' rx='2.5'/%3E%3Cpath d='M5 15V5.5A2.5 2.5 0 0 1 7.5 3H17'/%3E%3C/svg%3E") no-repeat center / contain;
+  transition: none;
+}
+
+.markdown-body .copy-btn > i.icon-success {
+  -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M20 6 9 17l-5-5'/%3E%3C/svg%3E");
+}
+
+.markdown-body .code-widget.copy-btn:hover {
+  color: #5f6672;
+  background-color: #eaeaee;
+  border-color: #d2d4da;
+}
+
+/* 深色代码块（Fluid 会加 code-widget-dark） */
+.markdown-body .code-widget.code-widget-dark {
+  border-color: rgba(255, 255, 255, 0.16);
+  background-color: rgba(255, 255, 255, 0.08);
+  color: #c3c9d2;
+}
+
+.markdown-body .code-widget.code-widget-dark.copy-btn:hover {
+  border-color: rgba(255, 255, 255, 0.28);
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #eef1f5;
+}
+
+/* 给胶囊按钮腾出顶部空间，避免压住第一行代码。
+   行号列（td.gutter）和代码列（td.code）必须加同样的上内边距，
+   并把行号单元格改成顶端对齐，否则单行代码块的行号会被垂直居中、和代码行错位。 */
+.markdown-body figure.highlight td.gutter {
+  vertical-align: top;
+}
+
+.markdown-body figure.highlight td.gutter > pre,
+.markdown-body figure.highlight td.code > pre,
+.markdown-body .code-wrapper > pre {
+  padding-top: 2.35rem;
+}
+
+/* ------------------------------------------------------------------
+ * 页脚站点运行信息栏：无底色、居中显示
+ * 由 source/js/footer-runtime.js 动态挂载，不影响页脚原有内容
+ * 颜色随 Fluid 明暗模式自适应（页脚继承 body 背景，浅色为 #eee）
+ * ------------------------------------------------------------------ */
+:root {
+  --rt-green: #0b8f42;
+  --rt-glow: none;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root:not([data-user-color-scheme="light"]) {
+    --rt-green: #4dff5a;
+    --rt-glow: 0 0 6px rgba(77, 255, 90, 0.45);
+  }
+}
+
+:root[data-user-color-scheme="dark"] {
+  --rt-green: #4dff5a;
+  --rt-glow: 0 0 6px rgba(77, 255, 90, 0.45);
+}
+
+.site-runtime {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  align-items: center;
+  margin-top: 0.85rem;
+  padding: 0;
+  font-size: 0.9rem;
+  line-height: 1.7;
+  text-align: center;
+}
+
+.site-runtime .rt-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.3rem;
+}
+
+.site-runtime .rt-ico {
+  font-size: 1rem;
+  line-height: 1;
+}
+
+.site-runtime .rt-gap {
+  margin-left: 1.1rem;
+}
+
+.site-runtime .rt-label {
+  color: var(--text-color, #3c4858);
+}
+
+.site-runtime .rt-box {
+  display: inline-block;
+  min-width: 2.1em;
+  margin-left: 0.35rem;
+  padding: 0.04em 0.45em;
+  border-radius: 6px;
+  background: rgba(0, 0, 0, 0.38);
+  color: #4dff5a;
+  font-weight: 700;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+  text-shadow: 0 0 6px rgba(77, 255, 90, 0.55);
+}
+
+.site-runtime .rt-hl {
+  color: var(--rt-green);
+  font-weight: 700;
+  text-shadow: var(--rt-glow);
+}
+
+/* ------------------------------------------------------------------
+ * 页脚统计：已改用自建计数（source/js/site-counter.js）。
+ * 容器默认 display:none，只有拿到真实数字才显示，
+ * 接口异常时整行留白，不显示 0 或错误值。
+ * ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------
+ * 关于页名片：layout: page 后由 md 内嵌 HTML 自行承载
+ * 主题 about 布局的头像/名字/简介在正文之前由 theme.about.* 渲染，
+ * 改为 page 布局后不再依赖主题配置。
+ * 全部使用 rem / 百分比，禁止固定像素宽，避免历史出现过的溢出。
+ * ------------------------------------------------------------------ */
+.md-about {
+  position: relative;
+  z-index: 3;
+  margin: -7rem auto 1.5rem;
+  text-align: center;
+}
+
+.md-about-avatar {
+  display: block;
+  width: 10rem;
+  height: 10rem;
+  max-width: 100%;
+  margin: 0 auto 1rem;
+  border-radius: 50%;
+  object-fit: cover;
+  background-color: transparent;
+  box-shadow: 0 2px 5px 0 rgba(0, 0, 0, 0.16), 0 2px 10px 0 rgba(0, 0, 0, 0.12);
+}
+
+.md-about-name {
+  font-size: 1.75rem;
+  font-weight: bold;
+  line-height: 1.4;
+}
+
+.md-about-intro {
+  font-size: 1rem;
+  line-height: 1.7;
+  opacity: 0.85;
+}
+
+@media (max-width: 576px) {
+  .md-about {
+    margin-top: 0;
+  }
+  .md-about-avatar {
+    width: 7rem;
+    height: 7rem;
+  }
+  .md-about-name {
+    font-size: 1.4rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 关于页社交图标行（QQ / 微信 / 公众号 / 小红书 / 哔哩哔哩 / 抖音 / 视频号）
+ * 图标为内联 SVG，颜色跟随文字，悬停变主题色并轻微上浮。
+ * 链接暂为 # 占位，填真实地址时把 href="#" 换掉即可。
+ * ------------------------------------------------------------------ */
+.md-social {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.9rem;
+  margin: 1.1rem 0 0.2rem;
+}
+
+.md-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 1.5rem;
+  height: 1.5rem;
+  color: inherit;
+  opacity: 0.7;
+  transition: opacity 0.2s ease, transform 0.2s ease, color 0.2s ease;
+}
+
+.md-social a:hover,
+.md-social a:focus-visible {
+  opacity: 1;
+  color: var(--fluid-theme-color, #1abc9c);
+  transform: translateY(-2px);
+  outline: none;
+}
+
+.md-social svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: currentColor;
+}
+
+@media (max-width: 767px) {
+  .md-social {
+    gap: 0.75rem;
+  }
+  .md-social a {
+    width: 1.35rem;
+    height: 1.35rem;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 关于页免责声明卡片（内容写在 source/about/index.md 里）
+ * 灰阶半透明底色，明暗模式共用，主色不参与，避免抢正文注意力
+ * ------------------------------------------------------------------ */
+.md-disclaimer {
+  margin: 1.3rem 0 0.6rem;
+  padding: 1.05rem 1.15rem 0.95rem;
+  border: 1px solid rgba(128, 128, 128, 0.26);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.045);
+  font-size: 0.92rem;
+  line-height: 1.85;
+}
+
+.md-disclaimer > p {
+  margin: 0 0 0.55rem;
+}
+
+.md-disclaimer > ul {
+  margin: 0 0 0.6rem;
+  padding-left: 1.15rem;
+}
+
+.md-disclaimer > ul > li {
+  margin: 0.32rem 0;
+}
+
+.md-disclaimer strong {
+  font-weight: 600;
+}
+
+.md-disclaimer .md-disclaimer-foot {
+  margin: 0;
+  padding-top: 0.6rem;
+  border-top: 1px dashed rgba(128, 128, 128, 0.26);
+  font-size: 0.82rem;
+  opacity: 0.68;
+}
+
+/* ============================================================
+   文章加密密码框（hexo-blog-encrypt）
+   主题自带样式会被 Fluid 的 input 规则覆盖（白字透明底、只剩下边框），
+   这里统一成和站点一致的白底卡片风格，并补暗色模式。
+   ============================================================ */
+#board .hbe-container {
+  margin: 1.5rem 0 2rem;
+  padding: 2rem 1.5rem;
+  background: rgba(0, 0, 0, 0.02);
+  border: 1px solid rgba(0, 0, 0, 0.07);
+  border-radius: 12px;
+}
+
+#board .hbe-form {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  max-width: 26rem;
+  margin: 0 auto;
+}
+
+#board .hbe-input {
+  width: 100%;
+}
+
+#board .hbe-input-label,
+#board .hbe-input-label-content {
+  color: #444 !important;
+  font-size: 0.92rem !important;
+  font-weight: 600 !important;
+  letter-spacing: 0.02em;
+}
+
+#board .hbe-input-field,
+#board input[type="password"].hbe-input-field {
+  width: 100% !important;
+  height: 2.75rem !important;
+  padding: 0.5rem 0.85rem !important;
+  color: #303030 !important;
+  background: #fff !important;
+  border: 1px solid #d5dbe3 !important;
+  border-radius: 8px !important;
+  box-shadow: none !important;
+  font-size: 1rem !important;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+#board .hbe-input-field:focus {
+  border-color: var(--fluid-theme-color, #1abc9c) !important;
+  box-shadow: 0 0 0 3px rgba(26, 188, 156, 0.16) !important;
+  outline: none;
+}
+
+#board .hbe-button,
+#board .hbe-forget-button {
+  min-width: 7.5rem;
+  padding: 0.5rem 1.5rem !important;
+  color: #fff !important;
+  background: var(--fluid-theme-color, #1abc9c) !important;
+  border: none !important;
+  border-radius: 8px !important;
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  cursor: pointer;
+  transition: filter 0.2s ease, transform 0.2s ease;
+}
+
+#board .hbe-button:hover,
+#board .hbe-forget-button:hover {
+  filter: brightness(0.94);
+  transform: translateY(-1px);
+}
+
+#board .hbe-error {
+  width: 100%;
+  padding: 0.45rem 0.7rem;
+  color: #c0392b !important;
+  background: rgba(192, 57, 43, 0.07);
+  border: 1px solid rgba(192, 57, 43, 0.28);
+  border-radius: 6px;
+  font-size: 0.88rem;
+}
+
+#board .hbe-error:empty {
+  display: none;
+}
+
+#board .hbe-forget {
+  margin-top: 0.6rem;
+  font-size: 0.82rem;
+  color: #888;
+}
+
+/* 暗色模式 */
+[data-user-color-scheme="dark"] #board .hbe-container {
+  background: rgba(255, 255, 255, 0.04);
+  border-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input-label-content {
+  color: #cfd6dd !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-field,
+[data-user-color-scheme="dark"] #board input[type="password"].hbe-input-field {
+  color: #e8edf2 !important;
+  background: rgba(255, 255, 255, 0.08) !important;
+  border-color: rgba(255, 255, 255, 0.16) !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-error {
+  color: #ff9b90 !important;
+  background: rgba(255, 99, 71, 0.12);
+  border-color: rgba(255, 99, 71, 0.32);
+}
+
+/* 修正密码框内部排版：标签放输入框上方，去掉主题残留的下划线条 */
+#board .hbe-input {
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+}
+
+#board .hbe-input-label {
+  order: -1 !important;
+  position: static !important;
+  margin: 0 0 0.45rem !important;
+  padding: 0 !important;
+  text-align: left !important;
+  line-height: 1.4 !important;
+}
+
+#board .hbe-input-label-content {
+  display: inline !important;
+  transform: none !important;
+}
+
+#board .hbe-track,
+#board .hbe-graphic {
+  display: none !important;
+}
+
+#board .hbe-input-field {
+  margin: 0 !important;
+}
+
+/* 密码提示文字固定字号：关掉主题的浮动缩小效果，聚焦和输入时都不变 */
+#board .hbe-input-label,
+#board .hbe-classic .hbe-input-label {
+  position: static !important;
+  inset: auto !important;
+  top: auto !important;
+  transform: none !important;
+  transform-origin: center !important;
+  align-self: auto !important;
+  pointer-events: auto !important;
+  font-size: 0.95rem !important;
+  line-height: 1.5 !important;
+  transition: none !important;
+  color: #444 !important;
+  margin: 0 0 0.45rem !important;
+}
+
+#board .hbe-classic .hbe-input-label-content,
+#board .hbe-input-label-content {
+  display: inline !important;
+  font-size: inherit !important;
+  font-weight: 600 !important;
+  transform: none !important;
+  transition: none !important;
+}
+
+#board .hbe-roll {
+  display: none !important;
+}
+
+#board .hbe-input:focus-within .hbe-input-label,
+#board .hbe-input--filled .hbe-input-label,
+#board .hbe-input:focus-within .hbe-input-label-content,
+#board .hbe-input--filled .hbe-input-label-content {
+  transform: none !important;
+  font-size: 0.95rem !important;
+  color: #444 !important;
+}
+
+[data-user-color-scheme="dark"] #board .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-classic .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input:focus-within .hbe-input-label,
+[data-user-color-scheme="dark"] #board .hbe-input--filled .hbe-input-label {
+  color: #cfd6dd !important;
+}
+
+/* ============================================================
+   404 页卡片（内容由 scripts\404-content.js 注入）
+   主题自带的 404 页正文是空的、还会 5 秒后跳首页，
+   这里补一块居中的说明卡片，和站点整体风格保持一致
+   ============================================================ */
+.nf-wrap {
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 3.5rem 1.25rem 5rem;
+}
+
+.nf-card {
+  background: #fff;
+  border-radius: 14px;
+  padding: 2.5rem 2rem 2rem;
+  text-align: center;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.07);
+}
+
+.nf-code {
+  font-size: 3.4rem;
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  color: var(--fluid-theme-color, #1abc9c);
+}
+
+.nf-title {
+  font-size: 1.35rem;
+  font-weight: 700;
+  margin: 1rem 0 0.6rem;
+  color: #202a34;
+}
+
+.nf-desc {
+  color: #6b7785;
+  line-height: 1.9;
+  margin-bottom: 1.75rem;
+}
+
+.nf-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-bottom: 1.75rem;
+}
+
+.nf-btn {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border-radius: 8px;
+  border: 1px solid rgba(0, 0, 0, 0.12);
+  background: #fff;
+  color: #39434e !important;
+  text-decoration: none !important;
+  transition: color 0.2s, border-color 0.2s;
+}
+
+.nf-btn:hover {
+  border-color: var(--fluid-theme-color, #1abc9c);
+  color: var(--fluid-theme-color, #1abc9c) !important;
+}
+
+.nf-btn-primary {
+  background: var(--fluid-theme-color, #1abc9c);
+  border-color: transparent;
+  color: #fff !important;
+}
+
+.nf-btn-primary:hover {
+  color: #fff !important;
+  filter: brightness(1.06);
+}
+
+.nf-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.1rem;
+  justify-content: center;
+  padding-top: 1.25rem;
+  border-top: 1px dashed rgba(0, 0, 0, 0.08);
+  font-size: 0.92rem;
+}
+
+.nf-links a {
+  color: #7b8794;
+  text-decoration: none;
+}
+
+.nf-links a:hover {
+  color: var(--fluid-theme-color, #1abc9c);
+}
+
+[data-user-color-scheme="dark"] .nf-card {
+  background: rgba(255, 255, 255, 0.04);
+  box-shadow: none;
+}
+
+[data-user-color-scheme="dark"] .nf-title {
+  color: #e6edf3;
+}
+
+[data-user-color-scheme="dark"] .nf-desc,
+[data-user-color-scheme="dark"] .nf-links a {
+  color: #9aa7b4;
+}
+
+[data-user-color-scheme="dark"] .nf-btn {
+  background: transparent;
+  border-color: rgba(255, 255, 255, 0.16);
+  color: #cfd6dd !important;
+}
+
+[data-user-color-scheme="dark"] .nf-btn-primary {
+  background: var(--fluid-theme-color, #1abc9c);
+  border-color: transparent;
+  color: #fff !important;
+}
+
+/* ------------------------------------------------------------------
+ * 下载卡片：网盘链接（带提取码）/ 本站文件直链
+ * 结构由「新建文章.ps1」插入文章，交互脚本见 source/js/pan-copy.js
+ * 明暗模式共用灰阶半透明底色，主色跟随主题色
+ * ------------------------------------------------------------------ */
+.dl-card {
+  margin: 1.4rem 0;
+  padding: 0.95rem 1.1rem;
+  border: 1px solid rgba(128, 128, 128, 0.26);
+  border-radius: 10px;
+  background: rgba(128, 128, 128, 0.045);
+  transition: border-color 0.2s;
+}
+
+.dl-card:hover {
+  border-color: rgba(128, 128, 128, 0.5);
+}
+
+.dl-card__row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.dl-card__ico {
+  flex: none;
+  font-size: 1.35rem;
+  line-height: 1;
+}
+
+.dl-card__txt {
+  flex: 1;
+  min-width: 0;
+}
+
+.dl-card__name {
+  font-weight: 600;
+  word-break: break-all;
+}
+
+.dl-card__sub {
+  margin-top: 0.15rem;
+  font-size: 0.78rem;
+  opacity: 0.62;
+}
+
+/* 注意：github-markdown-css 里有一条「.markdown-body a { background-color: transparent }」，
+ * 权重比单个类名高，会把这里的背景刷成透明，只剩下一行白字（看着像没渲染）。
+ * 所以选择器必须带 .markdown-body 提权，并显式写 background-color + background-image。 */
+.dl-card .dl-card__btn,
+.markdown-body .dl-card__btn,
+.dl-card__btn {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.45rem 1.05rem;
+  border: 1px solid transparent;
+  border-radius: 8px;
+  background-color: var(--fluid-theme-color, #1abc9c);
+  background-image: none;
+  color: #fff !important;
+  font-size: 0.85rem;
+  line-height: 1.4;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.dl-card .dl-card__btn:hover,
+.markdown-body .dl-card__btn:hover,
+.dl-card__btn:hover {
+  background-color: var(--fluid-theme-color, #1abc9c);
+  filter: brightness(1.08);
+  color: #fff !important;
+  text-decoration: none;
+}
+
+.dl-card__foot {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+  margin-top: 0.75rem;
+  padding-top: 0.7rem;
+  border-top: 1px dashed rgba(128, 128, 128, 0.26);
+  font-size: 0.82rem;
+}
+
+.dl-card__code {
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  background: rgba(128, 128, 128, 0.14);
+  font-family: Consolas, Menlo, monospace;
+  letter-spacing: 1px;
+  user-select: all;
+}
+
+.dl-card__copy {
+  padding: 0.15rem 0.6rem;
+  border: 1px solid rgba(128, 128, 128, 0.34);
+  border-radius: 5px;
+  background: none;
+  color: inherit;
+  font-size: 0.76rem;
+  line-height: 1.6;
+  cursor: pointer;
+}
+
+.dl-card__copy:hover {
+  border-color: var(--fluid-theme-color, #1abc9c);
+  color: var(--fluid-theme-color, #1abc9c);
+}
+
+.dl-card__tip {
+  font-size: 0.76rem;
+  opacity: 0.6;
+}
+
+@media (max-width: 560px) {
+  .dl-card__row {
+    flex-wrap: wrap;
+  }
+
+  .dl-card__btn {
+    width: 100%;
+    text-align: center;
+  }
+}
+
+/* ------------------------------------------------------------------
+ * 长代码块自动折叠：20 行 / 320px 以上默认收起
+ * 由 source/js/code-fold.js 在外层包一个 .code-fold，这里只写外壳样式，
+ * 代码块本身（行号列、右上角「复制」、横向滚动）不受影响；
+ * 颜色全部走主题变量，深浅模式自动跟随。
+ * ------------------------------------------------------------------ */
+.code-fold {
+  margin: 1rem 0;
+}
+
+.code-fold > .code-fold__body > figure.highlight {
+  margin: 0;
+}
+
+.code-fold__body {
+  position: relative;
+  overflow: hidden;
+}
+
+.code-fold.collapsed .code-fold__body {
+  max-height: 320px;
+}
+
+/* 收起时底部压一层渐隐，暗示下面还有内容，同时不挡点击 */
+.code-fold.collapsed .code-fold__body::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 96px;
+  background: linear-gradient(180deg, rgba(0, 0, 0, 0), var(--highlight-bg-color));
+  pointer-events: none;
+}
+
+.code-fold__btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  width: 100%;
+  padding: 0.5rem 1rem 0.55rem;
+  border: 0;
+  border-top: 1px solid var(--line-color);
+  border-radius: 0 0 4px 4px;
+  background: rgba(128, 128, 128, 0.04);
+  color: var(--text-color);
+  font-size: 0.82rem;
+  line-height: 1.6;
+  cursor: pointer;
+  transition: background-color 0.2s ease-in-out, color 0.2s ease-in-out;
+}
+
+.code-fold__btn:hover,
+.code-fold__btn:focus-visible {
+  background: rgba(128, 128, 128, 0.1);
+}
+
+.code-fold__count {
+  font-size: 0.76rem;
+  font-style: normal;
+  opacity: 0.55;
+}
+
+.code-fold__btn i {
+  font-size: 0.75rem;
+  transition: transform 0.2s ease-in-out;
+}
+
+.code-fold:not(.collapsed) .code-fold__btn i {
+  transform: rotate(180deg);
+}
+
+@media print {
+  .code-fold.collapsed .code-fold__body {
+    max-height: none;
+  }
+
+  .code-fold__btn {
+    display: none;
+  }
+}
